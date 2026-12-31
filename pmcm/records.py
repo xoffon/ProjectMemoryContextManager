@@ -49,7 +49,7 @@ def get_records(db, project_id, kind, limit=100, *, offset=0):
 def put_record(db, project_id, kind, title, body="", *, record_id=None, metadata=None,
                session_id=None, source=None, expected_revision=None, audit=True):
     title = text(title, "Record title", 512)
-    body = text(body, "Record body", MAX_BODY, empty=True)
+    body = text(body, "Record body", 4 * 1048576 if kind == "context" else MAX_BODY, empty=True)
     record_id = identifier() if record_id is None else text(record_id, "Record ID", 128)
     if session_id is not None:
         text(session_id, "Session ID", 128)

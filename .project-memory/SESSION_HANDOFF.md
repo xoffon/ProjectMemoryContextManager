@@ -1,5 +1,5 @@
 # Session Handoff
 
-Run the AGENTS.md bootstrap on “Devam et”. P1-02 VERIFIED. 40/200 requirements verified.
+Run the AGENTS.md bootstrap on “Devam et”. P1-03 VERIFIED. 86/200 requirements verified.
 
-P1-03: implement dependency-aware tasks, context assembly, session continuation and deterministic extension adapters.
+P1-04: implement product checkpoints, read-only recovery and Git observation, command evidence and resource reports.

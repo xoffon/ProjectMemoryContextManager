@@ -1,3 +1,3 @@
 # Next Actions
 
-P1-03: implement dependency-aware tasks, context assembly, session continuation and deterministic extension adapters.
+P1-04: implement product checkpoints, read-only recovery and Git observation, command evidence and resource reports.

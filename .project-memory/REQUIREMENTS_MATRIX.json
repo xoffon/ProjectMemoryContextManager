@@ -397,15 +397,29 @@
       "source_line": 53,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-03"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/adapters.py",
+        "pmcm/context.py",
+        "pmcm/sessions.py",
+        "pmcm/tasks.py",
+        "pmcm/records.py",
+        "tests/test_workflow.py"
+      ],
       "acceptance_criteria": [
         "Change one project's context settings and verify the other project's defaults."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-03-workflow",
+          "result": ".project-memory/test-evidence/20261231T192210720899Z-dc2abdb5/RESULT.json",
+          "run_id": "20261231T192210720899Z-dc2abdb5",
+          "verification_checkpoint": "20261231T192210785779Z-40118ac0"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-015",
@@ -877,15 +891,29 @@
       "source_line": 79,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-03"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/adapters.py",
+        "pmcm/context.py",
+        "pmcm/sessions.py",
+        "pmcm/tasks.py",
+        "pmcm/records.py",
+        "tests/test_workflow.py"
+      ],
       "acceptance_criteria": [
         "Expose completed, pending and blocked tasks from durable state."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-03-workflow",
+          "result": ".project-memory/test-evidence/20261231T192210720899Z-dc2abdb5/RESULT.json",
+          "run_id": "20261231T192210720899Z-dc2abdb5",
+          "verification_checkpoint": "20261231T192210785779Z-40118ac0"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-031",
@@ -1159,15 +1187,29 @@
       "source_line": 95,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-03"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/adapters.py",
+        "pmcm/context.py",
+        "pmcm/sessions.py",
+        "pmcm/tasks.py",
+        "pmcm/records.py",
+        "tests/test_workflow.py"
+      ],
       "acceptance_criteria": [
         "Find indexed requirements, tasks and decisions."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-03-workflow",
+          "result": ".project-memory/test-evidence/20261231T192210720899Z-dc2abdb5/RESULT.json",
+          "run_id": "20261231T192210720899Z-dc2abdb5",
+          "verification_checkpoint": "20261231T192210785779Z-40118ac0"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-041",
@@ -1176,15 +1218,29 @@
       "source_line": 96,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-03"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/adapters.py",
+        "pmcm/context.py",
+        "pmcm/sessions.py",
+        "pmcm/tasks.py",
+        "pmcm/records.py",
+        "tests/test_workflow.py"
+      ],
       "acceptance_criteria": [
         "Combine project, session and type filters."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-03-workflow",
+          "result": ".project-memory/test-evidence/20261231T192210720899Z-dc2abdb5/RESULT.json",
+          "run_id": "20261231T192210720899Z-dc2abdb5",
+          "verification_checkpoint": "20261231T192210785779Z-40118ac0"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-042",
@@ -1286,15 +1342,29 @@
       "source_line": 100,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-03"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/adapters.py",
+        "pmcm/context.py",
+        "pmcm/sessions.py",
+        "pmcm/tasks.py",
+        "pmcm/records.py",
+        "tests/test_workflow.py"
+      ],
       "acceptance_criteria": [
         "Retrieve via a documented product-independent adapter contract."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-03-workflow",
+          "result": ".project-memory/test-evidence/20261231T192210720899Z-dc2abdb5/RESULT.json",
+          "run_id": "20261231T192210720899Z-dc2abdb5",
+          "verification_checkpoint": "20261231T192210785779Z-40118ac0"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-046",
@@ -1334,15 +1404,29 @@
       "source_line": 107,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-03"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/adapters.py",
+        "pmcm/context.py",
+        "pmcm/sessions.py",
+        "pmcm/tasks.py",
+        "pmcm/records.py",
+        "tests/test_workflow.py"
+      ],
       "acceptance_criteria": [
         "Configure window and output reservation and observe their difference as input budget."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-03-workflow",
+          "result": ".project-memory/test-evidence/20261231T192210720899Z-dc2abdb5/RESULT.json",
+          "run_id": "20261231T192210720899Z-dc2abdb5",
+          "verification_checkpoint": "20261231T192210785779Z-40118ac0"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-048",
@@ -1351,15 +1435,29 @@
       "source_line": 108,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-03"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/adapters.py",
+        "pmcm/context.py",
+        "pmcm/sessions.py",
+        "pmcm/tasks.py",
+        "pmcm/records.py",
+        "tests/test_workflow.py"
+      ],
       "acceptance_criteria": [
         "Test accepted endpoints and rejection outside the 4096–1048576 range."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-03-workflow",
+          "result": ".project-memory/test-evidence/20261231T192210720899Z-dc2abdb5/RESULT.json",
+          "run_id": "20261231T192210720899Z-dc2abdb5",
+          "verification_checkpoint": "20261231T192210785779Z-40118ac0"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-049",
@@ -1368,15 +1466,29 @@
       "source_line": 109,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-03"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/adapters.py",
+        "pmcm/context.py",
+        "pmcm/sessions.py",
+        "pmcm/tasks.py",
+        "pmcm/records.py",
+        "tests/test_workflow.py"
+      ],
       "acceptance_criteria": [
         "Report estimator identity and distinguish estimates from adapter-measured counts."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-03-workflow",
+          "result": ".project-memory/test-evidence/20261231T192210720899Z-dc2abdb5/RESULT.json",
+          "run_id": "20261231T192210720899Z-dc2abdb5",
+          "verification_checkpoint": "20261231T192210785779Z-40118ac0"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-050",
@@ -1385,15 +1497,29 @@
       "source_line": 110,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-03"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/adapters.py",
+        "pmcm/context.py",
+        "pmcm/sessions.py",
+        "pmcm/tasks.py",
+        "pmcm/records.py",
+        "tests/test_workflow.py"
+      ],
       "acceptance_criteria": [
         "Verify a deterministic conservative default estimate for UTF-8 content."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-03-workflow",
+          "result": ".project-memory/test-evidence/20261231T192210720899Z-dc2abdb5/RESULT.json",
+          "run_id": "20261231T192210720899Z-dc2abdb5",
+          "verification_checkpoint": "20261231T192210785779Z-40118ac0"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-051",
@@ -1402,15 +1528,29 @@
       "source_line": 111,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-03"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/adapters.py",
+        "pmcm/context.py",
+        "pmcm/sessions.py",
+        "pmcm/tasks.py",
+        "pmcm/records.py",
+        "tests/test_workflow.py"
+      ],
       "acceptance_criteria": [
         "Report counts, available input and threshold flags from the same calculation."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-03-workflow",
+          "result": ".project-memory/test-evidence/20261231T192210720899Z-dc2abdb5/RESULT.json",
+          "run_id": "20261231T192210720899Z-dc2abdb5",
+          "verification_checkpoint": "20261231T192210785779Z-40118ac0"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-052",
@@ -1419,15 +1559,29 @@
       "source_line": 112,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-03"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/adapters.py",
+        "pmcm/context.py",
+        "pmcm/sessions.py",
+        "pmcm/tasks.py",
+        "pmcm/records.py",
+        "tests/test_workflow.py"
+      ],
       "acceptance_criteria": [
         "Include higher-priority material first under a constrained budget."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-03-workflow",
+          "result": ".project-memory/test-evidence/20261231T192210720899Z-dc2abdb5/RESULT.json",
+          "run_id": "20261231T192210720899Z-dc2abdb5",
+          "verification_checkpoint": "20261231T192210785779Z-40118ac0"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-053",
@@ -1436,15 +1590,29 @@
       "source_line": 113,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-03"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/adapters.py",
+        "pmcm/context.py",
+        "pmcm/sessions.py",
+        "pmcm/tasks.py",
+        "pmcm/records.py",
+        "tests/test_workflow.py"
+      ],
       "acceptance_criteria": [
         "Include mandatory requirements and security policies or explicitly report unsatisfiable budget."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-03-workflow",
+          "result": ".project-memory/test-evidence/20261231T192210720899Z-dc2abdb5/RESULT.json",
+          "run_id": "20261231T192210720899Z-dc2abdb5",
+          "verification_checkpoint": "20261231T192210785779Z-40118ac0"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-054",
@@ -1453,15 +1621,29 @@
       "source_line": 114,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-03"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/adapters.py",
+        "pmcm/context.py",
+        "pmcm/sessions.py",
+        "pmcm/tasks.py",
+        "pmcm/records.py",
+        "tests/test_workflow.py"
+      ],
       "acceptance_criteria": [
         "Use the selected task and relevant search references when assembling context."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-03-workflow",
+          "result": ".project-memory/test-evidence/20261231T192210720899Z-dc2abdb5/RESULT.json",
+          "run_id": "20261231T192210720899Z-dc2abdb5",
+          "verification_checkpoint": "20261231T192210785779Z-40118ac0"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-055",
@@ -1470,15 +1652,29 @@
       "source_line": 115,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-03"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/adapters.py",
+        "pmcm/context.py",
+        "pmcm/sessions.py",
+        "pmcm/tasks.py",
+        "pmcm/records.py",
+        "tests/test_workflow.py"
+      ],
       "acceptance_criteria": [
         "Avoid duplicate optional content and retain source references."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-03-workflow",
+          "result": ".project-memory/test-evidence/20261231T192210720899Z-dc2abdb5/RESULT.json",
+          "run_id": "20261231T192210720899Z-dc2abdb5",
+          "verification_checkpoint": "20261231T192210785779Z-40118ac0"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-056",
@@ -1487,15 +1683,29 @@
       "source_line": 116,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-03"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/adapters.py",
+        "pmcm/context.py",
+        "pmcm/sessions.py",
+        "pmcm/tasks.py",
+        "pmcm/records.py",
+        "tests/test_workflow.py"
+      ],
       "acceptance_criteria": [
         "Repeat compaction and compare deterministic output, omissions and counts."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-03-workflow",
+          "result": ".project-memory/test-evidence/20261231T192210720899Z-dc2abdb5/RESULT.json",
+          "run_id": "20261231T192210720899Z-dc2abdb5",
+          "verification_checkpoint": "20261231T192210785779Z-40118ac0"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-057",
@@ -1504,15 +1714,29 @@
       "source_line": 117,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-03"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/adapters.py",
+        "pmcm/context.py",
+        "pmcm/sessions.py",
+        "pmcm/tasks.py",
+        "pmcm/records.py",
+        "tests/test_workflow.py"
+      ],
       "acceptance_criteria": [
         "Retrieve full source records after compaction."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-03-workflow",
+          "result": ".project-memory/test-evidence/20261231T192210720899Z-dc2abdb5/RESULT.json",
+          "run_id": "20261231T192210720899Z-dc2abdb5",
+          "verification_checkpoint": "20261231T192210785779Z-40118ac0"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-058",
@@ -1521,15 +1745,29 @@
       "source_line": 118,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-03"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/adapters.py",
+        "pmcm/context.py",
+        "pmcm/sessions.py",
+        "pmcm/tasks.py",
+        "pmcm/records.py",
+        "tests/test_workflow.py"
+      ],
       "acceptance_criteria": [
         "Produce a compact continuation package with selection and next actions."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-03-workflow",
+          "result": ".project-memory/test-evidence/20261231T192210720899Z-dc2abdb5/RESULT.json",
+          "run_id": "20261231T192210720899Z-dc2abdb5",
+          "verification_checkpoint": "20261231T192210785779Z-40118ac0"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-059",
@@ -1538,15 +1776,29 @@
       "source_line": 119,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-03"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/adapters.py",
+        "pmcm/context.py",
+        "pmcm/sessions.py",
+        "pmcm/tasks.py",
+        "pmcm/records.py",
+        "tests/test_workflow.py"
+      ],
       "acceptance_criteria": [
         "List omitted items with reasons and retrieval identifiers."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-03-workflow",
+          "result": ".project-memory/test-evidence/20261231T192210720899Z-dc2abdb5/RESULT.json",
+          "run_id": "20261231T192210720899Z-dc2abdb5",
+          "verification_checkpoint": "20261231T192210785779Z-40118ac0"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-060",
@@ -1555,15 +1807,29 @@
       "source_line": 120,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-03"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/adapters.py",
+        "pmcm/context.py",
+        "pmcm/sessions.py",
+        "pmcm/tasks.py",
+        "pmcm/records.py",
+        "tests/test_workflow.py"
+      ],
       "acceptance_criteria": [
         "Store context policy per project without provider-specific fields."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-03-workflow",
+          "result": ".project-memory/test-evidence/20261231T192210720899Z-dc2abdb5/RESULT.json",
+          "run_id": "20261231T192210720899Z-dc2abdb5",
+          "verification_checkpoint": "20261231T192210785779Z-40118ac0"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-061",
@@ -1572,15 +1838,29 @@
       "source_line": 139,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-03"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/adapters.py",
+        "pmcm/context.py",
+        "pmcm/sessions.py",
+        "pmcm/tasks.py",
+        "pmcm/records.py",
+        "tests/test_workflow.py"
+      ],
       "acceptance_criteria": [
         "Give tasks stable IDs independent of title edits and sessions."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-03-workflow",
+          "result": ".project-memory/test-evidence/20261231T192210720899Z-dc2abdb5/RESULT.json",
+          "run_id": "20261231T192210720899Z-dc2abdb5",
+          "verification_checkpoint": "20261231T192210785779Z-40118ac0"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-062",
@@ -1589,15 +1869,29 @@
       "source_line": 140,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-03"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/adapters.py",
+        "pmcm/context.py",
+        "pmcm/sessions.py",
+        "pmcm/tasks.py",
+        "pmcm/records.py",
+        "tests/test_workflow.py"
+      ],
       "acceptance_criteria": [
         "Persist and resolve task-to-requirement links."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-03-workflow",
+          "result": ".project-memory/test-evidence/20261231T192210720899Z-dc2abdb5/RESULT.json",
+          "run_id": "20261231T192210720899Z-dc2abdb5",
+          "verification_checkpoint": "20261231T192210785779Z-40118ac0"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-063",
@@ -1606,15 +1900,29 @@
       "source_line": 141,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-03"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/adapters.py",
+        "pmcm/context.py",
+        "pmcm/sessions.py",
+        "pmcm/tasks.py",
+        "pmcm/records.py",
+        "tests/test_workflow.py"
+      ],
       "acceptance_criteria": [
         "Validate priority and dependency identifiers before committing."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-03-workflow",
+          "result": ".project-memory/test-evidence/20261231T192210720899Z-dc2abdb5/RESULT.json",
+          "run_id": "20261231T192210720899Z-dc2abdb5",
+          "verification_checkpoint": "20261231T192210785779Z-40118ac0"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-064",
@@ -1623,15 +1931,29 @@
       "source_line": 142,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-03"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/adapters.py",
+        "pmcm/context.py",
+        "pmcm/sessions.py",
+        "pmcm/tasks.py",
+        "pmcm/records.py",
+        "tests/test_workflow.py"
+      ],
       "acceptance_criteria": [
         "Reject absent acceptance criteria and expose saved criteria."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-03-workflow",
+          "result": ".project-memory/test-evidence/20261231T192210720899Z-dc2abdb5/RESULT.json",
+          "run_id": "20261231T192210720899Z-dc2abdb5",
+          "verification_checkpoint": "20261231T192210785779Z-40118ac0"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-065",
@@ -1640,15 +1962,29 @@
       "source_line": 143,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-03"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/adapters.py",
+        "pmcm/context.py",
+        "pmcm/sessions.py",
+        "pmcm/tasks.py",
+        "pmcm/records.py",
+        "tests/test_workflow.py"
+      ],
       "acceptance_criteria": [
         "Persist task status and progress changes."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-03-workflow",
+          "result": ".project-memory/test-evidence/20261231T192210720899Z-dc2abdb5/RESULT.json",
+          "run_id": "20261231T192210720899Z-dc2abdb5",
+          "verification_checkpoint": "20261231T192210785779Z-40118ac0"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-066",
@@ -1657,15 +1993,29 @@
       "source_line": 144,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-03"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/adapters.py",
+        "pmcm/context.py",
+        "pmcm/sessions.py",
+        "pmcm/tasks.py",
+        "pmcm/records.py",
+        "tests/test_workflow.py"
+      ],
       "acceptance_criteria": [
         "Select the same prioritized eligible task on repeated calls."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-03-workflow",
+          "result": ".project-memory/test-evidence/20261231T192210720899Z-dc2abdb5/RESULT.json",
+          "run_id": "20261231T192210720899Z-dc2abdb5",
+          "verification_checkpoint": "20261231T192210785779Z-40118ac0"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-067",
@@ -1674,15 +2024,29 @@
       "source_line": 145,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-03"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/adapters.py",
+        "pmcm/context.py",
+        "pmcm/sessions.py",
+        "pmcm/tasks.py",
+        "pmcm/records.py",
+        "tests/test_workflow.py"
+      ],
       "acceptance_criteria": [
         "Reject dependency cycles and leave the previous graph intact."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-03-workflow",
+          "result": ".project-memory/test-evidence/20261231T192210720899Z-dc2abdb5/RESULT.json",
+          "run_id": "20261231T192210720899Z-dc2abdb5",
+          "verification_checkpoint": "20261231T192210785779Z-40118ac0"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-068",
@@ -1691,15 +2055,29 @@
       "source_line": 146,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-03"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/adapters.py",
+        "pmcm/context.py",
+        "pmcm/sessions.py",
+        "pmcm/tasks.py",
+        "pmcm/records.py",
+        "tests/test_workflow.py"
+      ],
       "acceptance_criteria": [
         "Record failure and blocked reasons and support resuming eligibility."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-03-workflow",
+          "result": ".project-memory/test-evidence/20261231T192210720899Z-dc2abdb5/RESULT.json",
+          "run_id": "20261231T192210720899Z-dc2abdb5",
+          "verification_checkpoint": "20261231T192210785779Z-40118ac0"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-069",
@@ -1710,7 +2088,7 @@
       "mandatory": true,
       "status": "NOT_STARTED",
       "task_ids": [
-        "P1-03"
+        "P1-04"
       ],
       "implementation_files": [],
       "acceptance_criteria": [
@@ -1725,15 +2103,29 @@
       "source_line": 148,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-03"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/adapters.py",
+        "pmcm/context.py",
+        "pmcm/sessions.py",
+        "pmcm/tasks.py",
+        "pmcm/records.py",
+        "tests/test_workflow.py"
+      ],
       "acceptance_criteria": [
         "Resume the active unfinished task by stable ID."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-03-workflow",
+          "result": ".project-memory/test-evidence/20261231T192210720899Z-dc2abdb5/RESULT.json",
+          "run_id": "20261231T192210720899Z-dc2abdb5",
+          "verification_checkpoint": "20261231T192210785779Z-40118ac0"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-071",
@@ -1742,15 +2134,29 @@
       "source_line": 155,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-03"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/adapters.py",
+        "pmcm/context.py",
+        "pmcm/sessions.py",
+        "pmcm/tasks.py",
+        "pmcm/records.py",
+        "tests/test_workflow.py"
+      ],
       "acceptance_criteria": [
         "Create a session and recover it after restarting the service."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-03-workflow",
+          "result": ".project-memory/test-evidence/20261231T192210720899Z-dc2abdb5/RESULT.json",
+          "run_id": "20261231T192210720899Z-dc2abdb5",
+          "verification_checkpoint": "20261231T192210785779Z-40118ac0"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-072",
@@ -1759,15 +2165,29 @@
       "source_line": 156,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-03"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/adapters.py",
+        "pmcm/context.py",
+        "pmcm/sessions.py",
+        "pmcm/tasks.py",
+        "pmcm/records.py",
+        "tests/test_workflow.py"
+      ],
       "acceptance_criteria": [
         "Preserve and list independently generated session identifiers."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-03-workflow",
+          "result": ".project-memory/test-evidence/20261231T192210720899Z-dc2abdb5/RESULT.json",
+          "run_id": "20261231T192210720899Z-dc2abdb5",
+          "verification_checkpoint": "20261231T192210785779Z-40118ac0"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-073",
@@ -1776,15 +2196,29 @@
       "source_line": 157,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-03"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/adapters.py",
+        "pmcm/context.py",
+        "pmcm/sessions.py",
+        "pmcm/tasks.py",
+        "pmcm/records.py",
+        "tests/test_workflow.py"
+      ],
       "acceptance_criteria": [
         "List timestamped historical sessions and current status."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-03-workflow",
+          "result": ".project-memory/test-evidence/20261231T192210720899Z-dc2abdb5/RESULT.json",
+          "run_id": "20261231T192210720899Z-dc2abdb5",
+          "verification_checkpoint": "20261231T192210785779Z-40118ac0"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-074",
@@ -1793,15 +2227,29 @@
       "source_line": 158,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-03"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/adapters.py",
+        "pmcm/context.py",
+        "pmcm/sessions.py",
+        "pmcm/tasks.py",
+        "pmcm/records.py",
+        "tests/test_workflow.py"
+      ],
       "acceptance_criteria": [
         "Associate tasks, events and generated context with the chosen session."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-03-workflow",
+          "result": ".project-memory/test-evidence/20261231T192210720899Z-dc2abdb5/RESULT.json",
+          "run_id": "20261231T192210720899Z-dc2abdb5",
+          "verification_checkpoint": "20261231T192210785779Z-40118ac0"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-075",
@@ -1810,15 +2258,29 @@
       "source_line": 159,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-03"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/adapters.py",
+        "pmcm/context.py",
+        "pmcm/sessions.py",
+        "pmcm/tasks.py",
+        "pmcm/records.py",
+        "tests/test_workflow.py"
+      ],
       "acceptance_criteria": [
         "Resume an existing logical session without losing history."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-03-workflow",
+          "result": ".project-memory/test-evidence/20261231T192210720899Z-dc2abdb5/RESULT.json",
+          "run_id": "20261231T192210720899Z-dc2abdb5",
+          "verification_checkpoint": "20261231T192210785779Z-40118ac0"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-076",
@@ -1827,15 +2289,29 @@
       "source_line": 160,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-03"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/adapters.py",
+        "pmcm/context.py",
+        "pmcm/sessions.py",
+        "pmcm/tasks.py",
+        "pmcm/records.py",
+        "tests/test_workflow.py"
+      ],
       "acceptance_criteria": [
         "Close an active session and create its successor atomically."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-03-workflow",
+          "result": ".project-memory/test-evidence/20261231T192210720899Z-dc2abdb5/RESULT.json",
+          "run_id": "20261231T192210720899Z-dc2abdb5",
+          "verification_checkpoint": "20261231T192210785779Z-40118ac0"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-077",
@@ -1844,15 +2320,29 @@
       "source_line": 161,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-03"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/adapters.py",
+        "pmcm/context.py",
+        "pmcm/sessions.py",
+        "pmcm/tasks.py",
+        "pmcm/records.py",
+        "tests/test_workflow.py"
+      ],
       "acceptance_criteria": [
         "Produce rollover and continuation packages with task and context references."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-03-workflow",
+          "result": ".project-memory/test-evidence/20261231T192210720899Z-dc2abdb5/RESULT.json",
+          "run_id": "20261231T192210720899Z-dc2abdb5",
+          "verification_checkpoint": "20261231T192210785779Z-40118ac0"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-078",
@@ -1861,15 +2351,29 @@
       "source_line": 162,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-03"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/adapters.py",
+        "pmcm/context.py",
+        "pmcm/sessions.py",
+        "pmcm/tasks.py",
+        "pmcm/records.py",
+        "tests/test_workflow.py"
+      ],
       "acceptance_criteria": [
         "Verify old sessions and associations remain inspectable."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-03-workflow",
+          "result": ".project-memory/test-evidence/20261231T192210720899Z-dc2abdb5/RESULT.json",
+          "run_id": "20261231T192210720899Z-dc2abdb5",
+          "verification_checkpoint": "20261231T192210785779Z-40118ac0"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-079",
@@ -1878,15 +2382,29 @@
       "source_line": 163,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-03"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/adapters.py",
+        "pmcm/context.py",
+        "pmcm/sessions.py",
+        "pmcm/tasks.py",
+        "pmcm/records.py",
+        "tests/test_workflow.py"
+      ],
       "acceptance_criteria": [
         "Run logical transitions through a deterministic mock adapter."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-03-workflow",
+          "result": ".project-memory/test-evidence/20261231T192210720899Z-dc2abdb5/RESULT.json",
+          "run_id": "20261231T192210720899Z-dc2abdb5",
+          "verification_checkpoint": "20261231T192210785779Z-40118ac0"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-080",
@@ -3503,15 +4021,29 @@
       "source_line": 352,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-03"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/adapters.py",
+        "pmcm/context.py",
+        "pmcm/sessions.py",
+        "pmcm/tasks.py",
+        "pmcm/records.py",
+        "tests/test_workflow.py"
+      ],
       "acceptance_criteria": [
         "Expose provider-independent types and operations suitable for a model adapter."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-03-workflow",
+          "result": ".project-memory/test-evidence/20261231T192210720899Z-dc2abdb5/RESULT.json",
+          "run_id": "20261231T192210720899Z-dc2abdb5",
+          "verification_checkpoint": "20261231T192210785779Z-40118ac0"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-169",
@@ -3520,15 +4052,29 @@
       "source_line": 353,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-03"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/adapters.py",
+        "pmcm/context.py",
+        "pmcm/sessions.py",
+        "pmcm/tasks.py",
+        "pmcm/records.py",
+        "tests/test_workflow.py"
+      ],
       "acceptance_criteria": [
         "Expose protocol boundaries with no agent-vendor dependency."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-03-workflow",
+          "result": ".project-memory/test-evidence/20261231T192210720899Z-dc2abdb5/RESULT.json",
+          "run_id": "20261231T192210720899Z-dc2abdb5",
+          "verification_checkpoint": "20261231T192210785779Z-40118ac0"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-170",
@@ -3537,15 +4083,29 @@
       "source_line": 354,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-03"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/adapters.py",
+        "pmcm/context.py",
+        "pmcm/sessions.py",
+        "pmcm/tasks.py",
+        "pmcm/records.py",
+        "tests/test_workflow.py"
+      ],
       "acceptance_criteria": [
         "Allow a deterministic tokenizer substitute with truthful count origin reporting."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-03-workflow",
+          "result": ".project-memory/test-evidence/20261231T192210720899Z-dc2abdb5/RESULT.json",
+          "run_id": "20261231T192210720899Z-dc2abdb5",
+          "verification_checkpoint": "20261231T192210785779Z-40118ac0"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-171",
@@ -3554,15 +4114,29 @@
       "source_line": 355,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-03"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/adapters.py",
+        "pmcm/context.py",
+        "pmcm/sessions.py",
+        "pmcm/tasks.py",
+        "pmcm/records.py",
+        "tests/test_workflow.py"
+      ],
       "acceptance_criteria": [
         "Allow a local retrieval implementation to satisfy a documented protocol."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-03-workflow",
+          "result": ".project-memory/test-evidence/20261231T192210720899Z-dc2abdb5/RESULT.json",
+          "run_id": "20261231T192210720899Z-dc2abdb5",
+          "verification_checkpoint": "20261231T192210785779Z-40118ac0"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-172",
@@ -3571,15 +4145,29 @@
       "source_line": 356,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-03"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/adapters.py",
+        "pmcm/context.py",
+        "pmcm/sessions.py",
+        "pmcm/tasks.py",
+        "pmcm/records.py",
+        "tests/test_workflow.py"
+      ],
       "acceptance_criteria": [
         "Provide bounded deterministic summarization without mutating inputs."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-03-workflow",
+          "result": ".project-memory/test-evidence/20261231T192210720899Z-dc2abdb5/RESULT.json",
+          "run_id": "20261231T192210720899Z-dc2abdb5",
+          "verification_checkpoint": "20261231T192210785779Z-40118ac0"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-173",
@@ -3588,15 +4176,29 @@
       "source_line": 357,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-03"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/adapters.py",
+        "pmcm/context.py",
+        "pmcm/sessions.py",
+        "pmcm/tasks.py",
+        "pmcm/records.py",
+        "tests/test_workflow.py"
+      ],
       "acceptance_criteria": [
         "Expose session transition contracts independent of provider process lifecycle."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-03-workflow",
+          "result": ".project-memory/test-evidence/20261231T192210720899Z-dc2abdb5/RESULT.json",
+          "run_id": "20261231T192210720899Z-dc2abdb5",
+          "verification_checkpoint": "20261231T192210785779Z-40118ac0"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-174",
@@ -3605,15 +4207,29 @@
       "source_line": 358,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-03"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/adapters.py",
+        "pmcm/context.py",
+        "pmcm/sessions.py",
+        "pmcm/tasks.py",
+        "pmcm/records.py",
+        "tests/test_workflow.py"
+      ],
       "acceptance_criteria": [
         "Use deterministic adapters in tests and identify them as simulations."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-03-workflow",
+          "result": ".project-memory/test-evidence/20261231T192210720899Z-dc2abdb5/RESULT.json",
+          "run_id": "20261231T192210720899Z-dc2abdb5",
+          "verification_checkpoint": "20261231T192210785779Z-40118ac0"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-175",
@@ -3707,15 +4323,29 @@
       "source_line": 369,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-03"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/adapters.py",
+        "pmcm/context.py",
+        "pmcm/sessions.py",
+        "pmcm/tasks.py",
+        "pmcm/records.py",
+        "tests/test_workflow.py"
+      ],
       "acceptance_criteria": [
         "Test exact budget limits, mandatory overload and deterministic compaction."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-03-workflow",
+          "result": ".project-memory/test-evidence/20261231T192210720899Z-dc2abdb5/RESULT.json",
+          "run_id": "20261231T192210720899Z-dc2abdb5",
+          "verification_checkpoint": "20261231T192210785779Z-40118ac0"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-181",
@@ -3724,15 +4354,29 @@
       "source_line": 370,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-03"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/adapters.py",
+        "pmcm/context.py",
+        "pmcm/sessions.py",
+        "pmcm/tasks.py",
+        "pmcm/records.py",
+        "tests/test_workflow.py"
+      ],
       "acceptance_criteria": [
         "Test dependency ordering, cycle rejection and unchanged state on failure."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-03-workflow",
+          "result": ".project-memory/test-evidence/20261231T192210720899Z-dc2abdb5/RESULT.json",
+          "run_id": "20261231T192210720899Z-dc2abdb5",
+          "verification_checkpoint": "20261231T192210785779Z-40118ac0"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-182",
