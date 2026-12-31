@@ -92,6 +92,7 @@ class Requirements:
 
     def decompose(self, selector, parent, req_id, body, rationale):
         text(rationale, "Decomposition rationale", 8192)
+        text(body, "Child requirement", 65536)
         if not isinstance(req_id, str) or not ID_PATTERN.fullmatch(req_id):
             raise PMCMError("Invalid child requirement ID.")
         with self.store.transaction(write=True) as db:

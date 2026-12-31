@@ -5,6 +5,7 @@ import shutil
 import subprocess
 import sys
 import unittest
+from unittest.mock import patch
 
 from pmcm.errors import IntegrityError
 from pmcm.git import inspect_git
@@ -76,6 +77,10 @@ class RecoveryTest(StoreFixture):
         self.assertEqual(failed["metadata"]["exit_code"], 3)
         timeout = verification.run("Recovery", [sys.executable, "-c", "import time; time.sleep(3)"], timeout=1)
         self.assertEqual(timeout["metadata"]["status"], "TIMED_OUT")
+        with patch("pmcm.verification.capture", side_effect=KeyboardInterrupt):
+            interrupted = verification.run("Recovery", [sys.executable, "-c", "pass"])
+        self.assertEqual(interrupted["metadata"]["status"], "INTERRUPTED")
+        self.assertIsNotNone(interrupted["metadata"]["completed_at"])
         evidence = verification.run("Recovery", [sys.executable, "-c", "print('test output')"],
                                     task_id=task["id"], label="synthetic build")
         self.assertEqual(evidence["metadata"]["stdout"], "test output\n")

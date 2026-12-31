@@ -60,12 +60,20 @@ final class DashboardSmoke: NSObject, WKNavigationDelegate {
                     await wait(() => panel.querySelector("pre")?.textContent.includes("uniqueneedle"));
                     document.querySelector('[data-view="context"]').click();
                     await wait(() => panel.querySelector("meter"));
+                    for (const [view, label] of [
+                      ["requirements", "REQ-101"], ["tasks", "Browser task"],
+                      ["sessions", "Browser session"], ["recovery", "Next actions"],
+                      ["verification", "Browser verification"]
+                    ]) {
+                      document.querySelector('[data-view="' + view + '"]').click();
+                      await wait(() => panelHas(label));
+                    }
                     document.querySelector('[data-view="resources"]').click();
                     await wait(() => byId("resource-database_max"));
                     byId("resource-database_max").value = "1";
                     submit(panel.querySelector("form"));
                     await wait(() => panelHas("database exceeds"));
-                    return "WebKit verified authentication, project switching, empty state, record search, context meter and resource settings.";
+                    return "WebKit verified authentication, project switching, empty state, record search, context, requirements, tasks, sessions, recovery, verification and resource settings.";
                     """,
                     arguments: ["token": ProcessInfo.processInfo.environment["PMCM_API_TOKEN"] ?? ""],
                     in: nil,

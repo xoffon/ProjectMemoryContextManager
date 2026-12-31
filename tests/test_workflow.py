@@ -31,6 +31,7 @@ class WorkflowTest(StoreFixture):
         self.assertEqual(self.tasks.next("Demo")["metadata"]["progress"], 25)
         self.tasks.update("Demo", first["id"], "FAILED", reason="Fixture failed")
         self.assertIsNone(self.tasks.next("Demo"))
+        self.assertEqual(Requirements(self.store).coverage("Demo")["counts"]["blocked"], 1)
         self.tasks.update("Demo", first["id"], "PENDING")
         self.tasks.update("Demo", first["id"], "IN_PROGRESS")
         self.tasks.update("Demo", first["id"], "COMPLETED")

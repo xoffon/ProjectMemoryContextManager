@@ -6,7 +6,6 @@ from .adapters import ByteEstimator, DeterministicSummarizer
 from .errors import Conflict, PMCMError
 from .projects import require_project
 from .records import get_record, put_record, record_view, search_records
-from .store import append_event
 from .tasks import eligible, next_task, task_graph
 from .util import integer, text
 

@@ -37,3 +37,14 @@ No product tests have been executed.
 - P1-06: P1-06-cli-help PASSED. Evidence .project-memory/test-evidence/20261231T194830220102Z-be645705/RESULT.json.
 - P1-06: P1-06-interfaces PASSED. Evidence .project-memory/test-evidence/20261231T194907198950Z-ccc44a98/RESULT.json.
 - P1-06: P1-06-dashboard-browser PASSED. Evidence .project-memory/test-evidence/20261231T195120987445Z-d52bb27e/RESULT.json.
+
+- P1-07: P1-07-wheel-build PASSED. Evidence .project-memory/test-evidence/20261231T195431927660Z-c5b6ffec/RESULT.json.
+- P1-07: P1-07-offline-install-py312 PASSED. Evidence .project-memory/test-evidence/20261231T195437985988Z-ff32a6eb/RESULT.json.
+- P1-07: P1-07-offline-install-py314 PASSED. Evidence .project-memory/test-evidence/20261231T195500534640Z-dcb6bea7/RESULT.json.
+- P1-07: P1-07-tests-py312 PASSED. Evidence .project-memory/test-evidence/20261231T195556570728Z-88d1385d/RESULT.json.
+- P1-07: P1-07-tests-py314 PASSED. Evidence .project-memory/test-evidence/20261231T195605448797Z-dc78bf8e/RESULT.json.
+- P1-07: P1-07-installed-dashboard PASSED. Evidence .project-memory/test-evidence/20261231T195613498737Z-f6fa2fca/RESULT.json.
+- P1-07: P1-07-compatibility PASSED. Evidence .project-memory/test-evidence/20261231T195620470860Z-fc966211/RESULT.json.
+- P1-07: P1-07-traceability PASSED. Evidence .project-memory/test-evidence/20261231T195732609725Z-add87c47/RESULT.json.
+
+Resolved test-harness failures. P1-02 duplicated inherited fixtures on its first run (20261231T191912996146Z-6f96433a). The first WebKit smoke test used an incompatible completion-handler signature (20261231T195006546154Z-f9da6d53). The corrected runs passed.

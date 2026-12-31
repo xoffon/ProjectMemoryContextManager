@@ -21,13 +21,26 @@ def main():
         subprocess.run(["swiftc", "-module-cache-path", str(runtime / "swift-module-cache"),
                         str(project / "tests/dashboard_smoke.swift"), "-o", str(executable)],
                        check=True, timeout=100, cwd=project)
-        cli = [sys.executable, "-B", "-m", "pmcm.cli", "--db", str(root / "state.sqlite3")]
+        installed = os.environ.get("PMCM_INSTALLED_CLI")
+        cli = [installed] if installed else [sys.executable, "-B", "-m", "pmcm.cli"]
+        cli += ["--db", str(root / "state.sqlite3")]
         (root / "one").mkdir()
         (root / "two").mkdir()
         for name in ("one", "two"):
             subprocess.run(cli + ["project", "add", name, str(root / name)], check=True, capture_output=True)
         subprocess.run(cli + ["memory", "put", "-p", "one", "overview", "Live overview for WebKit",
                               "--body", "uniqueneedle synthetic fixture"], check=True, capture_output=True)
+        baseline = root / "one" / "requirements.md"
+        baseline.write_text("REQ-101: Browser coverage tracks live requirements.\n", encoding="utf-8")
+        commands = [
+            ["requirements", "import", "-p", "one", str(baseline)],
+            ["task", "create", "-p", "one", "Browser task", "--criterion", "Rendered in the queue"],
+            ["session", "start", "-p", "one", "--title", "Browser session"],
+            ["memory", "checkpoint", "-p", "one"],
+            ["verify", "-p", "one", "--label", "Browser verification", "--", sys.executable, "-B", "-c", "pass"],
+        ]
+        for command in commands:
+            subprocess.run(cli + command, check=True, capture_output=True)
         with socket.socket() as sock:
             sock.bind(("127.0.0.1", 0))
             port = sock.getsockname()[1]

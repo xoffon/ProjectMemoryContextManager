@@ -17,6 +17,10 @@ def inspect_git(root):
         return {"available": False, "reason": "External Git metadata is outside the project boundary."}
     if not metadata.is_dir():
         return {"available": False, "reason": "No repository metadata directory at the registered root."}
+    for name in ("config", "HEAD", "index", "objects", "refs"):
+        item = metadata / name
+        if item.is_symlink() or item.is_junction():
+            return {"available": False, "reason": "Linked Git metadata is excluded."}
     for path in ("commondir", "objects/info/alternates"):
         component = metadata / path
         if component.exists() or component.is_symlink():
@@ -35,6 +39,12 @@ def inspect_git(root):
             raise PMCMError("Git inspection could not start.") from exc
         return result["stdout"] if result["status"] == "PASSED" and not result["truncated"] else None
 
+    configuration = read("config", "--local", "--no-includes", "--null", "--name-only", "--list")
+    if configuration is None or any(
+        key.lower().startswith((b"include.", b"includeif.", b"filter."))
+        for key in configuration.split(b"\0")
+    ):
+        return {"available": False, "reason": "Git configuration includes external programs or files."}
     top = read("rev-parse", "--show-toplevel")
     if top is None or Path(os.fsdecode(top).strip()) != root:
         return {"available": False, "reason": "Git could not confirm the registered repository boundary."}

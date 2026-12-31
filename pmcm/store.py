@@ -6,7 +6,7 @@ from pathlib import Path
 import sqlite3
 
 from .errors import IntegrityError, PMCMError
-from .util import checked_path, identifier, json_text, timestamp
+from .util import checked_path, json_text, timestamp
 
 APPLICATION_ID = 0x504D434D
 MIGRATIONS = (

@@ -6,3 +6,4 @@
 - P1-04 Checkpoints, recovery, Git, verification and resources
 - P1-05 Security, isolation and portable memory backups
 - P1-06 CLI, authenticated API and functional dashboard
+- P1-07 Installed acceptance, documentation and demonstration
