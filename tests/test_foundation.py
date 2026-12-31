@@ -9,7 +9,7 @@ from pmcm.projects import Projects
 from pmcm.store import APPLICATION_ID, MIGRATIONS, Store
 
 
-class FoundationTest(unittest.TestCase):
+class StoreFixture(unittest.TestCase):
     def setUp(self):
         self.directory = tempfile.TemporaryDirectory(dir=os.environ.get("PMCM_TEST_ROOT"))
         self.addCleanup(self.directory.cleanup)
@@ -17,6 +17,8 @@ class FoundationTest(unittest.TestCase):
         self.db_path = self.root / "state" / "memory.sqlite3"
         self.store = Store(self.db_path)
 
+
+class FoundationTest(StoreFixture):
     def test_migration_preserves_registry_and_rejects_future_version(self):
         old = self.root / "previous.sqlite3"
         with sqlite3.connect(old) as db:
@@ -24,7 +26,9 @@ class FoundationTest(unittest.TestCase):
                 db.execute(statement)
             db.execute(f"PRAGMA application_id = {APPLICATION_ID}")
             db.execute("PRAGMA user_version = 1")
-        existing = Projects(Store(old)).add("Old Project", self.root)
+            db.execute("INSERT INTO projects VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                       ("old-id", "Old Project", "old project", str(self.root), "active", "", "{}", "then", "then"))
+        existing = {"id": "old-id"}
         self.assertEqual(existing["id"], Projects(Store(old)).get("Old Project")["id"])
         self.assertTrue(Store(old).doctor()["fts5"])
         with sqlite3.connect(old) as db:

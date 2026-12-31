@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-31T19:15:47.289875+00:00",
+  "generated_at": "2026-12-31T19:19:46.069656+00:00",
   "files": {
     ".gitignore": {
       "status": "OK",
@@ -17,15 +17,35 @@
       "size": 79,
       "sha256": "285b8800ec42f45b9cd7366c434346f3d035f4d0899160eb99504661b5a56383"
     },
+    "pmcm/archives.py": {
+      "status": "OK",
+      "size": 5450,
+      "sha256": "75015255e57ed63562f060651bbe377c1b98d98d8445e85071da6d0cd497d23e"
+    },
     "pmcm/errors.py": {
       "status": "OK",
       "size": 435,
       "sha256": "f023cbc8aa5f45f111e1d36ed87904e3e50c11d6c65ff7b59c3a1ad0ccbc4dc8"
     },
+    "pmcm/imports.py": {
+      "status": "OK",
+      "size": 2562,
+      "sha256": "e07e1d65ed4691779815686b05c8eb605ad1da9a54f9707057b65f749e1ca80c"
+    },
     "pmcm/projects.py": {
       "status": "OK",
       "size": 3877,
       "sha256": "b3e8ba16cf50dd699fd9541fbdf5775bdcf6b79ff4b33d927dee60bfb5cb2bc6"
+    },
+    "pmcm/records.py": {
+      "status": "OK",
+      "size": 8676,
+      "sha256": "46de009065940b7a467d12591e1f2c0a1806d099ab9eaaf017fc18d918f33697"
+    },
+    "pmcm/requirements.py": {
+      "status": "OK",
+      "size": 7977,
+      "sha256": "04a958eaa9e55a1003d46f6eab30a8f41e96c956a813c9e2e1c73ac5fdef17e8"
     },
     "pmcm/store.py": {
       "status": "OK",
@@ -79,8 +99,13 @@
     },
     "tests/test_foundation.py": {
       "status": "OK",
-      "size": 3444,
-      "sha256": "9d5ab13e2058b568f3bc2eccc3d743c9ca4c11b50f5ccb68b1b260c8121a81cc"
+      "size": 3644,
+      "sha256": "a23cfb0a026257976e89703f822c948fdcf1440fd1249bfdc39b5bfa1921c5fb"
+    },
+    "tests/test_records.py": {
+      "status": "OK",
+      "size": 5684,
+      "sha256": "09fca5b22c0d0a51467a8cc4d843855b892e38b00432ff64b732937cbd2e7603"
     }
   }
 }

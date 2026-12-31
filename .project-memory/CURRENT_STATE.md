@@ -1,3 +1,3 @@
 # Current State
 
-7/200 requirements currently verified. SQLite migrations, project registry, isolated dependency installation and initial wheel build passed. Integrated requirements are assigned to the tasks that can verify them.
+40/200 requirements currently verified. Eight tests passed, including a 5000-message streamed import, archive rollback, source integrity, project-scoped search and record history. Corrected duplicated inherited test cases after the initial run.

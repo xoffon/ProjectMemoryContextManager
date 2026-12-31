@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project_id": "25c84b7a-7040-4326-9a1e-47f47a2ee32b",
-  "updated_at": "2026-12-31T19:15:47.267799+00:00",
+  "updated_at": "2026-12-31T19:19:46.047224+00:00",
   "tasks": [
     {
       "task_id": "P1-01",
@@ -72,7 +72,7 @@
       "title": "Requirements, project memory, search and archives",
       "phase": 1,
       "priority": 20,
-      "status": "READY",
+      "status": "VERIFIED",
       "dependencies": [
         "P1-01"
       ],
@@ -84,16 +84,12 @@
         "REQ-020",
         "REQ-021",
         "REQ-022",
-        "REQ-023",
-        "REQ-024",
         "REQ-025",
         "REQ-026",
         "REQ-027",
         "REQ-028",
         "REQ-029",
-        "REQ-030",
         "REQ-031",
-        "REQ-032",
         "REQ-033",
         "REQ-034",
         "REQ-035",
@@ -101,12 +97,9 @@
         "REQ-037",
         "REQ-038",
         "REQ-039",
-        "REQ-040",
-        "REQ-041",
         "REQ-042",
         "REQ-043",
         "REQ-044",
-        "REQ-045",
         "REQ-046",
         "REQ-094",
         "REQ-095",
@@ -127,19 +120,38 @@
         "Meet the individual criteria in REQUIREMENTS_MATRIX.json for every linked requirement.",
         "Run feature-scoped verification and persist observed evidence and traceability before promotion."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-02-records",
+          "result": ".project-memory/test-evidence/20261231T191931293458Z-15c93496/RESULT.json",
+          "run_id": "20261231T191931293458Z-15c93496",
+          "verification_checkpoint": "20261231T191931360060Z-fa957793"
+        }
+      ],
+      "implementation_files": [
+        "pmcm/records.py",
+        "pmcm/requirements.py",
+        "pmcm/imports.py",
+        "pmcm/archives.py",
+        "tests/test_records.py",
+        "tests/test_foundation.py"
+      ]
     },
     {
       "task_id": "P1-03",
       "title": "Tasks, context, sessions and adapter contracts",
       "phase": 1,
       "priority": 30,
-      "status": "PENDING",
+      "status": "READY",
       "dependencies": [
         "P1-02"
       ],
       "requirement_ids": [
         "REQ-014",
+        "REQ-030",
+        "REQ-040",
+        "REQ-041",
+        "REQ-045",
         "REQ-047",
         "REQ-048",
         "REQ-049",
@@ -206,6 +218,9 @@
         "P1-03"
       ],
       "requirement_ids": [
+        "REQ-023",
+        "REQ-024",
+        "REQ-032",
         "REQ-080",
         "REQ-081",
         "REQ-082",

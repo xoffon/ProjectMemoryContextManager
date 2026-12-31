@@ -80,15 +80,29 @@
       "source_line": 33,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-02"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/records.py",
+        "pmcm/requirements.py",
+        "pmcm/imports.py",
+        "pmcm/archives.py",
+        "tests/test_records.py",
+        "tests/test_foundation.py"
+      ],
       "acceptance_criteria": [
         "Query a migrated FTS5 index and observe correctly scoped matches."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-02-records",
+          "result": ".project-memory/test-evidence/20261231T191931293458Z-15c93496/RESULT.json",
+          "run_id": "20261231T191931293458Z-15c93496",
+          "verification_checkpoint": "20261231T191931360060Z-fa957793"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-004",
@@ -97,15 +111,29 @@
       "source_line": 34,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-02"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/records.py",
+        "pmcm/requirements.py",
+        "pmcm/imports.py",
+        "pmcm/archives.py",
+        "tests/test_records.py",
+        "tests/test_foundation.py"
+      ],
       "acceptance_criteria": [
         "Round-trip JSON, ingest JSONL and render Markdown from structured product state."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-02-records",
+          "result": ".project-memory/test-evidence/20261231T191931293458Z-15c93496/RESULT.json",
+          "run_id": "20261231T191931293458Z-15c93496",
+          "verification_checkpoint": "20261231T191931360060Z-fa957793"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-005",
@@ -505,15 +533,29 @@
       "source_line": 62,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-02"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/records.py",
+        "pmcm/requirements.py",
+        "pmcm/imports.py",
+        "pmcm/archives.py",
+        "tests/test_records.py",
+        "tests/test_foundation.py"
+      ],
       "acceptance_criteria": [
         "Import a bounded requirements document and expose its source."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-02-records",
+          "result": ".project-memory/test-evidence/20261231T191931293458Z-15c93496/RESULT.json",
+          "run_id": "20261231T191931293458Z-15c93496",
+          "verification_checkpoint": "20261231T191931360060Z-fa957793"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-019",
@@ -522,15 +564,29 @@
       "source_line": 63,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-02"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/records.py",
+        "pmcm/requirements.py",
+        "pmcm/imports.py",
+        "pmcm/archives.py",
+        "tests/test_records.py",
+        "tests/test_foundation.py"
+      ],
       "acceptance_criteria": [
         "Read back original bytes unchanged after amendments."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-02-records",
+          "result": ".project-memory/test-evidence/20261231T191931293458Z-15c93496/RESULT.json",
+          "run_id": "20261231T191931293458Z-15c93496",
+          "verification_checkpoint": "20261231T191931360060Z-fa957793"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-020",
@@ -539,15 +595,29 @@
       "source_line": 64,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-02"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/records.py",
+        "pmcm/requirements.py",
+        "pmcm/imports.py",
+        "pmcm/archives.py",
+        "tests/test_records.py",
+        "tests/test_foundation.py"
+      ],
       "acceptance_criteria": [
         "Compare an independently calculated SHA-256 and detect corruption."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-02-records",
+          "result": ".project-memory/test-evidence/20261231T191931293458Z-15c93496/RESULT.json",
+          "run_id": "20261231T191931293458Z-15c93496",
+          "verification_checkpoint": "20261231T191931360060Z-fa957793"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-021",
@@ -556,15 +626,29 @@
       "source_line": 65,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-02"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/records.py",
+        "pmcm/requirements.py",
+        "pmcm/imports.py",
+        "pmcm/archives.py",
+        "tests/test_records.py",
+        "tests/test_foundation.py"
+      ],
       "acceptance_criteria": [
         "Persist decomposed requirements with stable identifiers and parent relationships."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-02-records",
+          "result": ".project-memory/test-evidence/20261231T191931293458Z-15c93496/RESULT.json",
+          "run_id": "20261231T191931293458Z-15c93496",
+          "verification_checkpoint": "20261231T191931360060Z-fa957793"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-022",
@@ -573,15 +657,29 @@
       "source_line": 66,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-02"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/records.py",
+        "pmcm/requirements.py",
+        "pmcm/imports.py",
+        "pmcm/archives.py",
+        "tests/test_records.py",
+        "tests/test_foundation.py"
+      ],
       "acceptance_criteria": [
         "Resolve each imported requirement to its source and location."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-02-records",
+          "result": ".project-memory/test-evidence/20261231T191931293458Z-15c93496/RESULT.json",
+          "run_id": "20261231T191931293458Z-15c93496",
+          "verification_checkpoint": "20261231T191931360060Z-fa957793"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-023",
@@ -592,7 +690,7 @@
       "mandatory": true,
       "status": "NOT_STARTED",
       "task_ids": [
-        "P1-02"
+        "P1-04"
       ],
       "implementation_files": [],
       "acceptance_criteria": [
@@ -609,7 +707,7 @@
       "mandatory": true,
       "status": "NOT_STARTED",
       "task_ids": [
-        "P1-02"
+        "P1-04"
       ],
       "implementation_files": [],
       "acceptance_criteria": [
@@ -624,15 +722,29 @@
       "source_line": 69,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-02"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/records.py",
+        "pmcm/requirements.py",
+        "pmcm/imports.py",
+        "pmcm/archives.py",
+        "tests/test_records.py",
+        "tests/test_foundation.py"
+      ],
       "acceptance_criteria": [
         "Record ordered amendments with rationale and retrieve version history."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-02-records",
+          "result": ".project-memory/test-evidence/20261231T191931293458Z-15c93496/RESULT.json",
+          "run_id": "20261231T191931293458Z-15c93496",
+          "verification_checkpoint": "20261231T191931360060Z-fa957793"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-026",
@@ -641,15 +753,29 @@
       "source_line": 70,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-02"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/records.py",
+        "pmcm/requirements.py",
+        "pmcm/imports.py",
+        "pmcm/archives.py",
+        "tests/test_records.py",
+        "tests/test_foundation.py"
+      ],
       "acceptance_criteria": [
         "Preserve the baseline and prior revisions through explicit amendments."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-02-records",
+          "result": ".project-memory/test-evidence/20261231T191931293458Z-15c93496/RESULT.json",
+          "run_id": "20261231T191931293458Z-15c93496",
+          "verification_checkpoint": "20261231T191931360060Z-fa957793"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-027",
@@ -658,15 +784,29 @@
       "source_line": 76,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-02"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/records.py",
+        "pmcm/requirements.py",
+        "pmcm/imports.py",
+        "pmcm/archives.py",
+        "tests/test_records.py",
+        "tests/test_foundation.py"
+      ],
       "acceptance_criteria": [
         "Create and retrieve overview and current-state records."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-02-records",
+          "result": ".project-memory/test-evidence/20261231T191931293458Z-15c93496/RESULT.json",
+          "run_id": "20261231T191931293458Z-15c93496",
+          "verification_checkpoint": "20261231T191931360060Z-fa957793"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-028",
@@ -675,15 +815,29 @@
       "source_line": 77,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-02"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/records.py",
+        "pmcm/requirements.py",
+        "pmcm/imports.py",
+        "pmcm/archives.py",
+        "tests/test_records.py",
+        "tests/test_foundation.py"
+      ],
       "acceptance_criteria": [
         "Preserve decisions with rationale in versioned memory."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-02-records",
+          "result": ".project-memory/test-evidence/20261231T191931293458Z-15c93496/RESULT.json",
+          "run_id": "20261231T191931293458Z-15c93496",
+          "verification_checkpoint": "20261231T191931360060Z-fa957793"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-029",
@@ -692,15 +846,29 @@
       "source_line": 78,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-02"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/records.py",
+        "pmcm/requirements.py",
+        "pmcm/imports.py",
+        "pmcm/archives.py",
+        "tests/test_records.py",
+        "tests/test_foundation.py"
+      ],
       "acceptance_criteria": [
         "Create and retrieve implementation progress records."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-02-records",
+          "result": ".project-memory/test-evidence/20261231T191931293458Z-15c93496/RESULT.json",
+          "run_id": "20261231T191931293458Z-15c93496",
+          "verification_checkpoint": "20261231T191931360060Z-fa957793"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-030",
@@ -711,7 +879,7 @@
       "mandatory": true,
       "status": "NOT_STARTED",
       "task_ids": [
-        "P1-02"
+        "P1-03"
       ],
       "implementation_files": [],
       "acceptance_criteria": [
@@ -726,15 +894,29 @@
       "source_line": 80,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-02"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/records.py",
+        "pmcm/requirements.py",
+        "pmcm/imports.py",
+        "pmcm/archives.py",
+        "tests/test_records.py",
+        "tests/test_foundation.py"
+      ],
       "acceptance_criteria": [
         "Create and retrieve issue and debt records."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-02-records",
+          "result": ".project-memory/test-evidence/20261231T191931293458Z-15c93496/RESULT.json",
+          "run_id": "20261231T191931293458Z-15c93496",
+          "verification_checkpoint": "20261231T191931360060Z-fa957793"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-032",
@@ -745,7 +927,7 @@
       "mandatory": true,
       "status": "NOT_STARTED",
       "task_ids": [
-        "P1-02"
+        "P1-04"
       ],
       "implementation_files": [],
       "acceptance_criteria": [
@@ -760,15 +942,29 @@
       "source_line": 82,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-02"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/records.py",
+        "pmcm/requirements.py",
+        "pmcm/imports.py",
+        "pmcm/archives.py",
+        "tests/test_records.py",
+        "tests/test_foundation.py"
+      ],
       "acceptance_criteria": [
         "Retrieve next-action and handoff records."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-02-records",
+          "result": ".project-memory/test-evidence/20261231T191931293458Z-15c93496/RESULT.json",
+          "run_id": "20261231T191931293458Z-15c93496",
+          "verification_checkpoint": "20261231T191931360060Z-fa957793"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-034",
@@ -777,15 +973,29 @@
       "source_line": 83,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-02"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/records.py",
+        "pmcm/requirements.py",
+        "pmcm/imports.py",
+        "pmcm/archives.py",
+        "tests/test_records.py",
+        "tests/test_foundation.py"
+      ],
       "acceptance_criteria": [
         "Observe consecutive immutable audit events for development actions."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-02-records",
+          "result": ".project-memory/test-evidence/20261231T191931293458Z-15c93496/RESULT.json",
+          "run_id": "20261231T191931293458Z-15c93496",
+          "verification_checkpoint": "20261231T191931360060Z-fa957793"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-035",
@@ -794,15 +1004,29 @@
       "source_line": 84,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-02"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/records.py",
+        "pmcm/requirements.py",
+        "pmcm/imports.py",
+        "pmcm/archives.py",
+        "tests/test_records.py",
+        "tests/test_foundation.py"
+      ],
       "acceptance_criteria": [
         "Retrieve previous and current revisions of a mutable record."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-02-records",
+          "result": ".project-memory/test-evidence/20261231T191931293458Z-15c93496/RESULT.json",
+          "run_id": "20261231T191931293458Z-15c93496",
+          "verification_checkpoint": "20261231T191931360060Z-fa957793"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-036",
@@ -811,15 +1035,29 @@
       "source_line": 85,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-02"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/records.py",
+        "pmcm/requirements.py",
+        "pmcm/imports.py",
+        "pmcm/archives.py",
+        "tests/test_records.py",
+        "tests/test_foundation.py"
+      ],
       "acceptance_criteria": [
         "Inject a failing transaction and verify state remains consistent."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-02-records",
+          "result": ".project-memory/test-evidence/20261231T191931293458Z-15c93496/RESULT.json",
+          "run_id": "20261231T191931293458Z-15c93496",
+          "verification_checkpoint": "20261231T191931360060Z-fa957793"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-037",
@@ -828,15 +1066,29 @@
       "source_line": 86,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-02"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/records.py",
+        "pmcm/requirements.py",
+        "pmcm/imports.py",
+        "pmcm/archives.py",
+        "tests/test_records.py",
+        "tests/test_foundation.py"
+      ],
       "acceptance_criteria": [
         "Produce a structured JSON view and a human-readable Markdown view of the same record."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-02-records",
+          "result": ".project-memory/test-evidence/20261231T191931293458Z-15c93496/RESULT.json",
+          "run_id": "20261231T191931293458Z-15c93496",
+          "verification_checkpoint": "20261231T191931360060Z-fa957793"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-038",
@@ -845,15 +1097,29 @@
       "source_line": 87,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-02"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/records.py",
+        "pmcm/requirements.py",
+        "pmcm/imports.py",
+        "pmcm/archives.py",
+        "tests/test_records.py",
+        "tests/test_foundation.py"
+      ],
       "acceptance_criteria": [
         "Detect a malformed or hash-inconsistent record and identify it."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-02-records",
+          "result": ".project-memory/test-evidence/20261231T191931293458Z-15c93496/RESULT.json",
+          "run_id": "20261231T191931293458Z-15c93496",
+          "verification_checkpoint": "20261231T191931360060Z-fa957793"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-039",
@@ -862,15 +1128,29 @@
       "source_line": 94,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-02"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/records.py",
+        "pmcm/requirements.py",
+        "pmcm/imports.py",
+        "pmcm/archives.py",
+        "tests/test_records.py",
+        "tests/test_foundation.py"
+      ],
       "acceptance_criteria": [
         "Find indexed memory and conversation content in one project."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-02-records",
+          "result": ".project-memory/test-evidence/20261231T191931293458Z-15c93496/RESULT.json",
+          "run_id": "20261231T191931293458Z-15c93496",
+          "verification_checkpoint": "20261231T191931360060Z-fa957793"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-040",
@@ -881,7 +1161,7 @@
       "mandatory": true,
       "status": "NOT_STARTED",
       "task_ids": [
-        "P1-02"
+        "P1-03"
       ],
       "implementation_files": [],
       "acceptance_criteria": [
@@ -898,7 +1178,7 @@
       "mandatory": true,
       "status": "NOT_STARTED",
       "task_ids": [
-        "P1-02"
+        "P1-03"
       ],
       "implementation_files": [],
       "acceptance_criteria": [
@@ -913,15 +1193,29 @@
       "source_line": 97,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-02"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/records.py",
+        "pmcm/requirements.py",
+        "pmcm/imports.py",
+        "pmcm/archives.py",
+        "tests/test_records.py",
+        "tests/test_foundation.py"
+      ],
       "acceptance_criteria": [
         "Return excerpts and resolvable identifiers for each match."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-02-records",
+          "result": ".project-memory/test-evidence/20261231T191931293458Z-15c93496/RESULT.json",
+          "run_id": "20261231T191931293458Z-15c93496",
+          "verification_checkpoint": "20261231T191931360060Z-fa957793"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-043",
@@ -930,15 +1224,29 @@
       "source_line": 98,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-02"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/records.py",
+        "pmcm/requirements.py",
+        "pmcm/imports.py",
+        "pmcm/archives.py",
+        "tests/test_records.py",
+        "tests/test_foundation.py"
+      ],
       "acceptance_criteria": [
         "Repeat equal-score searches and observe stable ordering."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-02-records",
+          "result": ".project-memory/test-evidence/20261231T191931293458Z-15c93496/RESULT.json",
+          "run_id": "20261231T191931293458Z-15c93496",
+          "verification_checkpoint": "20261231T191931360060Z-fa957793"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-044",
@@ -947,15 +1255,29 @@
       "source_line": 99,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-02"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/records.py",
+        "pmcm/requirements.py",
+        "pmcm/imports.py",
+        "pmcm/archives.py",
+        "tests/test_records.py",
+        "tests/test_foundation.py"
+      ],
       "acceptance_criteria": [
         "Insert or update a record and query without a full rebuild."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-02-records",
+          "result": ".project-memory/test-evidence/20261231T191931293458Z-15c93496/RESULT.json",
+          "run_id": "20261231T191931293458Z-15c93496",
+          "verification_checkpoint": "20261231T191931360060Z-fa957793"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-045",
@@ -966,7 +1288,7 @@
       "mandatory": true,
       "status": "NOT_STARTED",
       "task_ids": [
-        "P1-02"
+        "P1-03"
       ],
       "implementation_files": [],
       "acceptance_criteria": [
@@ -981,15 +1303,29 @@
       "source_line": 101,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-02"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/records.py",
+        "pmcm/requirements.py",
+        "pmcm/imports.py",
+        "pmcm/archives.py",
+        "tests/test_records.py",
+        "tests/test_foundation.py"
+      ],
       "acceptance_criteria": [
         "Run all retrieval tests with local FTS5 only."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-02-records",
+          "result": ".project-memory/test-evidence/20261231T191931293458Z-15c93496/RESULT.json",
+          "run_id": "20261231T191931293458Z-15c93496",
+          "verification_checkpoint": "20261231T191931360060Z-fa957793"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-047",
@@ -1797,15 +2133,29 @@
       "source_line": 190,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-02"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/records.py",
+        "pmcm/requirements.py",
+        "pmcm/imports.py",
+        "pmcm/archives.py",
+        "tests/test_records.py",
+        "tests/test_foundation.py"
+      ],
       "acceptance_criteria": [
         "Import and index the documented JSONL message format."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-02-records",
+          "result": ".project-memory/test-evidence/20261231T191931293458Z-15c93496/RESULT.json",
+          "run_id": "20261231T191931293458Z-15c93496",
+          "verification_checkpoint": "20261231T191931360060Z-fa957793"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-095",
@@ -1814,15 +2164,29 @@
       "source_line": 191,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-02"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/records.py",
+        "pmcm/requirements.py",
+        "pmcm/imports.py",
+        "pmcm/archives.py",
+        "tests/test_records.py",
+        "tests/test_foundation.py"
+      ],
       "acceptance_criteria": [
         "Reproduce identical original archive bytes after ingestion."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-02-records",
+          "result": ".project-memory/test-evidence/20261231T191931293458Z-15c93496/RESULT.json",
+          "run_id": "20261231T191931293458Z-15c93496",
+          "verification_checkpoint": "20261231T191931360060Z-fa957793"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-096",
@@ -1831,15 +2195,29 @@
       "source_line": 192,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-02"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/records.py",
+        "pmcm/requirements.py",
+        "pmcm/imports.py",
+        "pmcm/archives.py",
+        "tests/test_records.py",
+        "tests/test_foundation.py"
+      ],
       "acceptance_criteria": [
         "Expose archive source, counts, timestamps and SHA-256."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-02-records",
+          "result": ".project-memory/test-evidence/20261231T191931293458Z-15c93496/RESULT.json",
+          "run_id": "20261231T191931293458Z-15c93496",
+          "verification_checkpoint": "20261231T191931360060Z-fa957793"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-097",
@@ -1848,15 +2226,29 @@
       "source_line": 193,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-02"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/records.py",
+        "pmcm/requirements.py",
+        "pmcm/imports.py",
+        "pmcm/archives.py",
+        "tests/test_records.py",
+        "tests/test_foundation.py"
+      ],
       "acceptance_criteria": [
         "Filter indexed messages by archived session."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-02-records",
+          "result": ".project-memory/test-evidence/20261231T191931293458Z-15c93496/RESULT.json",
+          "run_id": "20261231T191931293458Z-15c93496",
+          "verification_checkpoint": "20261231T191931360060Z-fa957793"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-098",
@@ -1865,15 +2257,29 @@
       "source_line": 194,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-02"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/records.py",
+        "pmcm/requirements.py",
+        "pmcm/imports.py",
+        "pmcm/archives.py",
+        "tests/test_records.py",
+        "tests/test_foundation.py"
+      ],
       "acceptance_criteria": [
         "Retrieve matching excerpts with archive and message locators."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-02-records",
+          "result": ".project-memory/test-evidence/20261231T191931293458Z-15c93496/RESULT.json",
+          "run_id": "20261231T191931293458Z-15c93496",
+          "verification_checkpoint": "20261231T191931360060Z-fa957793"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-099",
@@ -1882,15 +2288,29 @@
       "source_line": 195,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-02"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/records.py",
+        "pmcm/requirements.py",
+        "pmcm/imports.py",
+        "pmcm/archives.py",
+        "tests/test_records.py",
+        "tests/test_foundation.py"
+      ],
       "acceptance_criteria": [
         "Reimport the same bytes and observe one archive and no duplicate indexed rows."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-02-records",
+          "result": ".project-memory/test-evidence/20261231T191931293458Z-15c93496/RESULT.json",
+          "run_id": "20261231T191931293458Z-15c93496",
+          "verification_checkpoint": "20261231T191931360060Z-fa957793"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-100",
@@ -1899,15 +2319,29 @@
       "source_line": 196,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-02"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/records.py",
+        "pmcm/requirements.py",
+        "pmcm/imports.py",
+        "pmcm/archives.py",
+        "tests/test_records.py",
+        "tests/test_foundation.py"
+      ],
       "acceptance_criteria": [
         "Process a large synthetic archive with bounded line reads and atomic visibility."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-02-records",
+          "result": ".project-memory/test-evidence/20261231T191931293458Z-15c93496/RESULT.json",
+          "run_id": "20261231T191931293458Z-15c93496",
+          "verification_checkpoint": "20261231T191931360060Z-fa957793"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-101",
@@ -1916,15 +2350,29 @@
       "source_line": 197,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-02"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/records.py",
+        "pmcm/requirements.py",
+        "pmcm/imports.py",
+        "pmcm/archives.py",
+        "tests/test_records.py",
+        "tests/test_foundation.py"
+      ],
       "acceptance_criteria": [
         "Export archive metadata as a portable JSON file."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-02-records",
+          "result": ".project-memory/test-evidence/20261231T191931293458Z-15c93496/RESULT.json",
+          "run_id": "20261231T191931293458Z-15c93496",
+          "verification_checkpoint": "20261231T191931360060Z-fa957793"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-102",
@@ -3361,15 +3809,29 @@
       "source_line": 375,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-02"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/records.py",
+        "pmcm/requirements.py",
+        "pmcm/imports.py",
+        "pmcm/archives.py",
+        "tests/test_records.py",
+        "tests/test_foundation.py"
+      ],
       "acceptance_criteria": [
         "Import a large synthetic archive and prove incremental indexing behavior."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-02-records",
+          "result": ".project-memory/test-evidence/20261231T191931293458Z-15c93496/RESULT.json",
+          "run_id": "20261231T191931293458Z-15c93496",
+          "verification_checkpoint": "20261231T191931360060Z-fa957793"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-187",
