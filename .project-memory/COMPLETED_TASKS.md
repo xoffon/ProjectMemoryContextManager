@@ -5,3 +5,4 @@
 - P1-03 Tasks, context, sessions and adapter contracts
 - P1-04 Checkpoints, recovery, Git, verification and resources
 - P1-05 Security, isolation and portable memory backups
+- P1-06 CLI, authenticated API and functional dashboard

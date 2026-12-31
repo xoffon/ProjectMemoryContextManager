@@ -33,3 +33,7 @@ No product tests have been executed.
 - P1-04: P1-04-recovery PASSED. Evidence .project-memory/test-evidence/20261231T194203715311Z-f7f91753/RESULT.json.
 
 - P1-05: P1-05-security PASSED. Evidence .project-memory/test-evidence/20261231T194419392026Z-ebc8b4ad/RESULT.json.
+
+- P1-06: P1-06-cli-help PASSED. Evidence .project-memory/test-evidence/20261231T194830220102Z-be645705/RESULT.json.
+- P1-06: P1-06-interfaces PASSED. Evidence .project-memory/test-evidence/20261231T194907198950Z-ccc44a98/RESULT.json.
+- P1-06: P1-06-dashboard-browser PASSED. Evidence .project-memory/test-evidence/20261231T195120987445Z-d52bb27e/RESULT.json.

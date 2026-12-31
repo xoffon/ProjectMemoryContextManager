@@ -1,69 +1,94 @@
 {
   "schema_version": 1,
-  "operation_id": "OP-P1-05-d94b7173",
-  "task_id": "P1-05",
+  "operation_id": "OP-P1-06-47e4aeb5",
+  "task_id": "P1-06",
   "status": "COMPLETED",
-  "intended_action": "Security, isolation and portable memory backups",
+  "intended_action": "CLI, authenticated API and functional dashboard",
   "expected_modified_files": [
-    "pmcm/backup.py",
-    "pmcm/security.py",
-    "pmcm/util.py",
-    "docs/security.md",
-    "tests/test_security_backup.py"
+    "pmcm/cli.py",
+    "pmcm/api.py",
+    "pmcm/web",
+    "tests/test_interfaces.py"
   ],
   "requirement_ids": [
-    "REQ-015",
-    "REQ-121",
+    "REQ-005",
+    "REQ-006",
+    "REQ-007",
+    "REQ-081",
+    "REQ-122",
+    "REQ-123",
     "REQ-124",
-    "REQ-125",
-    "REQ-126",
-    "REQ-127",
     "REQ-128",
-    "REQ-129",
-    "REQ-130",
-    "REQ-131",
-    "REQ-132",
-    "REQ-133",
-    "REQ-134",
-    "REQ-135",
-    "REQ-136",
-    "REQ-137",
-    "REQ-138",
-    "REQ-139",
-    "REQ-140",
-    "REQ-141",
-    "REQ-179",
-    "REQ-184",
-    "REQ-185"
+    "REQ-142",
+    "REQ-143",
+    "REQ-144",
+    "REQ-145",
+    "REQ-146",
+    "REQ-147",
+    "REQ-148",
+    "REQ-149",
+    "REQ-150",
+    "REQ-151",
+    "REQ-152",
+    "REQ-153",
+    "REQ-154",
+    "REQ-155",
+    "REQ-156",
+    "REQ-157",
+    "REQ-158",
+    "REQ-159",
+    "REQ-160",
+    "REQ-161",
+    "REQ-162",
+    "REQ-163",
+    "REQ-164",
+    "REQ-165",
+    "REQ-166",
+    "REQ-167",
+    "REQ-177",
+    "REQ-178",
+    "REQ-184"
   ],
-  "started_at": "2026-12-31T19:42:37.443846+00:00",
+  "started_at": "2026-12-31T19:44:51.399887+00:00",
   "verification_commands": [
-    "python3 -B scripts/test_runner.py --label P1-05-security -- .venv/bin/python -B -m unittest discover -s tests -v"
+    "python3 -B scripts/test_runner.py --label P1-06-interfaces -- .venv/bin/python -B -m unittest discover -s tests -v"
   ],
-  "recovery_instructions": "Implement streamed package verification and isolated restore. Test path traversal, multi-project isolation, corruption, non-overwrite and security-relevant audit events.",
+  "recovery_instructions": "Implement all required CLI families, versioned authenticated REST and real frontend panels. Verify invalid inputs, token handling, loopback startup and dashboard functionality.",
   "actual_modified_files": [
-    "pmcm/backup.py",
-    "pmcm/imports.py",
-    "pmcm/security.py",
-    "pmcm/util.py",
-    "pmcm/projects.py",
-    "pmcm/verification.py",
-    "docs/security.md",
-    "tests/test_security_backup.py"
+    "pmcm/cli.py",
+    "pmcm/api.py",
+    "pmcm/web/index.html",
+    "pmcm/web/app.js",
+    "pmcm/web/style.css",
+    "tests/test_interfaces.py",
+    "tests/dashboard_browser.py",
+    "tests/dashboard_smoke.swift"
   ],
   "outcome": "VERIFIED",
   "verification_evidence": [
     {
-      "label": "P1-05-security",
-      "result": ".project-memory/test-evidence/20261231T194419392026Z-ebc8b4ad/RESULT.json",
-      "run_id": "20261231T194419392026Z-ebc8b4ad",
-      "verification_checkpoint": "20261231T194419475905Z-9bbe2c27"
+      "label": "P1-06-cli-help",
+      "result": ".project-memory/test-evidence/20261231T194830220102Z-be645705/RESULT.json",
+      "run_id": "20261231T194830220102Z-be645705",
+      "verification_checkpoint": "20261231T194830288493Z-e842d2e0"
+    },
+    {
+      "label": "P1-06-interfaces",
+      "result": ".project-memory/test-evidence/20261231T194907198950Z-ccc44a98/RESULT.json",
+      "run_id": "20261231T194907198950Z-ccc44a98",
+      "verification_checkpoint": "20261231T194907275431Z-41dddfdf"
+    },
+    {
+      "label": "P1-06-dashboard-browser",
+      "result": ".project-memory/test-evidence/20261231T195120987445Z-d52bb27e/RESULT.json",
+      "run_id": "20261231T195120987445Z-d52bb27e",
+      "verification_checkpoint": "20261231T195121053037Z-f7b39720"
     }
   ],
-  "completion_summary": "Eighteen tests passed, including independent-project isolation, non-overwriting exports, verified restore, history and original bytes, corruption rejection and symlink boundaries.",
+  "completion_summary": "Twenty-one tests passed. Real macOS WebKit verified authentication, project switching, empty state, record search, context meter and live resource settings.",
   "remaining_work": [
-    "P1-06: ship the Typer CLI, authenticated loopback FastAPI and a live dashboard with validated shared service calls."
+    "P1-07: complete documentation, synthetic demo, clean wheel installation and installed end-to-end acceptance. Publish traceability only for results with actual evidence."
   ],
-  "completed_at": "2026-12-31T19:44:44.698823+00:00",
+  "completed_at": "2026-12-31T19:51:43.278516+00:00",
   "exit_status": 0
 }

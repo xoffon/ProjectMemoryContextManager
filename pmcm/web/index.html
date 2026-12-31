@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PMCM · Project workspace</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="top"><strong>PMCM</strong><span>Project workspace</span><span class="local">Local</span></header>
+  <main>
+    <form id="login" class="card login">
+      <h1>Open your workspace</h1>
+      <label for="token">Local access token</label>
+      <div class="inline"><input id="token" type="password" autocomplete="off" required><button type="submit">Connect</button></div>
+      <p>Use the token shown by <code>pmcm dashboard</code>.</p>
+    </form>
+    <p id="notice" role="status" aria-live="polite" hidden></p>
+    <div id="workspace" hidden>
+      <aside>
+        <label for="projects">Project</label>
+        <select id="projects"></select>
+        <nav id="navigation" aria-label="Project sections">
+          <button type="button" data-view="overview">Overview</button>
+          <button type="button" data-view="requirements">Requirements</button>
+          <button type="button" data-view="tasks">Tasks</button>
+          <button type="button" data-view="context">Context</button>
+          <button type="button" data-view="search">Memory search</button>
+          <button type="button" data-view="sessions">Sessions &amp; checkpoints</button>
+          <button type="button" data-view="recovery">Recovery</button>
+          <button type="button" data-view="verification">Verification</button>
+          <button type="button" data-view="resources">Resources</button>
+        </nav>
+      </aside>
+      <section id="panel" class="card" aria-live="polite"></section>
+    </div>
+  </main>
+</body>
+</html>

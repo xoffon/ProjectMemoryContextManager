@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-31T19:44:44.721762+00:00",
+  "generated_at": "2026-12-31T19:51:43.304261+00:00",
   "files": {
     ".gitignore": {
       "status": "OK",
@@ -27,6 +27,11 @@
       "size": 1718,
       "sha256": "8471b8c7e4ac3e2f330c48fdbad2123e3d8ec38aea9baab121291e231f715a04"
     },
+    "pmcm/api.py": {
+      "status": "OK",
+      "size": 11453,
+      "sha256": "7b0561cb3d3ecb69109a8f8cf7e5a77ff4604a7af8ea9f85b8ac7ad073c144f0"
+    },
     "pmcm/archives.py": {
       "status": "OK",
       "size": 5450,
@@ -36,6 +41,11 @@
       "status": "OK",
       "size": 11619,
       "sha256": "16dc165ea8e3e3029cdd446c261181c39c9e0e1b927345d1d22192816312473b"
+    },
+    "pmcm/cli.py": {
+      "status": "OK",
+      "size": 13431,
+      "sha256": "cc94b008fb012a126ef1f85b015be6ba1581ef8db69944a5e0935c5c730f899c"
     },
     "pmcm/context.py": {
       "status": "OK",
@@ -117,6 +127,21 @@
       "size": 3918,
       "sha256": "717314661e69abf870b15b78ad752da5921380c3b696bf81d1eff39306383734"
     },
+    "pmcm/web/app.js": {
+      "status": "OK",
+      "size": 10477,
+      "sha256": "56372b5de835364c57c274f2e54591841444761d35874c71c5ea0a01d49ae1f1"
+    },
+    "pmcm/web/index.html": {
+      "status": "OK",
+      "size": 1802,
+      "sha256": "c0d19be3c3d34971b20657c3d6e289e6dc0d3be9ea0dcd8c3c77a9ebe05c5ab4"
+    },
+    "pmcm/web/style.css": {
+      "status": "OK",
+      "size": 2832,
+      "sha256": "6c627a35744ed39dd44277ce106deac473fd81aef75c46831d869e33f85a9704"
+    },
     "pyproject.toml": {
       "status": "OK",
       "size": 508,
@@ -157,10 +182,25 @@
       "size": 5791,
       "sha256": "6f50621d42c3bbd890b41b5d7db98851e5b69c3f55ad22c8c1f55fa2edda052a"
     },
+    "tests/dashboard_browser.py": {
+      "status": "OK",
+      "size": 2349,
+      "sha256": "a8600d644f1febd2ab22714b13bcb2bad4775d8150b608bc0bf218278b3dc336"
+    },
+    "tests/dashboard_smoke.swift": {
+      "status": "OK",
+      "size": 4504,
+      "sha256": "24b21c17edf292ff63c1a6c4f5c06a8d900a74fcb38061beae408d50889805d5"
+    },
     "tests/test_foundation.py": {
       "status": "OK",
       "size": 3644,
       "sha256": "a23cfb0a026257976e89703f822c948fdcf1440fd1249bfdc39b5bfa1921c5fb"
+    },
+    "tests/test_interfaces.py": {
+      "status": "OK",
+      "size": 5323,
+      "sha256": "55044745909aa35761063326e5b21e89087dba1f1107087314fe3de9667a489d"
     },
     "tests/test_records.py": {
       "status": "OK",

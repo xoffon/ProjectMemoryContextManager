@@ -1,3 +1,3 @@
 # Current State
 
-140/200 requirements currently verified. Eighteen tests passed, including independent-project isolation, non-overwriting exports, verified restore, history and original bytes, corruption rejection and symlink boundaries.
+176/200 requirements currently verified. Twenty-one tests passed. Real macOS WebKit verified authentication, project switching, empty state, record search, context meter and live resource settings.
