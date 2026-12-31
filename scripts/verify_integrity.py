@@ -1,0 +1,228 @@
+#!/usr/bin/env python3
+
+import argparse
+import hashlib
+import json
+import sys
+
+from checkpoint import (
+    ROOT,
+    MEM,
+    CHECKPOINTS,
+    json_bytes,
+    inspect_file,
+)
+
+REQUIRED_FILES = [
+    "PROJECT_IDENTITY.json",
+    "ENVIRONMENT.json",
+    "RECOVERY_STATE.json",
+    "ACTIVE_OPERATION.json",
+    "TASK_QUEUE.json",
+    "REQUIREMENTS_MATRIX.json",
+    "FILE_MANIFEST.json",
+    "DEVELOPMENT_POLICY.json",
+    "DEVELOPMENT_EVENTS.jsonl",
+    "PROJECT_OVERVIEW.md",
+    "CURRENT_STATE.md",
+    "ARCHITECTURE_DECISIONS.md",
+    "IMPLEMENTATION_PROGRESS.md",
+    "COMPLETED_TASKS.md",
+    "PENDING_TASKS.md",
+    "KNOWN_ISSUES.md",
+    "TEST_RESULTS.md",
+    "NEXT_ACTIONS.md",
+    "SESSION_HANDOFF.md",
+    "CONTEXT_POLICY.md",
+]
+
+def verify():
+    errors = []
+    warnings = []
+    valid_checkpoints = 0
+
+    if MEM.is_symlink() or CHECKPOINTS.is_symlink():
+        raise RuntimeError("Unsafe memory directory")
+
+    documents = {}
+
+    for name in REQUIRED_FILES:
+        path = MEM / name
+
+        if path.is_symlink() or not path.is_file():
+            errors.append(f"Missing or unsafe: {name}")
+            continue
+
+        if name.endswith(".json"):
+            try:
+                data = json.loads(
+                    path.read_text(encoding="utf-8")
+                )
+
+                if not isinstance(data, dict):
+                    raise ValueError("Expected object")
+
+                if data.get("schema_version") != 1:
+                    raise ValueError("Invalid schema version")
+
+                documents[name] = data
+
+            except (OSError, ValueError) as exc:
+                errors.append(f"{name}: {exc}")
+
+        elif name.endswith(".jsonl"):
+            try:
+                with path.open(encoding="utf-8") as f:
+                    for number, line in enumerate(f, 1):
+                        if line.strip():
+                            data = json.loads(line)
+
+                            if not isinstance(data, dict):
+                                raise ValueError(
+                                    f"Invalid event at line {number}"
+                                )
+
+            except (OSError, ValueError) as exc:
+                errors.append(f"{name}: {exc}")
+
+    identity = documents.get(
+        "PROJECT_IDENTITY.json", {}
+    )
+
+    project_id = identity.get("project_id")
+
+    if not project_id:
+        errors.append("Project identity missing")
+
+    for name in (
+        "RECOVERY_STATE.json",
+        "TASK_QUEUE.json",
+        "REQUIREMENTS_MATRIX.json"
+    ):
+        if documents.get(name, {}).get(
+            "project_id"
+        ) != project_id:
+            errors.append(
+                f"Project identity mismatch: {name}"
+            )
+
+    policy = documents.get(
+        "DEVELOPMENT_POLICY.json", {}
+    )
+
+    expected_policy = {
+        "authorized_phase": 1,
+        "phase_2_authorized": False,
+        "allow_existing_file_deletion": False,
+        "allow_automatic_push": False,
+        "allow_git_history_rewrite": False,
+        "allow_unrelated_project_modification": False,
+    }
+
+    for key, expected in expected_policy.items():
+        if policy.get(key) != expected:
+            errors.append(f"Policy violation: {key}")
+
+    matrix = documents.get(
+        "REQUIREMENTS_MATRIX.json", {}
+    )
+
+    master = inspect_file(
+        ".project-memory/MASTER_REQUIREMENTS.md"
+    )
+
+    expected_hash = matrix.get("source_sha256")
+
+    if (
+        master.get("status") == "MISSING"
+        and not expected_hash
+    ):
+        warnings.append(
+            "Master requirements not imported"
+        )
+
+    elif (
+        master.get("status") != "OK"
+        or not expected_hash
+        or master.get("sha256") != expected_hash
+    ):
+        errors.append(
+            "Master requirements integrity failure"
+        )
+
+    checkpoint_ids = set()
+    checkpoint_records = []
+
+    for path in sorted(CHECKPOINTS.glob("*.json")):
+        try:
+            if path.is_symlink():
+                raise ValueError("Symlink excluded")
+
+            data = json.loads(
+                path.read_text(encoding="utf-8")
+            )
+
+            actual = hashlib.sha256(
+                json_bytes(data["snapshot"])
+            ).hexdigest()
+
+            if actual != data["fingerprint"]:
+                raise ValueError("Fingerprint mismatch")
+
+            if data["checkpoint_id"] != path.stem:
+                raise ValueError("Checkpoint ID mismatch")
+
+            checkpoint_ids.add(data["checkpoint_id"])
+            checkpoint_records.append(data)
+            valid_checkpoints += 1
+
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            errors.append(f"{path.name}: {exc}")
+
+    for data in checkpoint_records:
+        previous = data.get("previous_checkpoint_id")
+
+        if previous and previous not in checkpoint_ids:
+            errors.append(
+                "Missing previous checkpoint: " + previous
+            )
+
+    if not valid_checkpoints:
+        warnings.append("No valid checkpoints")
+
+    return {
+        "status": (
+            "FAILED" if errors else
+            "PASS_WITH_WARNINGS" if warnings else
+            "PASSED"
+        ),
+        "required_memory_files": len(REQUIRED_FILES),
+        "valid_checkpoints": valid_checkpoints,
+        "errors": errors,
+        "warnings": warnings,
+        "source_files_modified": False
+    }
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument(
+        "--strict", action="store_true"
+    )
+    args = parser.parse_args()
+
+    result = verify()
+
+    print(json.dumps(
+        result,
+        indent=2,
+        ensure_ascii=False
+    ))
+
+    if result["errors"]:
+        sys.exit(1)
+
+    if args.strict and result["warnings"]:
+        sys.exit(2)
+
+if __name__ == "__main__":
+    main()

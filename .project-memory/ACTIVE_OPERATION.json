@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "operation_id": null,
+  "task_id": null,
+  "status": "IDLE",
+  "intended_action": null,
+  "expected_modified_files": [],
+  "actual_modified_files": [],
+  "started_at": null,
+  "completed_at": null,
+  "verification_commands": [],
+  "exit_status": null,
+  "recovery_instructions": null
+}

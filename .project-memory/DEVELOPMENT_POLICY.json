@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "authorized_phase": 1,
+  "phase_2_authorized": false,
+  "allow_existing_file_deletion": false,
+  "allow_unrelated_project_modification": false,
+  "allow_automatic_push": false,
+  "allow_git_history_rewrite": false,
+  "allow_external_ai_fallback": false,
+  "allow_global_configuration_changes": false,
+  "allow_local_git_commits": true,
+  "checkpoint_interval_seconds": 300,
+  "checkpoint_only_on_change": true,
+  "preserve_checkpoint_history": true,
+  "require_test_evidence": true,
+  "require_operation_journal": true
+}

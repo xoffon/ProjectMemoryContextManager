@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "captured_at": "2026-12-31T18:38:22.759461+00:00",
+  "project_name": "Project Memory & Context Manager",
+  "project_root": "/Users/syr/AI/ProjectMemoryManager",
+  "authorized_phase": 1,
+  "platform": {
+    "system": "Darwin",
+    "release": "25.2.0",
+    "architecture": "arm64",
+    "macos_version": "26.2",
+    "cpu": "Apple M1 Pro",
+    "cpu_count": 10,
+    "ram_bytes": 34359738368
+  },
+  "python": {
+    "version": "3.14.11",
+    "executable": "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3"
+  },
+  "sqlite": {
+    "version": "3.50.4",
+    "fts5_available": true
+  },
+  "git": {
+    "version": "git version 2.50.1 (Apple Git-155)"
+  },
+  "disk": {
+    "total_bytes": 494384795648,
+    "used_bytes": 301135134720,
+    "free_bytes": 193249660928
+  },
+  "policies": {
+    "local_first": true,
+    "external_ai_required": false,
+    "allow_file_deletion": false,
+    "allow_automatic_push": false,
+    "allow_unrelated_project_modification": false,
+    "phase_2_authorized": false
+  }
+}

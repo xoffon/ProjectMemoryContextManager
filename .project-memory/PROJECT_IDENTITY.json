@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "project_id": "25c84b7a-7040-4326-9a1e-47f47a2ee32b",
+  "name": "Project Memory & Context Manager",
+  "short_name": "PMCM",
+  "created_at": "2026-12-31T18:39:12.906631+00:00",
+  "authorized_phase": 1,
+  "phase_2_authorized": false
+}
