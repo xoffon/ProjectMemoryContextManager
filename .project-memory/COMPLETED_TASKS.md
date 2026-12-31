@@ -8,3 +8,4 @@
 - P1-06 CLI, authenticated API and functional dashboard
 - P1-07 Installed acceptance, documentation and demonstration
 - P11-01 Independent baseline audit and observed failures
+- P11-02 Project memory import and synchronization

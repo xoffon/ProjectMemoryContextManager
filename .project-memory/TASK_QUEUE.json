@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project_id": "25c84b7a-7040-4326-9a1e-47f47a2ee32b",
-  "updated_at": "2026-12-31T20:38:21.276044+00:00",
+  "updated_at": "2026-12-31T21:03:09.757335+00:00",
   "tasks": [
     {
       "task_id": "P1-01",
@@ -792,7 +792,7 @@
       "phase": 1,
       "stage": "1.1",
       "priority": 120,
-      "status": "READY",
+      "status": "VERIFIED",
       "dependencies": [
         "P11-01"
       ],
@@ -830,7 +830,18 @@
       "acceptance_criteria": [
         "Dry-run has no side effects. Initial and incremental imports preserve manually entered data, report conflicts and provenance, and separate source-claimed status from independently accepted evidence."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P11-02-sync",
+          "run_id": "20261231T210220291188Z-6aaaac1c",
+          "result": ".project-memory/test-evidence/20261231T210220291188Z-6aaaac1c/RESULT.json"
+        },
+        {
+          "label": "P11-02-repository-preview",
+          "run_id": "20261231T210232559721Z-d533f683",
+          "result": ".project-memory/test-evidence/20261231T210232559721Z-d533f683/RESULT.json"
+        }
+      ]
     },
     {
       "task_id": "P11-03",

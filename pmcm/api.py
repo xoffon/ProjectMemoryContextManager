@@ -16,6 +16,7 @@ from starlette.exceptions import HTTPException
 from .archives import Archives
 from .context import Context
 from .errors import PMCMError
+from .memory_sync import MemorySync
 from .projects import Projects
 from .records import Records
 from .recovery import Recovery
@@ -141,6 +142,11 @@ class MemoryInput(Input):
     expected_revision: int | None = None
 
 
+class SyncInput(Input):
+    dry_run: bool = True
+    expected: str | None = None
+
+
 class ContextPolicyInput(Input):
     window: int = 65536
     reserved_output: int = 8192
@@ -254,6 +260,10 @@ def create_app(store, token):
     @api.patch(base + "/tasks/{task_id}")
     def task_update(project: str, task_id: str, data: StatusInput):
         return tasks.update(project, task_id, **data.model_dump())
+
+    @api.post(base + "/memory/sync")
+    def memory_sync(project: str, data: SyncInput):
+        return MemorySync(store).run(project, dry_run=data.dry_run, expected=data.expected)
 
     @api.post(base + "/memory", status_code=201)
     def memory_put(project: str, data: MemoryInput):

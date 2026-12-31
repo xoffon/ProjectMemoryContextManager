@@ -16,6 +16,7 @@ from .backup import Backup
 from .context import Context
 from .errors import PMCMError
 from .git import inspect_git
+from .memory_sync import MemorySync
 from .projects import Projects
 from .records import Records, markdown
 from .recovery import Recovery
@@ -84,8 +85,20 @@ def dashboard(ctx: typer.Context, host: str = "127.0.0.1", port: int = 8765):
 
 
 @project_app.command("add")
-def project_add(ctx: typer.Context, name: str, root_path: Path, description: str = ""):
-    output(Projects(store(ctx)).add(name, root_path, description))
+def project_add(ctx: typer.Context, name: str, root_path: Path, description: str = "", sync_memory: bool = False):
+    database = store(ctx)
+    project = Projects(database).add(name, root_path, description)
+    if sync_memory:
+        try:
+            report = MemorySync(database).run(project["id"], dry_run=False)
+        except PMCMError as exc:
+            output({"project": project, "synchronization_error": {"code": exc.code, "message": str(exc)}})
+            raise typer.Exit(code=1) from exc
+        output({"project": project, "synchronization": report})
+        if not report["applied"]:
+            raise typer.Exit(code=1)
+    else:
+        output(project)
 
 
 @project_app.command("list")
@@ -190,6 +203,15 @@ def context_assemble(ctx: typer.Context, project: Selection, query: str | None =
 def context_compact(ctx: typer.Context, project: Selection, query: str | None = None,
                     task: str | None = None, session: str | None = None):
     output(Context(store(ctx)).assemble(project, query=query, task_id=task, session_id=session, compact=True))
+
+
+@memory_app.command("sync")
+def memory_sync(ctx: typer.Context, project: Selection, apply: bool = False, expected: str | None = None):
+    """Preview source memory changes. Use --apply to publish the conflict-free plan."""
+    report = MemorySync(store(ctx)).run(project, dry_run=not apply, expected=expected)
+    output(report)
+    if apply and not report["applied"]:
+        raise typer.Exit(code=1)
 
 
 @memory_app.command("put")

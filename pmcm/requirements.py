@@ -139,6 +139,17 @@ def coverage(db, project_id):
                 requirements[req_id]["tasks"].append(
                     {"id": task["id"], "status": data["status"], "evidence": data.get("evidence", []),
                      "implementation": data.get("implementation", []), "reason": data.get("reason")})
+    from collections import Counter
+    from .memory_sync import observations
+
+    source_tasks = {}
+    for item in observations(db, project_id, "source_task", limit=20_000):
+        for req_id in item["metadata"].get("requirement_ids", []):
+            if isinstance(req_id, str):
+                source_tasks.setdefault(req_id, []).append(item)
+    claims = {item["metadata"]["requirement_id"]: item
+              for item in observations(db, project_id, "requirement_claim", limit=20_000)}
+    source_counts = Counter()
     counts = {"verified": 0, "blocked": 0, "open": 0}
     for req in requirements.values():
         tasks = req["tasks"]
@@ -150,4 +161,8 @@ def coverage(db, project_id):
             status = "open"
         req["coverage"] = status
         counts[status] += 1
-    return {"counts": counts, "requirements": list(requirements.values())}
+        req["imported_claim"] = claims.get(req["id"])
+        req["source_tasks"] = source_tasks.get(req["id"], [])
+        if req["imported_claim"]:
+            source_counts[req["imported_claim"]["metadata"].get("status", "UNKNOWN")] += 1
+    return {"counts": counts, "source_counts": dict(source_counts), "requirements": list(requirements.values())}
