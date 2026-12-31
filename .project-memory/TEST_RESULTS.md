@@ -48,3 +48,6 @@ No product tests have been executed.
 - P1-07: P1-07-traceability PASSED. Evidence .project-memory/test-evidence/20261231T195732609725Z-add87c47/RESULT.json.
 
 Resolved test-harness failures. P1-02 duplicated inherited fixtures on its first run (20261231T191912996146Z-6f96433a). The first WebKit smoke test used an incompatible completion-handler signature (20261231T195006546154Z-f9da6d53). The corrected runs passed.
+
+- P11-01. P11-01-baseline passed. Evidence .project-memory/test-evidence/20261231T203535092788Z-f9699ddd/RESULT.json.
+- P11-01. P11-01-reproductions passed. Evidence .project-memory/test-evidence/20261231T203543575641Z-b8f32e47/RESULT.json.

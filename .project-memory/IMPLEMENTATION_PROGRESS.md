@@ -15,3 +15,5 @@ Architecture and 200 requirement acceptance criteria recorded. P1-01 is eligible
 - P1-06 VERIFIED. Twenty-one tests passed. Real macOS WebKit verified authentication, project switching, empty state, record search, context meter and live resource settings.
 
 - P1-07 VERIFIED. PMCM 0.1.0 passed an offline wheel install and 22 tests on both macOS Python runtimes, the installed lifecycle, real WebKit dashboard and full baseline traceability.
+
+- P11-01. Reviewed each registered requirement separately; reproduced stale amended evidence, false interruption and credential echo; confirmed the live PMCM contradiction in read-only mode.

@@ -1,11 +1,3 @@
 # Project Overview
 
-Project: Project Memory & Context Manager (PMCM)
-
-Objective: Persistent project memory, context management,
-requirements traceability, checkpointing and recovery.
-
-Phase 1: Complete standalone product.
-Phase 2: Agent and model integrations, not authorized.
-
-Product implementation has not started.
+Project Memory & Context Manager is a standalone local workspace for requirements, project memory, task evidence and recovery. Version 0.1.0 implemented the initial product. Phase 1.1 reviews its acceptance and improves synchronization, recovery and usability.

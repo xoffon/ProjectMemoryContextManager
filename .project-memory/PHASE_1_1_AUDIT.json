@@ -1,0 +1,2410 @@
+{
+  "schema_version": 1,
+  "baseline_release": "0.1.0",
+  "baseline_commit": "e26e3c0",
+  "source_sha256": "0c8a1997ade5f261e6fec6fd933a838770d773756e7889e3277a7f201002c440",
+  "counts": {
+    "SUPPORTED": 168,
+    "PARTIAL": 21,
+    "DEFECT": 11
+  },
+  "requirements": [
+    {
+      "requirement_id": "REQ-001",
+      "source_line": 31,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "3.12.12 and 3.14.11 offline wheel and lifecycle runs establish the exercised Python range.",
+      "reviewed_scenarios": [
+        "tests/test_lifecycle.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-002",
+      "source_line": 32,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "Store migrates V1 rows in place and rejects future schemas in the migration fixture.",
+      "reviewed_scenarios": [
+        "tests/test_foundation.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-003",
+      "source_line": 33,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "SQLite FTS matches the archived unique term and updates a changed decision.",
+      "reviewed_scenarios": [
+        "tests/test_records.py",
+        "tests/test_workflow.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-004",
+      "source_line": 34,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "Markdown source/readable record, JSON requirements, and JSONL archives have exercised paths.",
+      "reviewed_scenarios": [
+        "tests/test_records.py",
+        "tests/test_lifecycle.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-005",
+      "source_line": 35,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "Typer launches and exposes the installed entry point.",
+      "reviewed_scenarios": [
+        "tests/test_interfaces.py",
+        "tests/test_lifecycle.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-006",
+      "source_line": 36,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "FastAPI TestClient exercises authenticated routes with input validation.",
+      "reviewed_scenarios": [
+        "tests/test_interfaces.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-007",
+      "source_line": 37,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "Real WebKit loads local assets and renders project data.",
+      "reviewed_scenarios": [
+        "tests/dashboard_browser.py",
+        "tests/dashboard_smoke.swift"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-008",
+      "source_line": 38,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "Documented interfaces share the same project services in CLI and API.",
+      "reviewed_scenarios": [
+        "tests/test_foundation.py",
+        "tests/test_interfaces.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-009",
+      "source_line": 39,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "Installed lifecycle uses local fixtures and no model or cloud service.",
+      "reviewed_scenarios": [
+        "tests/test_lifecycle.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-010",
+      "source_line": 40,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "macOS arm64 evidence exists; Windows portability is a design target.",
+      "reviewed_scenarios": [
+        "tests/test_lifecycle.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-011",
+      "source_line": 50,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "The registry fixture creates independent project roots.",
+      "reviewed_scenarios": [
+        "tests/test_foundation.py",
+        "tests/test_lifecycle.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-012",
+      "source_line": 51,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "Registry reopen preserves project IDs.",
+      "reviewed_scenarios": [
+        "tests/test_foundation.py",
+        "tests/test_lifecycle.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-013",
+      "source_line": 52,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "Description, status, root and settings round-trip.",
+      "reviewed_scenarios": [
+        "tests/test_foundation.py",
+        "tests/test_lifecycle.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-014",
+      "source_line": 53,
+      "baseline_disposition": "PARTIAL",
+      "observation": "Context and resource settings are project-scoped; passive memory policy is mostly fixed.",
+      "reviewed_scenarios": [
+        "tests/test_workflow.py",
+        "tests/test_lifecycle.py"
+      ],
+      "disposition": "PARTIAL",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-015",
+      "source_line": 54,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "A project cannot read a different project's record by supplying its ID.",
+      "reviewed_scenarios": [
+        "tests/test_security_backup.py",
+        "tests/test_interfaces.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-016",
+      "source_line": 55,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "CLI and dashboard enumerate and select registered projects.",
+      "reviewed_scenarios": [
+        "tests/test_foundation.py",
+        "tests/test_lifecycle.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-017",
+      "source_line": 56,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "Registration fixture confirms original source files remain unchanged.",
+      "reviewed_scenarios": [
+        "tests/test_foundation.py",
+        "tests/test_lifecycle.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-018",
+      "source_line": 62,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "Markdown and JSON import create scoped requirements.",
+      "reviewed_scenarios": [
+        "tests/test_records.py",
+        "tests/test_security_backup.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-019",
+      "source_line": 63,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "Original source bytes survive an explicit amendment.",
+      "reviewed_scenarios": [
+        "tests/test_records.py",
+        "tests/test_security_backup.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-020",
+      "source_line": 64,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "The requirements test detects mutated original bytes by SHA-256.",
+      "reviewed_scenarios": [
+        "tests/test_records.py",
+        "tests/test_security_backup.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-021",
+      "source_line": 65,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "Decomposition retains a stable child ID and validated parent.",
+      "reviewed_scenarios": [
+        "tests/test_records.py",
+        "tests/test_security_backup.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-022",
+      "source_line": 66,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "Requirement records retain source ID and original line.",
+      "reviewed_scenarios": [
+        "tests/test_records.py",
+        "tests/test_security_backup.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-023",
+      "source_line": 67,
+      "baseline_disposition": "DEFECT",
+      "observation": "Native evidence links exist; amending a requirement leaves old evidence accepted for its new revision.",
+      "reviewed_scenarios": [
+        "tests/test_recovery.py",
+        "tests/test_workflow.py",
+        "tests/test_lifecycle.py"
+      ],
+      "disposition": "DEFECT",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-024",
+      "source_line": 68,
+      "baseline_disposition": "DEFECT",
+      "observation": "The live registry has 200 requirement rows and no task links. Coverage also retains stale amendment acceptance.",
+      "reviewed_scenarios": [
+        "tests/test_recovery.py",
+        "tests/test_workflow.py",
+        "tests/test_lifecycle.py"
+      ],
+      "disposition": "DEFECT",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-025",
+      "source_line": 69,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "An explicit rationale and revision guard preserve both versions.",
+      "reviewed_scenarios": [
+        "tests/test_records.py",
+        "tests/test_security_backup.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-026",
+      "source_line": 70,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "Duplicate requirement IDs cause conflict rather than replacement.",
+      "reviewed_scenarios": [
+        "tests/test_records.py",
+        "tests/test_security_backup.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-027",
+      "source_line": 76,
+      "baseline_disposition": "DEFECT",
+      "observation": "The live overview and current state contradict each other; dashboard displays both without provenance.",
+      "reviewed_scenarios": [
+        "tests/test_records.py",
+        "tests/test_foundation.py"
+      ],
+      "disposition": "DEFECT",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-028",
+      "source_line": 77,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "Decision records store rationale in their searchable body.",
+      "reviewed_scenarios": [
+        "tests/test_records.py",
+        "tests/test_foundation.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-029",
+      "source_line": 78,
+      "baseline_disposition": "PARTIAL",
+      "observation": "Progress records work when entered through the product; development history is absent.",
+      "reviewed_scenarios": [
+        "tests/test_records.py",
+        "tests/test_foundation.py"
+      ],
+      "disposition": "PARTIAL",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-030",
+      "source_line": 79,
+      "baseline_disposition": "PARTIAL",
+      "observation": "Native tasks track pending and blocked states; the live development queue was never imported.",
+      "reviewed_scenarios": [
+        "tests/test_workflow.py",
+        "tests/test_lifecycle.py"
+      ],
+      "disposition": "PARTIAL",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-031",
+      "source_line": 80,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "Issue and debt kinds round-trip through Records.",
+      "reviewed_scenarios": [
+        "tests/test_records.py",
+        "tests/test_foundation.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-032",
+      "source_line": 81,
+      "baseline_disposition": "PARTIAL",
+      "observation": "Native evidence persists; development evidence was absent from the live project.",
+      "reviewed_scenarios": [
+        "tests/test_recovery.py",
+        "tests/test_workflow.py",
+        "tests/test_lifecycle.py"
+      ],
+      "disposition": "PARTIAL",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-033",
+      "source_line": 82,
+      "baseline_disposition": "PARTIAL",
+      "observation": "Next-action and handoff kinds exist; source handoff has no sync path.",
+      "reviewed_scenarios": [
+        "tests/test_records.py",
+        "tests/test_foundation.py"
+      ],
+      "disposition": "PARTIAL",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-034",
+      "source_line": 83,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "The SQLite append-only trigger rejects event mutation.",
+      "reviewed_scenarios": [
+        "tests/test_records.py",
+        "tests/test_foundation.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-035",
+      "source_line": 84,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "The revision test inspects old and new values.",
+      "reviewed_scenarios": [
+        "tests/test_records.py",
+        "tests/test_foundation.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-036",
+      "source_line": 85,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "A synthetic failed write rolls back and preserves the prior value.",
+      "reviewed_scenarios": [
+        "tests/test_records.py",
+        "tests/test_foundation.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-037",
+      "source_line": 86,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "Records support JSON and a Markdown representation.",
+      "reviewed_scenarios": [
+        "tests/test_records.py",
+        "tests/test_foundation.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-038",
+      "source_line": 87,
+      "baseline_disposition": "PARTIAL",
+      "observation": "Fingerprint mismatch raises an error; contradictory overview and state have no joint consistency view.",
+      "reviewed_scenarios": [
+        "tests/test_records.py",
+        "tests/test_foundation.py"
+      ],
+      "disposition": "PARTIAL",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-039",
+      "source_line": 94,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "FTS retrieves decision and conversation content.",
+      "reviewed_scenarios": [
+        "tests/test_records.py",
+        "tests/test_workflow.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-040",
+      "source_line": 95,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "Requirement, task and decision kinds are indexed by the same triggers.",
+      "reviewed_scenarios": [
+        "tests/test_records.py",
+        "tests/test_workflow.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-041",
+      "source_line": 96,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "Scope and session filters select the expected matches.",
+      "reviewed_scenarios": [
+        "tests/test_records.py",
+        "tests/test_workflow.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-042",
+      "source_line": 97,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "Archive search returns a source locator with the original line.",
+      "reviewed_scenarios": [
+        "tests/test_records.py",
+        "tests/test_workflow.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-043",
+      "source_line": 98,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "Repeat search has stable ties and scope-specific score.",
+      "reviewed_scenarios": [
+        "tests/test_records.py",
+        "tests/test_workflow.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-044",
+      "source_line": 99,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "Updating a decision removes the old term without a rebuild.",
+      "reviewed_scenarios": [
+        "tests/test_records.py",
+        "tests/test_workflow.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-045",
+      "source_line": 100,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "Retrieval protocol and adapter injection provide a standalone boundary.",
+      "reviewed_scenarios": [
+        "tests/test_records.py",
+        "tests/test_workflow.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-046",
+      "source_line": 101,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "Search works with only local SQLite FTS5.",
+      "reviewed_scenarios": [
+        "tests/test_records.py",
+        "tests/test_workflow.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-047",
+      "source_line": 107,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "Configurable window and output reservation produce the expected ceiling.",
+      "reviewed_scenarios": [
+        "tests/test_workflow.py",
+        "tests/test_lifecycle.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-048",
+      "source_line": 108,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "Lower and upper window values are exercised.",
+      "reviewed_scenarios": [
+        "tests/test_workflow.py",
+        "tests/test_lifecycle.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-049",
+      "source_line": 109,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "UTF-8 estimate and an explicitly measured test adapter have separate labels.",
+      "reviewed_scenarios": [
+        "tests/test_workflow.py",
+        "tests/test_lifecycle.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-050",
+      "source_line": 110,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "Byte count is deterministic with UTF-8 encoding.",
+      "reviewed_scenarios": [
+        "tests/test_workflow.py",
+        "tests/test_lifecycle.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-051",
+      "source_line": 111,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "Thresholds and percentages derive from the input ceiling.",
+      "reviewed_scenarios": [
+        "tests/test_workflow.py",
+        "tests/test_lifecycle.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-052",
+      "source_line": 112,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "Mandatory blocks precede optional records; optional records have fixed priority.",
+      "reviewed_scenarios": [
+        "tests/test_workflow.py",
+        "tests/test_lifecycle.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-053",
+      "source_line": 113,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "A small budget produces an explicit mandatory-context failure.",
+      "reviewed_scenarios": [
+        "tests/test_workflow.py",
+        "tests/test_lifecycle.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-054",
+      "source_line": 114,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "A task title and query select relevant indexed material.",
+      "reviewed_scenarios": [
+        "tests/test_workflow.py",
+        "tests/test_lifecycle.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-055",
+      "source_line": 115,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "Compaction fixture verifies duplicate suppression.",
+      "reviewed_scenarios": [
+        "tests/test_workflow.py",
+        "tests/test_lifecycle.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-056",
+      "source_line": 116,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "Two compactions over the same data return identical output.",
+      "reviewed_scenarios": [
+        "tests/test_workflow.py",
+        "tests/test_lifecycle.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-057",
+      "source_line": 117,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "The fixture retrieves the unchanged original decision after compaction.",
+      "reviewed_scenarios": [
+        "tests/test_workflow.py",
+        "tests/test_lifecycle.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-058",
+      "source_line": 118,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "Session continuation creates a compact context package.",
+      "reviewed_scenarios": [
+        "tests/test_workflow.py",
+        "tests/test_lifecycle.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-059",
+      "source_line": 119,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "Budget, duplicate and compacted omissions include record references.",
+      "reviewed_scenarios": [
+        "tests/test_workflow.py",
+        "tests/test_lifecycle.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-060",
+      "source_line": 120,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "Project-specific policy contains no provider identity.",
+      "reviewed_scenarios": [
+        "tests/test_workflow.py",
+        "tests/test_lifecycle.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-061",
+      "source_line": 139,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "Task ID persists across state transitions.",
+      "reviewed_scenarios": [
+        "tests/test_workflow.py",
+        "tests/test_lifecycle.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-062",
+      "source_line": 140,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "Task creation rejects unknown requirement IDs in scope.",
+      "reviewed_scenarios": [
+        "tests/test_workflow.py",
+        "tests/test_lifecycle.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-063",
+      "source_line": 141,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "Priorities and dependencies affect the eligible task.",
+      "reviewed_scenarios": [
+        "tests/test_workflow.py",
+        "tests/test_lifecycle.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-064",
+      "source_line": 142,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "Task creation requires acceptance criteria.",
+      "reviewed_scenarios": [
+        "tests/test_workflow.py",
+        "tests/test_lifecycle.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-065",
+      "source_line": 143,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "Progress and statuses are persisted and observed.",
+      "reviewed_scenarios": [
+        "tests/test_workflow.py",
+        "tests/test_lifecycle.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-066",
+      "source_line": 144,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "The scheduler checks active eligible work before pending work.",
+      "reviewed_scenarios": [
+        "tests/test_workflow.py",
+        "tests/test_lifecycle.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-067",
+      "source_line": 145,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "A cycle attempt leaves dependency links unchanged.",
+      "reviewed_scenarios": [
+        "tests/test_workflow.py",
+        "tests/test_lifecycle.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-068",
+      "source_line": 146,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "Failure and blocked reasons are persisted and can be reopened.",
+      "reviewed_scenarios": [
+        "tests/test_workflow.py",
+        "tests/test_lifecycle.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-069",
+      "source_line": 147,
+      "baseline_disposition": "DEFECT",
+      "observation": "A previous passed verification can be used after the linked requirement changes.",
+      "reviewed_scenarios": [
+        "tests/test_recovery.py",
+        "tests/test_workflow.py",
+        "tests/test_lifecycle.py"
+      ],
+      "disposition": "DEFECT",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-070",
+      "source_line": 148,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "Next returns the existing unfinished stable task.",
+      "reviewed_scenarios": [
+        "tests/test_workflow.py",
+        "tests/test_lifecycle.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-071",
+      "source_line": 155,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "Active logical session persists in SQLite.",
+      "reviewed_scenarios": [
+        "tests/test_workflow.py",
+        "tests/test_lifecycle.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-072",
+      "source_line": 156,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "Rollover assigns a successor with a distinct stable ID.",
+      "reviewed_scenarios": [
+        "tests/test_workflow.py",
+        "tests/test_lifecycle.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-073",
+      "source_line": 157,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "Session list returns active and rolled-over status.",
+      "reviewed_scenarios": [
+        "tests/test_workflow.py",
+        "tests/test_lifecycle.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-074",
+      "source_line": 158,
+      "baseline_disposition": "PARTIAL",
+      "observation": "Tasks and context link sessions; only selected events include session identity.",
+      "reviewed_scenarios": [
+        "tests/test_workflow.py",
+        "tests/test_lifecycle.py"
+      ],
+      "disposition": "PARTIAL",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-075",
+      "source_line": 159,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "Continue returns the same logical session and a compact package.",
+      "reviewed_scenarios": [
+        "tests/test_workflow.py",
+        "tests/test_lifecycle.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-076",
+      "source_line": 160,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "Rollover atomically closes the prior session and creates a successor.",
+      "reviewed_scenarios": [
+        "tests/test_workflow.py",
+        "tests/test_lifecycle.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-077",
+      "source_line": 161,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "Lifecycle verifies persisted rollover context and exported handoff.",
+      "reviewed_scenarios": [
+        "tests/test_workflow.py",
+        "tests/test_lifecycle.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-078",
+      "source_line": 162,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "The original session remains visible after rollover.",
+      "reviewed_scenarios": [
+        "tests/test_workflow.py",
+        "tests/test_lifecycle.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-079",
+      "source_line": 163,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "Local adapter returns a deterministic simulated transition.",
+      "reviewed_scenarios": [
+        "tests/test_workflow.py",
+        "tests/test_lifecycle.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-080",
+      "source_line": 170,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "Product checkpoint includes manifests and persisted task state.",
+      "reviewed_scenarios": [
+        "tests/test_recovery.py",
+        "tests/test_records.py",
+        "tests/test_lifecycle.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-081",
+      "source_line": 171,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "Configured due ticks and a foreground runner are available.",
+      "reviewed_scenarios": [
+        "tests/test_interfaces.py",
+        "tests/test_lifecycle.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-082",
+      "source_line": 172,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "Native checkpoint creation serializes writes and deduplicates a repeated observation.",
+      "reviewed_scenarios": [
+        "tests/test_recovery.py",
+        "tests/test_records.py",
+        "tests/test_lifecycle.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-083",
+      "source_line": 173,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "Checkpoints store previous references and are listed by date.",
+      "reviewed_scenarios": [
+        "tests/test_recovery.py",
+        "tests/test_records.py",
+        "tests/test_lifecycle.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-084",
+      "source_line": 174,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "File manifest test checks digest, size and excluded paths.",
+      "reviewed_scenarios": [
+        "tests/test_recovery.py",
+        "tests/test_records.py",
+        "tests/test_lifecycle.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-085",
+      "source_line": 175,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "Git observation captures branch, commit and working changes.",
+      "reviewed_scenarios": [
+        "tests/test_recovery.py",
+        "tests/test_records.py",
+        "tests/test_lifecycle.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-086",
+      "source_line": 176,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "An open operation and unfinished tasks are included in observations.",
+      "reviewed_scenarios": [
+        "tests/test_recovery.py",
+        "tests/test_records.py",
+        "tests/test_lifecycle.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-087",
+      "source_line": 177,
+      "baseline_disposition": "DEFECT",
+      "observation": "Both recovery paths conflate open work with interruption.",
+      "reviewed_scenarios": [
+        "tests/test_recovery.py",
+        "tests/test_records.py",
+        "tests/test_lifecycle.py"
+      ],
+      "disposition": "DEFECT",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-088",
+      "source_line": 178,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "A changed synthetic file is reported against the observed snapshot.",
+      "reviewed_scenarios": [
+        "tests/test_recovery.py",
+        "tests/test_records.py",
+        "tests/test_lifecycle.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-089",
+      "source_line": 179,
+      "baseline_disposition": "DEFECT",
+      "observation": "Recovery suggests reconciliation for an operation created moments earlier.",
+      "reviewed_scenarios": [
+        "tests/test_recovery.py",
+        "tests/test_records.py",
+        "tests/test_lifecycle.py"
+      ],
+      "disposition": "DEFECT",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-090",
+      "source_line": 180,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "Checkpoint explicitly records OBSERVED_ONLY.",
+      "reviewed_scenarios": [
+        "tests/test_recovery.py",
+        "tests/test_records.py",
+        "tests/test_lifecycle.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-091",
+      "source_line": 181,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "A mutated checkpoint digest raises an integrity error.",
+      "reviewed_scenarios": [
+        "tests/test_recovery.py",
+        "tests/test_records.py",
+        "tests/test_lifecycle.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-092",
+      "source_line": 182,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "Recover is read-only and leaves synthetic source changes intact.",
+      "reviewed_scenarios": [
+        "tests/test_recovery.py",
+        "tests/test_records.py",
+        "tests/test_lifecycle.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-093",
+      "source_line": 183,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "Handoff JSON includes version, project, recovery and context.",
+      "reviewed_scenarios": [
+        "tests/test_recovery.py",
+        "tests/test_records.py",
+        "tests/test_lifecycle.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-094",
+      "source_line": 190,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "Known JSONL message records import and unknown structures fail.",
+      "reviewed_scenarios": [
+        "tests/test_records.py",
+        "tests/test_lifecycle.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-095",
+      "source_line": 191,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "Original archive BLOB matches fixture bytes.",
+      "reviewed_scenarios": [
+        "tests/test_records.py",
+        "tests/test_lifecycle.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-096",
+      "source_line": 192,
+      "baseline_disposition": "PARTIAL",
+      "observation": "Metadata includes digest and size; the duplicate return omits its original timestamp.",
+      "reviewed_scenarios": [
+        "tests/test_records.py",
+        "tests/test_lifecycle.py"
+      ],
+      "disposition": "PARTIAL",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-097",
+      "source_line": 193,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "Archive messages and archive-session summaries are indexed.",
+      "reviewed_scenarios": [
+        "tests/test_records.py",
+        "tests/test_lifecycle.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-098",
+      "source_line": 194,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "Filtered search returns a matching message excerpt.",
+      "reviewed_scenarios": [
+        "tests/test_records.py",
+        "tests/test_lifecycle.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-099",
+      "source_line": 195,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "An identical archive is reused by project and fingerprint.",
+      "reviewed_scenarios": [
+        "tests/test_records.py",
+        "tests/test_lifecycle.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-100",
+      "source_line": 196,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "The 5000-message archive is ingested line by line with rollback.",
+      "reviewed_scenarios": [
+        "tests/test_records.py",
+        "tests/test_lifecycle.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-101",
+      "source_line": 197,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "Metadata exports to an exclusive JSON destination.",
+      "reviewed_scenarios": [
+        "tests/test_records.py",
+        "tests/test_lifecycle.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-102",
+      "source_line": 204,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "Git detects a registered root without discovering its parent repository.",
+      "reviewed_scenarios": [
+        "tests/test_recovery.py",
+        "tests/test_lifecycle.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-103",
+      "source_line": 205,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "Git fixture checks branch, commit, dirty tree and detached HEAD.",
+      "reviewed_scenarios": [
+        "tests/test_recovery.py",
+        "tests/test_lifecycle.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-104",
+      "source_line": 206,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "Tasks and checkpoints persist commit references when present.",
+      "reviewed_scenarios": [
+        "tests/test_recovery.py",
+        "tests/test_lifecycle.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-105",
+      "source_line": 207,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "Git fixture distinguishes edited and untracked files.",
+      "reviewed_scenarios": [
+        "tests/test_recovery.py",
+        "tests/test_lifecycle.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-106",
+      "source_line": 208,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "Git commands disable optional locks and decline unsafe external configuration.",
+      "reviewed_scenarios": [
+        "tests/test_recovery.py",
+        "tests/test_lifecycle.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-107",
+      "source_line": 218,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "Trusted command and completion metadata persist.",
+      "reviewed_scenarios": [
+        "tests/test_recovery.py",
+        "tests/test_workflow.py",
+        "tests/test_lifecycle.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-108",
+      "source_line": 219,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "Passed, failed and timed-out runs expose timestamps and exit status.",
+      "reviewed_scenarios": [
+        "tests/test_recovery.py",
+        "tests/test_workflow.py",
+        "tests/test_lifecycle.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-109",
+      "source_line": 220,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "The synthetic test observes preserved command output.",
+      "reviewed_scenarios": [
+        "tests/test_recovery.py",
+        "tests/test_workflow.py",
+        "tests/test_lifecycle.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-110",
+      "source_line": 221,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "Baseline fixture covers passed, failed, timeout and interruption paths.",
+      "reviewed_scenarios": [
+        "tests/test_recovery.py",
+        "tests/test_workflow.py",
+        "tests/test_lifecycle.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-111",
+      "source_line": 222,
+      "baseline_disposition": "DEFECT",
+      "observation": "Linked run IDs do not identify which requirement revision the test exercised.",
+      "reviewed_scenarios": [
+        "tests/test_recovery.py",
+        "tests/test_workflow.py",
+        "tests/test_lifecycle.py"
+      ],
+      "disposition": "DEFECT",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-112",
+      "source_line": 223,
+      "baseline_disposition": "PARTIAL",
+      "observation": "RUNNING records are reported; incomplete enumeration is limited to the latest 100.",
+      "reviewed_scenarios": [
+        "tests/test_recovery.py",
+        "tests/test_workflow.py",
+        "tests/test_lifecycle.py"
+      ],
+      "disposition": "PARTIAL",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-113",
+      "source_line": 224,
+      "baseline_disposition": "DEFECT",
+      "observation": "Coverage report presents stale evidence after requirement amendment.",
+      "reviewed_scenarios": [
+        "tests/test_recovery.py",
+        "tests/test_workflow.py",
+        "tests/test_lifecycle.py"
+      ],
+      "disposition": "DEFECT",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-114",
+      "source_line": 231,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "CPU, filesystem capacity and project payload metrics are returned.",
+      "reviewed_scenarios": [
+        "tests/test_recovery.py",
+        "tests/test_interfaces.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-115",
+      "source_line": 232,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "Process peak RSS and available disk are reported.",
+      "reviewed_scenarios": [
+        "tests/test_recovery.py",
+        "tests/test_interfaces.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-116",
+      "source_line": 233,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "Resource status includes estimated project bytes, DB size and context.",
+      "reviewed_scenarios": [
+        "tests/test_recovery.py",
+        "tests/test_interfaces.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-117",
+      "source_line": 234,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "Setting a one-byte database warning triggers a live warning.",
+      "reviewed_scenarios": [
+        "tests/test_recovery.py",
+        "tests/test_interfaces.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-118",
+      "source_line": 235,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "Routine service calls have no implicit polling worker.",
+      "reviewed_scenarios": [
+        "tests/test_recovery.py",
+        "tests/test_interfaces.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-119",
+      "source_line": 236,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "JSONL imports use bounded reads and one transaction.",
+      "reviewed_scenarios": [
+        "tests/test_records.py",
+        "tests/test_lifecycle.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-120",
+      "source_line": 237,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "Resource-limit messages and unavailable process metrics are explicit.",
+      "reviewed_scenarios": [
+        "tests/test_recovery.py",
+        "tests/test_interfaces.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-121",
+      "source_line": 243,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "Product uses a local SQLite store and local checkout.",
+      "reviewed_scenarios": [
+        "tests/test_lifecycle.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-122",
+      "source_line": 244,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "CLI refuses non-loopback bind and WebKit uses the loopback process.",
+      "reviewed_scenarios": [
+        "tests/test_interfaces.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-123",
+      "source_line": 245,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "Missing or bad token returns 401; valid token allows the scoped route.",
+      "reviewed_scenarios": [
+        "tests/test_interfaces.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-124",
+      "source_line": 246,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "Operator token scope is documented; nested records and dependencies are scoped by project.",
+      "reviewed_scenarios": [
+        "tests/test_security_backup.py",
+        "tests/test_interfaces.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-125",
+      "source_line": 247,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "Parent traversal and absolute nested file references are rejected.",
+      "reviewed_scenarios": [
+        "tests/test_security_backup.py",
+        "tests/test_recovery.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-126",
+      "source_line": 248,
+      "baseline_disposition": "PARTIAL",
+      "observation": "Static symlinks are rejected; input validation and subsequent open are separate operations.",
+      "reviewed_scenarios": [
+        "tests/test_security_backup.py",
+        "tests/test_recovery.py"
+      ],
+      "disposition": "PARTIAL",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-127",
+      "source_line": 249,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "Archives validate file type and JSONL and exports create new files only.",
+      "reviewed_scenarios": [
+        "tests/test_records.py",
+        "tests/test_lifecycle.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-128",
+      "source_line": 250,
+      "baseline_disposition": "PARTIAL",
+      "observation": "HTTP payloads and archive lines are bounded; native list endpoints have uneven output bounds.",
+      "reviewed_scenarios": [
+        "tests/test_security_backup.py",
+        "tests/test_interfaces.py"
+      ],
+      "disposition": "PARTIAL",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-129",
+      "source_line": 251,
+      "baseline_disposition": "DEFECT",
+      "observation": "Reproduced raw recognized token argument echoed in verification output.",
+      "reviewed_scenarios": [
+        "tests/test_security_backup.py",
+        "tests/test_recovery.py"
+      ],
+      "disposition": "DEFECT",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-130",
+      "source_line": 252,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "Lock-based offline installs and local runtime observations show no mandatory external service.",
+      "reviewed_scenarios": [
+        "tests/test_lifecycle.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-131",
+      "source_line": 253,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "Source and imports expose no provider fallback.",
+      "reviewed_scenarios": [
+        "tests/test_lifecycle.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-132",
+      "source_line": 254,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "Inspection, checkpointing and isolated restore preserve source fixtures.",
+      "reviewed_scenarios": [
+        "tests/test_security_backup.py",
+        "tests/test_recovery.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-133",
+      "source_line": 255,
+      "baseline_disposition": "PARTIAL",
+      "observation": "Native operations emit audit events; authenticated request failures only return an error response.",
+      "reviewed_scenarios": [
+        "tests/test_security_backup.py",
+        "tests/test_recovery.py"
+      ],
+      "disposition": "PARTIAL",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-134",
+      "source_line": 256,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "Threat model documents the authenticated local operator and untrusted inputs.",
+      "reviewed_scenarios": [
+        "tests/test_security_backup.py",
+        "tests/test_interfaces.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-135",
+      "source_line": 267,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "A package round-trips current records, revisions, events, source bytes and FTS.",
+      "reviewed_scenarios": [
+        "tests/test_security_backup.py",
+        "tests/test_lifecycle.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-136",
+      "source_line": 268,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "Manifest hashes and storage format versions are in the package.",
+      "reviewed_scenarios": [
+        "tests/test_security_backup.py",
+        "tests/test_lifecycle.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-137",
+      "source_line": 269,
+      "baseline_disposition": "PARTIAL",
+      "observation": "Digest validation rejects altered packages; relationship validation is incomplete after decoding.",
+      "reviewed_scenarios": [
+        "tests/test_security_backup.py",
+        "tests/test_lifecycle.py"
+      ],
+      "disposition": "PARTIAL",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-138",
+      "source_line": 270,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "Restore requires a fresh registry identity and checks the selected root.",
+      "reviewed_scenarios": [
+        "tests/test_security_backup.py",
+        "tests/test_lifecycle.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-139",
+      "source_line": 271,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "Incompatible package version fails before publishing a project.",
+      "reviewed_scenarios": [
+        "tests/test_security_backup.py",
+        "tests/test_lifecycle.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-140",
+      "source_line": 272,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "Existing wrap and restore destinations and original package bytes are preserved.",
+      "reviewed_scenarios": [
+        "tests/test_security_backup.py",
+        "tests/test_lifecycle.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-141",
+      "source_line": 273,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "Migration and restore documentation describes observed procedures.",
+      "reviewed_scenarios": [
+        "tests/test_foundation.py",
+        "tests/test_security_backup.py",
+        "tests/test_recovery.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-142",
+      "source_line": 279,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "Installed demo exercises the required command families.",
+      "reviewed_scenarios": [
+        "tests/test_interfaces.py",
+        "tests/test_lifecycle.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-143",
+      "source_line": 312,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "CLI fixture checks help and parseable failure messages.",
+      "reviewed_scenarios": [
+        "tests/test_interfaces.py",
+        "tests/test_lifecycle.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-144",
+      "source_line": 313,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "CLI output parses as JSON on successful commands.",
+      "reviewed_scenarios": [
+        "tests/test_interfaces.py",
+        "tests/test_lifecycle.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-145",
+      "source_line": 314,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "Invalid usage and service failures return nonzero exits.",
+      "reviewed_scenarios": [
+        "tests/test_interfaces.py",
+        "tests/test_lifecycle.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-146",
+      "source_line": 315,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "Scoped CLI command explicitly requires a project selector.",
+      "reviewed_scenarios": [
+        "tests/test_interfaces.py",
+        "tests/test_lifecycle.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-147",
+      "source_line": 319,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "API routes use the v1 prefix.",
+      "reviewed_scenarios": [
+        "tests/test_interfaces.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-148",
+      "source_line": 320,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "API creates, lists and gets registered projects.",
+      "reviewed_scenarios": [
+        "tests/test_interfaces.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-149",
+      "source_line": 321,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "Scoped API exposes requirements and task commands.",
+      "reviewed_scenarios": [
+        "tests/test_interfaces.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-150",
+      "source_line": 322,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "API writes and finds the same memory record as the service.",
+      "reviewed_scenarios": [
+        "tests/test_interfaces.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-151",
+      "source_line": 323,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "API exposes policy, status and assembly using shared Context.",
+      "reviewed_scenarios": [
+        "tests/test_interfaces.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-152",
+      "source_line": 324,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "API lists, starts and rolls over sessions and calls Recovery.",
+      "reviewed_scenarios": [
+        "tests/test_interfaces.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-153",
+      "source_line": 325,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "Checkpoint and handoff routes use product services.",
+      "reviewed_scenarios": [
+        "tests/test_interfaces.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-154",
+      "source_line": 326,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "Verification and resource endpoints return live service data.",
+      "reviewed_scenarios": [
+        "tests/test_interfaces.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-155",
+      "source_line": 327,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "Input validation and missing-state errors use consistent error objects.",
+      "reviewed_scenarios": [
+        "tests/test_interfaces.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-156",
+      "source_line": 328,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "Authenticated OpenAPI contains the actual route paths.",
+      "reviewed_scenarios": [
+        "tests/test_interfaces.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-157",
+      "source_line": 335,
+      "baseline_disposition": "PARTIAL",
+      "observation": "WebKit exercises live sections; the interface mostly exposes raw records.",
+      "reviewed_scenarios": [
+        "tests/dashboard_browser.py",
+        "tests/dashboard_smoke.swift"
+      ],
+      "disposition": "PARTIAL",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-158",
+      "source_line": 336,
+      "baseline_disposition": "PARTIAL",
+      "observation": "Project switching works; the dashboard has no central multi-project status.",
+      "reviewed_scenarios": [
+        "tests/dashboard_browser.py",
+        "tests/dashboard_smoke.swift"
+      ],
+      "disposition": "PARTIAL",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-159",
+      "source_line": 337,
+      "baseline_disposition": "PARTIAL",
+      "observation": "Requirement details exist but provenance and current evidence are misleading.",
+      "reviewed_scenarios": [
+        "tests/dashboard_browser.py",
+        "tests/dashboard_smoke.swift"
+      ],
+      "disposition": "PARTIAL",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-160",
+      "source_line": 338,
+      "baseline_disposition": "PARTIAL",
+      "observation": "Task list shows structured state as raw JSON with no sort or filter controls.",
+      "reviewed_scenarios": [
+        "tests/dashboard_browser.py",
+        "tests/dashboard_smoke.swift"
+      ],
+      "disposition": "PARTIAL",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-161",
+      "source_line": 339,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "WebKit renders a real context meter and method information.",
+      "reviewed_scenarios": [
+        "tests/dashboard_browser.py",
+        "tests/dashboard_smoke.swift"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-162",
+      "source_line": 340,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "WebKit searches and opens the actual matching record.",
+      "reviewed_scenarios": [
+        "tests/dashboard_browser.py",
+        "tests/dashboard_smoke.swift"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-163",
+      "source_line": 341,
+      "baseline_disposition": "PARTIAL",
+      "observation": "Session and checkpoint history is real but displays raw metadata.",
+      "reviewed_scenarios": [
+        "tests/dashboard_browser.py",
+        "tests/dashboard_smoke.swift"
+      ],
+      "disposition": "PARTIAL",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-164",
+      "source_line": 342,
+      "baseline_disposition": "DEFECT",
+      "observation": "Dashboard inherits the false open-operation interruption classification.",
+      "reviewed_scenarios": [
+        "tests/dashboard_browser.py",
+        "tests/dashboard_smoke.swift"
+      ],
+      "disposition": "DEFECT",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-165",
+      "source_line": 343,
+      "baseline_disposition": "PARTIAL",
+      "observation": "Verification runs display raw metadata; evidence has the confirmed redaction gap.",
+      "reviewed_scenarios": [
+        "tests/dashboard_browser.py",
+        "tests/dashboard_smoke.swift"
+      ],
+      "disposition": "PARTIAL",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-166",
+      "source_line": 344,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "WebKit persists a resource warning and observes the live warning.",
+      "reviewed_scenarios": [
+        "tests/dashboard_browser.py",
+        "tests/dashboard_smoke.swift"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-167",
+      "source_line": 345,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "WebKit covers wrong credentials and an empty project.",
+      "reviewed_scenarios": [
+        "tests/dashboard_browser.py",
+        "tests/dashboard_smoke.swift"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-168",
+      "source_line": 352,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "Model extension contract exists without provider dependency.",
+      "reviewed_scenarios": [
+        "tests/test_workflow.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-169",
+      "source_line": 353,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "Agent extension preparation contract is local and documented.",
+      "reviewed_scenarios": [
+        "tests/test_workflow.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-170",
+      "source_line": 354,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "Tokenizer substitution is exercised with count provenance.",
+      "reviewed_scenarios": [
+        "tests/test_workflow.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-171",
+      "source_line": 355,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "Retrieval contract supports a scoped local implementation.",
+      "reviewed_scenarios": [
+        "tests/test_workflow.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-172",
+      "source_line": 356,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "The deterministic summarizer truncates derived text.",
+      "reviewed_scenarios": [
+        "tests/test_workflow.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-173",
+      "source_line": 357,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "LogicalTransitions has no external session dependency.",
+      "reviewed_scenarios": [
+        "tests/test_workflow.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-174",
+      "source_line": 358,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "Local mock model and agent are used in workflow tests.",
+      "reviewed_scenarios": [
+        "tests/test_workflow.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-175",
+      "source_line": 364,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "Foundation, archive, task and recovery services have focused scenarios.",
+      "reviewed_scenarios": [
+        "tests/test_foundation.py",
+        "tests/test_workflow.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-176",
+      "source_line": 365,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "The registry reopens SQLite and tests an older and newer schema.",
+      "reviewed_scenarios": [
+        "tests/test_foundation.py",
+        "tests/test_workflow.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-177",
+      "source_line": 366,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "Both CLI process and authenticated REST request tests ran.",
+      "reviewed_scenarios": [
+        "tests/test_interfaces.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-178",
+      "source_line": 367,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "macOS WebKit evidence verifies database-backed user interaction.",
+      "reviewed_scenarios": [
+        "tests/dashboard_browser.py",
+        "tests/dashboard_smoke.swift"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-179",
+      "source_line": 368,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "Two projects cannot cross record lookup, search or task dependencies.",
+      "reviewed_scenarios": [
+        "tests/test_security_backup.py",
+        "tests/test_interfaces.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-180",
+      "source_line": 369,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "Context tests include threshold inputs, mandatory overflow and stable compaction.",
+      "reviewed_scenarios": [
+        "tests/test_workflow.py",
+        "tests/test_lifecycle.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-181",
+      "source_line": 370,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "Dependency tests check cycle rejection and unaffected eligibility.",
+      "reviewed_scenarios": [
+        "tests/test_workflow.py",
+        "tests/test_lifecycle.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-182",
+      "source_line": 371,
+      "baseline_disposition": "DEFECT",
+      "observation": "Existing interruption test treated every fresh open operation as interrupted.",
+      "reviewed_scenarios": [
+        "tests/test_recovery.py",
+        "tests/test_records.py",
+        "tests/test_lifecycle.py"
+      ],
+      "disposition": "DEFECT",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-183",
+      "source_line": 372,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "Original-file and current-record digest mutation are detected by targeted reads.",
+      "reviewed_scenarios": [
+        "tests/test_recovery.py",
+        "tests/test_records.py",
+        "tests/test_lifecycle.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-184",
+      "source_line": 373,
+      "baseline_disposition": "PARTIAL",
+      "observation": "Existing tests cover static path and auth boundaries; changed paths during reads were not tested.",
+      "reviewed_scenarios": [
+        "tests/test_interfaces.py"
+      ],
+      "disposition": "PARTIAL",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-185",
+      "source_line": 374,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "Backup tests restore evidence and reject tampering, collision and incompatible version.",
+      "reviewed_scenarios": [
+        "tests/test_security_backup.py",
+        "tests/test_lifecycle.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-186",
+      "source_line": 375,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "A 5000-message synthetic import and failure rollback were observed.",
+      "reviewed_scenarios": [
+        "tests/test_records.py",
+        "tests/test_lifecycle.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-187",
+      "source_line": 376,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "Installed synthetic lifecycle exercises registration through isolated restore.",
+      "reviewed_scenarios": [
+        "tests/test_lifecycle.py",
+        "tests/dashboard_browser.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-188",
+      "source_line": 377,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "Offline install and loopback startup evidence exist for the previous wheel.",
+      "reviewed_scenarios": [
+        "tests/test_lifecycle.py",
+        "tests/dashboard_browser.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-189",
+      "source_line": 384,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "Built wheel contains the CLI and dashboard assets and was installed.",
+      "reviewed_scenarios": [
+        "tests/test_lifecycle.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-190",
+      "source_line": 385,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "Runtime, build and test dependencies are pinned.",
+      "reviewed_scenarios": [
+        "tests/test_lifecycle.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-191",
+      "source_line": 386,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "Install instructions and doctor match verified wheel startup.",
+      "reviewed_scenarios": [
+        "tests/test_lifecycle.py",
+        "tests/dashboard_browser.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-192",
+      "source_line": 387,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "Architecture document describes layers and local extension boundaries.",
+      "reviewed_scenarios": [
+        "tests/test_foundation.py",
+        "tests/test_interfaces.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-193",
+      "source_line": 388,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "Schema, tables and migration versions are documented.",
+      "reviewed_scenarios": [
+        "tests/test_foundation.py",
+        "tests/test_interfaces.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-194",
+      "source_line": 389,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "CLI and bearer API examples correspond to exposed commands.",
+      "reviewed_scenarios": [
+        "tests/test_interfaces.py",
+        "tests/test_lifecycle.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-195",
+      "source_line": 390,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "Threat model identifies local operators and untrusted imported data.",
+      "reviewed_scenarios": [
+        "tests/test_security_backup.py",
+        "tests/test_interfaces.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-196",
+      "source_line": 391,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "Backup and recovery docs describe isolated restore and package limits.",
+      "reviewed_scenarios": [
+        "tests/test_foundation.py",
+        "tests/test_security_backup.py",
+        "tests/test_recovery.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-197",
+      "source_line": 392,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "Troubleshooting covers FTS5, context, auth, integrity and interruption.",
+      "reviewed_scenarios": [
+        "tests/test_foundation.py",
+        "tests/test_security_backup.py",
+        "tests/test_recovery.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-198",
+      "source_line": 393,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "The synthetic inventory demonstration is reproducible.",
+      "reviewed_scenarios": [
+        "tests/test_lifecycle.py",
+        "tests/dashboard_browser.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-199",
+      "source_line": 394,
+      "baseline_disposition": "SUPPORTED",
+      "observation": "macOS versions and known platform gaps are documented.",
+      "reviewed_scenarios": [
+        "tests/test_lifecycle.py",
+        "tests/dashboard_browser.py"
+      ],
+      "disposition": "SUPPORTED",
+      "closure_evidence": []
+    },
+    {
+      "requirement_id": "REQ-200",
+      "source_line": 395,
+      "baseline_disposition": "PARTIAL",
+      "observation": "Original report links all IDs to files, but reused shared suite results as individual assurance.",
+      "reviewed_scenarios": [
+        "scripts/verify_integrity.py"
+      ],
+      "disposition": "PARTIAL",
+      "closure_evidence": []
+    }
+  ]
+}
