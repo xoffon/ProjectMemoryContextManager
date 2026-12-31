@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project_id": "25c84b7a-7040-4326-9a1e-47f47a2ee32b",
-  "updated_at": "2026-12-31T19:42:30.520106+00:00",
+  "updated_at": "2026-12-31T19:44:44.696633+00:00",
   "tasks": [
     {
       "task_id": "P1-01",
@@ -305,21 +305,16 @@
       "title": "Security, isolation and portable memory backups",
       "phase": 1,
       "priority": 50,
-      "status": "READY",
+      "status": "VERIFIED",
       "dependencies": [
         "P1-04"
       ],
       "requirement_ids": [
         "REQ-015",
-        "REQ-121",
-        "REQ-124",
         "REQ-125",
         "REQ-126",
         "REQ-127",
-        "REQ-128",
         "REQ-129",
-        "REQ-130",
-        "REQ-131",
         "REQ-132",
         "REQ-133",
         "REQ-134",
@@ -329,9 +324,7 @@
         "REQ-138",
         "REQ-139",
         "REQ-140",
-        "REQ-141",
         "REQ-179",
-        "REQ-184",
         "REQ-185"
       ],
       "planned_files": [
@@ -344,14 +337,31 @@
         "Meet the individual criteria in REQUIREMENTS_MATRIX.json for every linked requirement.",
         "Run feature-scoped verification and persist observed evidence and traceability before promotion."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-05-security",
+          "result": ".project-memory/test-evidence/20261231T194419392026Z-ebc8b4ad/RESULT.json",
+          "run_id": "20261231T194419392026Z-ebc8b4ad",
+          "verification_checkpoint": "20261231T194419475905Z-9bbe2c27"
+        }
+      ],
+      "implementation_files": [
+        "pmcm/backup.py",
+        "pmcm/imports.py",
+        "pmcm/security.py",
+        "pmcm/util.py",
+        "pmcm/projects.py",
+        "pmcm/verification.py",
+        "docs/security.md",
+        "tests/test_security_backup.py"
+      ]
     },
     {
       "task_id": "P1-06",
       "title": "CLI, authenticated API and functional dashboard",
       "phase": 1,
       "priority": 60,
-      "status": "PENDING",
+      "status": "READY",
       "dependencies": [
         "P1-05"
       ],
@@ -362,6 +372,8 @@
         "REQ-081",
         "REQ-122",
         "REQ-123",
+        "REQ-124",
+        "REQ-128",
         "REQ-142",
         "REQ-143",
         "REQ-144",
@@ -389,7 +401,8 @@
         "REQ-166",
         "REQ-167",
         "REQ-177",
-        "REQ-178"
+        "REQ-178",
+        "REQ-184"
       ],
       "planned_files": [
         "pmcm/cli.py",
@@ -417,6 +430,10 @@
         "REQ-008",
         "REQ-009",
         "REQ-010",
+        "REQ-121",
+        "REQ-130",
+        "REQ-131",
+        "REQ-141",
         "REQ-175",
         "REQ-176",
         "REQ-187",

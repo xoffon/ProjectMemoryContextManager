@@ -1,3 +1,3 @@
 # Current State
 
-124/200 requirements currently verified. Fifteen tests passed. Evidence covers checkpoint reuse, manifest drift, interrupted operations, Git status, test outcomes and evidence-backed task acceptance.
+140/200 requirements currently verified. Eighteen tests passed, including independent-project isolation, non-overwriting exports, verified restore, history and original bytes, corruption rejection and symlink boundaries.

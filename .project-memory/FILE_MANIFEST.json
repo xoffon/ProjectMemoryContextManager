@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-31T19:42:30.544436+00:00",
+  "generated_at": "2026-12-31T19:44:44.721762+00:00",
   "files": {
     ".gitignore": {
       "status": "OK",
@@ -11,6 +11,11 @@
       "status": "OK",
       "size": 6152,
       "sha256": "312b65acc8182c8075f18032a1df3edf8e8de7be68db7e184585a9ea09e4fb4e"
+    },
+    "docs/security.md": {
+      "status": "OK",
+      "size": 2479,
+      "sha256": "e834e468ae3ca4bd0bab25a28a993479d879f16ec734dca5053f5a129a5a18be"
     },
     "pmcm/__init__.py": {
       "status": "OK",
@@ -26,6 +31,11 @@
       "status": "OK",
       "size": 5450,
       "sha256": "75015255e57ed63562f060651bbe377c1b98d98d8445e85071da6d0cd497d23e"
+    },
+    "pmcm/backup.py": {
+      "status": "OK",
+      "size": 11619,
+      "sha256": "16dc165ea8e3e3029cdd446c261181c39c9e0e1b927345d1d22192816312473b"
     },
     "pmcm/context.py": {
       "status": "OK",
@@ -54,8 +64,8 @@
     },
     "pmcm/projects.py": {
       "status": "OK",
-      "size": 3877,
-      "sha256": "b3e8ba16cf50dd699fd9541fbdf5775bdcf6b79ff4b33d927dee60bfb5cb2bc6"
+      "size": 4049,
+      "sha256": "bff40742eedbe018d256fb31626f725c8f6d27fa381fb730d51f6e0435f82255"
     },
     "pmcm/records.py": {
       "status": "OK",
@@ -99,13 +109,13 @@
     },
     "pmcm/util.py": {
       "status": "OK",
-      "size": 3115,
-      "sha256": "a0c37d48319f977bb2b9c7d2b5bbc1f543960eecd2d424683ffc507cf3f74281"
+      "size": 3671,
+      "sha256": "f27b183690152b0bdb46e614176222f7ea1fabecb2360e507a4c0647253fa3ff"
     },
     "pmcm/verification.py": {
       "status": "OK",
-      "size": 3783,
-      "sha256": "629370f0275002644a1960e7ed8a4f8132528d022650a6cf8fd46fa0126c5f17"
+      "size": 3918,
+      "sha256": "717314661e69abf870b15b78ad752da5921380c3b696bf81d1eff39306383734"
     },
     "pyproject.toml": {
       "status": "OK",
@@ -161,6 +171,11 @@
       "status": "OK",
       "size": 6668,
       "sha256": "88134ab2f376c5e0c238b1d18682b0e454d9496634d6ebd16048e709b3c31c87"
+    },
+    "tests/test_security_backup.py": {
+      "status": "OK",
+      "size": 4433,
+      "sha256": "1b051f532b95d4438a9e8f7af6f5da8f5aed1f48e552461adce2ccdb86926319"
     },
     "tests/test_workflow.py": {
       "status": "OK",

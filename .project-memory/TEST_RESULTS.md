@@ -31,3 +31,5 @@ No product tests have been executed.
 - P1-03: P1-03-workflow PASSED. Evidence .project-memory/test-evidence/20261231T192210720899Z-dc2abdb5/RESULT.json.
 
 - P1-04: P1-04-recovery PASSED. Evidence .project-memory/test-evidence/20261231T194203715311Z-f7f91753/RESULT.json.
+
+- P1-05: P1-05-security PASSED. Evidence .project-memory/test-evidence/20261231T194419392026Z-ebc8b4ad/RESULT.json.

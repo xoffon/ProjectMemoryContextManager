@@ -428,15 +428,31 @@
       "source_line": 54,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-05"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/backup.py",
+        "pmcm/imports.py",
+        "pmcm/security.py",
+        "pmcm/util.py",
+        "pmcm/projects.py",
+        "pmcm/verification.py",
+        "docs/security.md",
+        "tests/test_security_backup.py"
+      ],
       "acceptance_criteria": [
         "Reject cross-project reads, writes and relationships across services."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-05-security",
+          "result": ".project-memory/test-evidence/20261231T194419392026Z-ebc8b4ad/RESULT.json",
+          "run_id": "20261231T194419392026Z-ebc8b4ad",
+          "verification_checkpoint": "20261231T194419475905Z-9bbe2c27"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-016",
@@ -3800,7 +3816,7 @@
       "mandatory": true,
       "status": "NOT_STARTED",
       "task_ids": [
-        "P1-05"
+        "P1-07"
       ],
       "implementation_files": [],
       "acceptance_criteria": [
@@ -3851,7 +3867,7 @@
       "mandatory": true,
       "status": "NOT_STARTED",
       "task_ids": [
-        "P1-05"
+        "P1-06"
       ],
       "implementation_files": [],
       "acceptance_criteria": [
@@ -3866,15 +3882,31 @@
       "source_line": 247,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-05"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/backup.py",
+        "pmcm/imports.py",
+        "pmcm/security.py",
+        "pmcm/util.py",
+        "pmcm/projects.py",
+        "pmcm/verification.py",
+        "docs/security.md",
+        "tests/test_security_backup.py"
+      ],
       "acceptance_criteria": [
         "Reject absolute and escaping paths in root-relative operations."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-05-security",
+          "result": ".project-memory/test-evidence/20261231T194419392026Z-ebc8b4ad/RESULT.json",
+          "run_id": "20261231T194419392026Z-ebc8b4ad",
+          "verification_checkpoint": "20261231T194419475905Z-9bbe2c27"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-126",
@@ -3883,15 +3915,31 @@
       "source_line": 248,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-05"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/backup.py",
+        "pmcm/imports.py",
+        "pmcm/security.py",
+        "pmcm/util.py",
+        "pmcm/projects.py",
+        "pmcm/verification.py",
+        "docs/security.md",
+        "tests/test_security_backup.py"
+      ],
       "acceptance_criteria": [
         "Reject symlinked file inputs or components that could escape the chosen boundary."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-05-security",
+          "result": ".project-memory/test-evidence/20261231T194419392026Z-ebc8b4ad/RESULT.json",
+          "run_id": "20261231T194419392026Z-ebc8b4ad",
+          "verification_checkpoint": "20261231T194419475905Z-9bbe2c27"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-127",
@@ -3900,15 +3948,31 @@
       "source_line": 249,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-05"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/backup.py",
+        "pmcm/imports.py",
+        "pmcm/security.py",
+        "pmcm/util.py",
+        "pmcm/projects.py",
+        "pmcm/verification.py",
+        "docs/security.md",
+        "tests/test_security_backup.py"
+      ],
       "acceptance_criteria": [
         "Reject malformed and oversized archive content and create exports exclusively."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-05-security",
+          "result": ".project-memory/test-evidence/20261231T194419392026Z-ebc8b4ad/RESULT.json",
+          "run_id": "20261231T194419392026Z-ebc8b4ad",
+          "verification_checkpoint": "20261231T194419475905Z-9bbe2c27"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-128",
@@ -3919,7 +3983,7 @@
       "mandatory": true,
       "status": "NOT_STARTED",
       "task_ids": [
-        "P1-05"
+        "P1-06"
       ],
       "implementation_files": [],
       "acceptance_criteria": [
@@ -3934,15 +3998,31 @@
       "source_line": 251,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-05"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/backup.py",
+        "pmcm/imports.py",
+        "pmcm/security.py",
+        "pmcm/util.py",
+        "pmcm/projects.py",
+        "pmcm/verification.py",
+        "docs/security.md",
+        "tests/test_security_backup.py"
+      ],
       "acceptance_criteria": [
         "Exclude sensitive file classes from passive collection and document trusted explicit ingestion."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-05-security",
+          "result": ".project-memory/test-evidence/20261231T194419392026Z-ebc8b4ad/RESULT.json",
+          "run_id": "20261231T194419392026Z-ebc8b4ad",
+          "verification_checkpoint": "20261231T194419475905Z-9bbe2c27"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-130",
@@ -3953,7 +4033,7 @@
       "mandatory": true,
       "status": "NOT_STARTED",
       "task_ids": [
-        "P1-05"
+        "P1-07"
       ],
       "implementation_files": [],
       "acceptance_criteria": [
@@ -3970,7 +4050,7 @@
       "mandatory": true,
       "status": "NOT_STARTED",
       "task_ids": [
-        "P1-05"
+        "P1-07"
       ],
       "implementation_files": [],
       "acceptance_criteria": [
@@ -3985,15 +4065,31 @@
       "source_line": 254,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-05"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/backup.py",
+        "pmcm/imports.py",
+        "pmcm/security.py",
+        "pmcm/util.py",
+        "pmcm/projects.py",
+        "pmcm/verification.py",
+        "docs/security.md",
+        "tests/test_security_backup.py"
+      ],
       "acceptance_criteria": [
         "Check that inspection, recovery, exports and restore preserve existing files."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-05-security",
+          "result": ".project-memory/test-evidence/20261231T194419392026Z-ebc8b4ad/RESULT.json",
+          "run_id": "20261231T194419392026Z-ebc8b4ad",
+          "verification_checkpoint": "20261231T194419475905Z-9bbe2c27"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-133",
@@ -4002,15 +4098,31 @@
       "source_line": 255,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-05"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/backup.py",
+        "pmcm/imports.py",
+        "pmcm/security.py",
+        "pmcm/util.py",
+        "pmcm/projects.py",
+        "pmcm/verification.py",
+        "docs/security.md",
+        "tests/test_security_backup.py"
+      ],
       "acceptance_criteria": [
         "Query durable audit events for security-relevant operations without logging credentials."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-05-security",
+          "result": ".project-memory/test-evidence/20261231T194419392026Z-ebc8b4ad/RESULT.json",
+          "run_id": "20261231T194419392026Z-ebc8b4ad",
+          "verification_checkpoint": "20261231T194419475905Z-9bbe2c27"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-134",
@@ -4019,15 +4131,31 @@
       "source_line": 256,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-05"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/backup.py",
+        "pmcm/imports.py",
+        "pmcm/security.py",
+        "pmcm/util.py",
+        "pmcm/projects.py",
+        "pmcm/verification.py",
+        "docs/security.md",
+        "tests/test_security_backup.py"
+      ],
       "acceptance_criteria": [
         "Document local principals, boundaries, untrusted data and residual risks."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-05-security",
+          "result": ".project-memory/test-evidence/20261231T194419392026Z-ebc8b4ad/RESULT.json",
+          "run_id": "20261231T194419392026Z-ebc8b4ad",
+          "verification_checkpoint": "20261231T194419475905Z-9bbe2c27"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-135",
@@ -4036,15 +4164,31 @@
       "source_line": 267,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-05"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/backup.py",
+        "pmcm/imports.py",
+        "pmcm/security.py",
+        "pmcm/util.py",
+        "pmcm/projects.py",
+        "pmcm/verification.py",
+        "docs/security.md",
+        "tests/test_security_backup.py"
+      ],
       "acceptance_criteria": [
         "Export all durable state for one project including original imported bytes and history."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-05-security",
+          "result": ".project-memory/test-evidence/20261231T194419392026Z-ebc8b4ad/RESULT.json",
+          "run_id": "20261231T194419392026Z-ebc8b4ad",
+          "verification_checkpoint": "20261231T194419475905Z-9bbe2c27"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-136",
@@ -4053,15 +4197,31 @@
       "source_line": 268,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-05"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/backup.py",
+        "pmcm/imports.py",
+        "pmcm/security.py",
+        "pmcm/util.py",
+        "pmcm/projects.py",
+        "pmcm/verification.py",
+        "docs/security.md",
+        "tests/test_security_backup.py"
+      ],
       "acceptance_criteria": [
         "Export versioned metadata and integrity hashes and verify them independently."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-05-security",
+          "result": ".project-memory/test-evidence/20261231T194419392026Z-ebc8b4ad/RESULT.json",
+          "run_id": "20261231T194419392026Z-ebc8b4ad",
+          "verification_checkpoint": "20261231T194419475905Z-9bbe2c27"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-137",
@@ -4070,15 +4230,31 @@
       "source_line": 269,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-05"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/backup.py",
+        "pmcm/imports.py",
+        "pmcm/security.py",
+        "pmcm/util.py",
+        "pmcm/projects.py",
+        "pmcm/verification.py",
+        "docs/security.md",
+        "tests/test_security_backup.py"
+      ],
       "acceptance_criteria": [
         "Reject tampered or structurally invalid packages before publishing restored state."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-05-security",
+          "result": ".project-memory/test-evidence/20261231T194419392026Z-ebc8b4ad/RESULT.json",
+          "run_id": "20261231T194419392026Z-ebc8b4ad",
+          "verification_checkpoint": "20261231T194419475905Z-9bbe2c27"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-138",
@@ -4087,15 +4263,31 @@
       "source_line": 270,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-05"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/backup.py",
+        "pmcm/imports.py",
+        "pmcm/security.py",
+        "pmcm/util.py",
+        "pmcm/projects.py",
+        "pmcm/verification.py",
+        "docs/security.md",
+        "tests/test_security_backup.py"
+      ],
       "acceptance_criteria": [
         "Restore to a fresh isolated project ID with an existing explicit source-root selection."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-05-security",
+          "result": ".project-memory/test-evidence/20261231T194419392026Z-ebc8b4ad/RESULT.json",
+          "run_id": "20261231T194419392026Z-ebc8b4ad",
+          "verification_checkpoint": "20261231T194419475905Z-9bbe2c27"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-139",
@@ -4104,15 +4296,31 @@
       "source_line": 271,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-05"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/backup.py",
+        "pmcm/imports.py",
+        "pmcm/security.py",
+        "pmcm/util.py",
+        "pmcm/projects.py",
+        "pmcm/verification.py",
+        "docs/security.md",
+        "tests/test_security_backup.py"
+      ],
       "acceptance_criteria": [
         "Reject unknown newer package or schema versions."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-05-security",
+          "result": ".project-memory/test-evidence/20261231T194419392026Z-ebc8b4ad/RESULT.json",
+          "run_id": "20261231T194419392026Z-ebc8b4ad",
+          "verification_checkpoint": "20261231T194419475905Z-9bbe2c27"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-140",
@@ -4121,15 +4329,31 @@
       "source_line": 272,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-05"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/backup.py",
+        "pmcm/imports.py",
+        "pmcm/security.py",
+        "pmcm/util.py",
+        "pmcm/projects.py",
+        "pmcm/verification.py",
+        "docs/security.md",
+        "tests/test_security_backup.py"
+      ],
       "acceptance_criteria": [
         "Refuse overwrites and preserve source package bytes and existing destinations."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-05-security",
+          "result": ".project-memory/test-evidence/20261231T194419392026Z-ebc8b4ad/RESULT.json",
+          "run_id": "20261231T194419392026Z-ebc8b4ad",
+          "verification_checkpoint": "20261231T194419475905Z-9bbe2c27"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-141",
@@ -4140,7 +4364,7 @@
       "mandatory": true,
       "status": "NOT_STARTED",
       "task_ids": [
-        "P1-05"
+        "P1-07"
       ],
       "implementation_files": [],
       "acceptance_criteria": [
@@ -4882,15 +5106,31 @@
       "source_line": 368,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-05"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/backup.py",
+        "pmcm/imports.py",
+        "pmcm/security.py",
+        "pmcm/util.py",
+        "pmcm/projects.py",
+        "pmcm/verification.py",
+        "docs/security.md",
+        "tests/test_security_backup.py"
+      ],
       "acceptance_criteria": [
         "Exercise isolation of IDs, resources, searches and relationships across two projects."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-05-security",
+          "result": ".project-memory/test-evidence/20261231T194419392026Z-ebc8b4ad/RESULT.json",
+          "run_id": "20261231T194419392026Z-ebc8b4ad",
+          "verification_checkpoint": "20261231T194419475905Z-9bbe2c27"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-180",
@@ -5029,7 +5269,7 @@
       "mandatory": true,
       "status": "NOT_STARTED",
       "task_ids": [
-        "P1-05"
+        "P1-06"
       ],
       "implementation_files": [],
       "acceptance_criteria": [
@@ -5044,15 +5284,31 @@
       "source_line": 374,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-05"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/backup.py",
+        "pmcm/imports.py",
+        "pmcm/security.py",
+        "pmcm/util.py",
+        "pmcm/projects.py",
+        "pmcm/verification.py",
+        "docs/security.md",
+        "tests/test_security_backup.py"
+      ],
       "acceptance_criteria": [
         "Exercise isolated restore and rejection of tampering, incompatible versions and overwrites."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-05-security",
+          "result": ".project-memory/test-evidence/20261231T194419392026Z-ebc8b4ad/RESULT.json",
+          "run_id": "20261231T194419392026Z-ebc8b4ad",
+          "verification_checkpoint": "20261231T194419475905Z-9bbe2c27"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-186",

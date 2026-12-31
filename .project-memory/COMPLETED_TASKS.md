@@ -4,3 +4,4 @@
 - P1-02 Requirements, project memory, search and archives
 - P1-03 Tasks, context, sessions and adapter contracts
 - P1-04 Checkpoints, recovery, Git, verification and resources
+- P1-05 Security, isolation and portable memory backups

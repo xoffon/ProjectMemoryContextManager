@@ -27,7 +27,7 @@ def require_project(db, selector):
     return project_view(row)
 
 
-def add_project(db, name, root, description="", *, settings=None):
+def add_project(db, name, root, description="", *, settings=None, audit=True):
     name = text(name, "Project name", 128)
     description = text(description, "Project description", 8192, empty=True)
     path = checked_path(root)
@@ -42,7 +42,9 @@ def add_project(db, name, root, description="", *, settings=None):
         if current.is_relative_to(registered) or registered.is_relative_to(current):
             raise Conflict("Project roots must not overlap.")
         try:
-            if path.samefile(existing):
+            if any(ancestor.samefile(existing) for ancestor in (path, *path.parents)) or any(
+                ancestor.samefile(path) for ancestor in existing.parents
+            ):
                 raise Conflict("That project directory is already registered.")
         except FileNotFoundError:
             continue
@@ -51,7 +53,8 @@ def add_project(db, name, root, description="", *, settings=None):
     db.execute("INSERT INTO projects VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
                (project_id, name, name.casefold(), str(path), "active", description,
                 json_text(settings or {}), created, created))
-    append_event(db, project_id, "project.registered", {"id": project_id})
+    if audit:
+        append_event(db, project_id, "project.registered", {"id": project_id})
     return require_project(db, project_id)
 
 

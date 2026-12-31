@@ -1,6 +1,5 @@
 """Persist trusted local verification commands, outcomes and requirement links."""
 
-from pathlib import Path
 import time
 
 from .errors import PMCMError
@@ -11,6 +10,12 @@ from .requirements import coverage
 from .security import process_environment, redact, safe_command
 from .tasks import string_list
 from .util import checked_path, identifier, integer, text, timestamp
+
+
+def evidence_output(value):
+    cleaned = "".join(char if char.isprintable() or char in "\r\n\t" else "?"
+                      for char in value.decode("utf-8", errors="replace"))
+    return redact(cleaned)
 
 
 class Verification:
@@ -50,8 +55,8 @@ class Verification:
                       "stderr": b"", "truncated": False}
         details.update(status=result["status"], exit_code=result["exit_code"],
                        completed_at=timestamp(), duration_seconds=round(time.monotonic() - start, 6),
-                       stdout=redact(result["stdout"].decode("utf-8", errors="replace")),
-                       stderr=redact(result["stderr"].decode("utf-8", errors="replace")),
+                       stdout=evidence_output(result["stdout"]),
+                       stderr=evidence_output(result["stderr"]),
                        truncated=result["truncated"])
         with self.store.transaction(write=True) as db:
             return put_record(db, project_id, "verification", label, record_id=run_id, metadata=details,

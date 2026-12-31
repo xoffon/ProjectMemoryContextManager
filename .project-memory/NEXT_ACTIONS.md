@@ -1,3 +1,3 @@
 # Next Actions
 
-P1-05: implement portable backup and isolation checks. Harden file publishing and validate package corruption and destination collisions.
+P1-06: ship the Typer CLI, authenticated loopback FastAPI and a live dashboard with validated shared service calls.

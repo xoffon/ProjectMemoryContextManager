@@ -9,3 +9,5 @@ Architecture and 200 requirement acceptance criteria recorded. P1-01 is eligible
 - P1-03 VERIFIED. Eleven tests passed, including dependency rejection and resumption, budget handling, deterministic compaction and logical rollover.
 
 - P1-04 VERIFIED. Fifteen tests passed. Evidence covers checkpoint reuse, manifest drift, interrupted operations, Git status, test outcomes and evidence-backed task acceptance.
+
+- P1-05 VERIFIED. Eighteen tests passed, including independent-project isolation, non-overwriting exports, verified restore, history and original bytes, corruption rejection and symlink boundaries.

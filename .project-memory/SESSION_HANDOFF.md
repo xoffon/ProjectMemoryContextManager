@@ -1,5 +1,5 @@
 # Session Handoff
 
-Run the AGENTS.md bootstrap on “Devam et”. P1-04 VERIFIED. 124/200 requirements verified.
+Run the AGENTS.md bootstrap on “Devam et”. P1-05 VERIFIED. 140/200 requirements verified.
 
-P1-05: implement portable backup and isolation checks. Harden file publishing and validate package corruption and destination collisions.
+P1-06: ship the Typer CLI, authenticated loopback FastAPI and a live dashboard with validated shared service calls.

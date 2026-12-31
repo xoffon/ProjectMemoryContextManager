@@ -1,6 +1,8 @@
+from contextlib import contextmanager
 from datetime import datetime, timezone
 import hashlib
 import json
+import os
 from pathlib import Path
 import stat
 from uuid import uuid4
@@ -77,13 +79,29 @@ def scoped_path(root, relative, *, allow_missing=False):
     return checked_path(Path(root) / name, allow_missing=allow_missing)
 
 
-def publish_text(destination, content):
+@contextmanager
+def atomic_output(destination):
     path = checked_path(destination, allow_missing=True)
+    temporary = path.with_name(f".pmcm-export-{identifier()}.tmp")
+    created = False
     try:
-        with path.open("x", encoding="utf-8", newline="\n") as stream:
-            stream.write(content)
+        fd = os.open(temporary, os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, "O_BINARY", 0), 0o600)
+        created = True
+        with os.fdopen(fd, "wb") as stream:
+            yield stream
+            stream.flush()
+            os.fsync(stream.fileno())
+        os.link(temporary, path)
     except FileExistsError as exc:
         raise Conflict("The output file already exists.") from exc
     except OSError as exc:
-        raise PMCMError("Cannot write the selected output file.") from exc
-    return str(path)
+        raise PMCMError("Cannot publish the selected output file.") from exc
+    finally:
+        if created:
+            temporary.unlink()
+
+
+def publish_text(destination, content):
+    with atomic_output(destination) as stream:
+        stream.write(content.encode("utf-8"))
+    return str(checked_path(destination))
