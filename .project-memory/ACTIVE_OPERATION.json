@@ -1,14 +1,79 @@
 {
   "schema_version": 1,
-  "operation_id": null,
-  "task_id": null,
-  "status": "IDLE",
-  "intended_action": null,
-  "expected_modified_files": [],
-  "actual_modified_files": [],
-  "started_at": null,
-  "completed_at": null,
-  "verification_commands": [],
-  "exit_status": null,
-  "recovery_instructions": null
+  "operation_id": "OP-P1-01-ca955be3",
+  "task_id": "P1-01",
+  "status": "COMPLETED",
+  "intended_action": "Storage, packaging and project registry",
+  "expected_modified_files": [
+    "pyproject.toml",
+    "requirements.lock",
+    "pmcm",
+    "tests/test_foundation.py"
+  ],
+  "requirement_ids": [
+    "REQ-001",
+    "REQ-002",
+    "REQ-003",
+    "REQ-004",
+    "REQ-008",
+    "REQ-009",
+    "REQ-010",
+    "REQ-011",
+    "REQ-012",
+    "REQ-013",
+    "REQ-014",
+    "REQ-015",
+    "REQ-016",
+    "REQ-017",
+    "REQ-189",
+    "REQ-190"
+  ],
+  "started_at": "2026-12-31T19:12:25.559136+00:00",
+  "verification_commands": [
+    "python3 -B scripts/test_runner.py --label P1-01-foundation -- .venv/bin/python -B -m unittest discover -s tests -p test_foundation.py -v"
+  ],
+  "recovery_instructions": "Implement and verify the package, project paths and registry, SQLite persistence, migrations and FTS5. Check the dependency resolution log before installing pinned dependencies. Review platform support against actual runtimes.",
+  "actual_modified_files": [
+    "pyproject.toml",
+    "requirements.lock",
+    "pmcm/store.py",
+    "pmcm/projects.py",
+    "pmcm/util.py",
+    "pmcm/errors.py",
+    "pmcm/__init__.py",
+    "tests/test_foundation.py"
+  ],
+  "outcome": "VERIFIED",
+  "verification_evidence": [
+    {
+      "label": "P1-01-dependency-compatibility",
+      "result": ".project-memory/test-evidence/20261231T191236106785Z-d52eb76f/RESULT.json",
+      "run_id": "20261231T191236106785Z-d52eb76f",
+      "verification_checkpoint": "20261231T191225664894Z-f341f67b"
+    },
+    {
+      "label": "P1-01-install-lock",
+      "result": ".project-memory/test-evidence/20261231T191447732465Z-53908b83/RESULT.json",
+      "run_id": "20261231T191447732465Z-53908b83",
+      "verification_checkpoint": "20261231T191447795254Z-2493e44d"
+    },
+    {
+      "label": "P1-01-foundation",
+      "result": ".project-memory/test-evidence/20261231T191455264912Z-0fa00202/RESULT.json",
+      "run_id": "20261231T191455264912Z-0fa00202",
+      "verification_checkpoint": "20261231T191447795254Z-2493e44d"
+    },
+    {
+      "label": "P1-01-package-build",
+      "result": ".project-memory/test-evidence/20261231T191455574205Z-3d88fbf6/RESULT.json",
+      "run_id": "20261231T191455574205Z-3d88fbf6",
+      "verification_checkpoint": "20261231T191447795254Z-2493e44d"
+    }
+  ],
+  "completion_summary": "SQLite migrations, project registry, isolated dependency installation and initial wheel build passed. Integrated requirements are assigned to the tasks that can verify them.",
+  "remaining_work": [
+    "P1-02: implement immutable imports, record revisions, FTS retrieval, and incremental conversation archives."
+  ],
+  "completed_at": "2026-12-31T19:15:47.269012+00:00",
+  "exit_status": 0
 }

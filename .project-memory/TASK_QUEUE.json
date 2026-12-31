@@ -1,6 +1,402 @@
 {
   "schema_version": 1,
   "project_id": "25c84b7a-7040-4326-9a1e-47f47a2ee32b",
-  "updated_at": "2026-12-31T18:39:12.906631+00:00",
-  "tasks": []
+  "updated_at": "2026-12-31T19:15:47.267799+00:00",
+  "tasks": [
+    {
+      "task_id": "P1-01",
+      "title": "Storage, packaging and project registry",
+      "phase": 1,
+      "priority": 10,
+      "status": "VERIFIED",
+      "dependencies": [],
+      "requirement_ids": [
+        "REQ-002",
+        "REQ-011",
+        "REQ-012",
+        "REQ-013",
+        "REQ-016",
+        "REQ-017",
+        "REQ-190"
+      ],
+      "planned_files": [
+        "pyproject.toml",
+        "dependency lock",
+        "pmcm/store.py",
+        "pmcm/projects.py",
+        "tests/test_foundation.py"
+      ],
+      "acceptance_criteria": [
+        "Meet the individual criteria in REQUIREMENTS_MATRIX.json for every linked requirement.",
+        "Run feature-scoped verification and persist observed evidence and traceability before promotion."
+      ],
+      "verification_evidence": [
+        {
+          "label": "P1-01-dependency-compatibility",
+          "result": ".project-memory/test-evidence/20261231T191236106785Z-d52eb76f/RESULT.json",
+          "run_id": "20261231T191236106785Z-d52eb76f",
+          "verification_checkpoint": "20261231T191225664894Z-f341f67b"
+        },
+        {
+          "label": "P1-01-install-lock",
+          "result": ".project-memory/test-evidence/20261231T191447732465Z-53908b83/RESULT.json",
+          "run_id": "20261231T191447732465Z-53908b83",
+          "verification_checkpoint": "20261231T191447795254Z-2493e44d"
+        },
+        {
+          "label": "P1-01-foundation",
+          "result": ".project-memory/test-evidence/20261231T191455264912Z-0fa00202/RESULT.json",
+          "run_id": "20261231T191455264912Z-0fa00202",
+          "verification_checkpoint": "20261231T191447795254Z-2493e44d"
+        },
+        {
+          "label": "P1-01-package-build",
+          "result": ".project-memory/test-evidence/20261231T191455574205Z-3d88fbf6/RESULT.json",
+          "run_id": "20261231T191455574205Z-3d88fbf6",
+          "verification_checkpoint": "20261231T191447795254Z-2493e44d"
+        }
+      ],
+      "implementation_files": [
+        "pyproject.toml",
+        "requirements.lock",
+        "pmcm/store.py",
+        "pmcm/projects.py",
+        "pmcm/util.py",
+        "pmcm/errors.py",
+        "pmcm/__init__.py",
+        "tests/test_foundation.py"
+      ]
+    },
+    {
+      "task_id": "P1-02",
+      "title": "Requirements, project memory, search and archives",
+      "phase": 1,
+      "priority": 20,
+      "status": "READY",
+      "dependencies": [
+        "P1-01"
+      ],
+      "requirement_ids": [
+        "REQ-003",
+        "REQ-004",
+        "REQ-018",
+        "REQ-019",
+        "REQ-020",
+        "REQ-021",
+        "REQ-022",
+        "REQ-023",
+        "REQ-024",
+        "REQ-025",
+        "REQ-026",
+        "REQ-027",
+        "REQ-028",
+        "REQ-029",
+        "REQ-030",
+        "REQ-031",
+        "REQ-032",
+        "REQ-033",
+        "REQ-034",
+        "REQ-035",
+        "REQ-036",
+        "REQ-037",
+        "REQ-038",
+        "REQ-039",
+        "REQ-040",
+        "REQ-041",
+        "REQ-042",
+        "REQ-043",
+        "REQ-044",
+        "REQ-045",
+        "REQ-046",
+        "REQ-094",
+        "REQ-095",
+        "REQ-096",
+        "REQ-097",
+        "REQ-098",
+        "REQ-099",
+        "REQ-100",
+        "REQ-101",
+        "REQ-186"
+      ],
+      "planned_files": [
+        "pmcm/records.py",
+        "pmcm/archives.py",
+        "tests/test_records.py"
+      ],
+      "acceptance_criteria": [
+        "Meet the individual criteria in REQUIREMENTS_MATRIX.json for every linked requirement.",
+        "Run feature-scoped verification and persist observed evidence and traceability before promotion."
+      ],
+      "verification_evidence": []
+    },
+    {
+      "task_id": "P1-03",
+      "title": "Tasks, context, sessions and adapter contracts",
+      "phase": 1,
+      "priority": 30,
+      "status": "PENDING",
+      "dependencies": [
+        "P1-02"
+      ],
+      "requirement_ids": [
+        "REQ-014",
+        "REQ-047",
+        "REQ-048",
+        "REQ-049",
+        "REQ-050",
+        "REQ-051",
+        "REQ-052",
+        "REQ-053",
+        "REQ-054",
+        "REQ-055",
+        "REQ-056",
+        "REQ-057",
+        "REQ-058",
+        "REQ-059",
+        "REQ-060",
+        "REQ-061",
+        "REQ-062",
+        "REQ-063",
+        "REQ-064",
+        "REQ-065",
+        "REQ-066",
+        "REQ-067",
+        "REQ-068",
+        "REQ-069",
+        "REQ-070",
+        "REQ-071",
+        "REQ-072",
+        "REQ-073",
+        "REQ-074",
+        "REQ-075",
+        "REQ-076",
+        "REQ-077",
+        "REQ-078",
+        "REQ-079",
+        "REQ-168",
+        "REQ-169",
+        "REQ-170",
+        "REQ-171",
+        "REQ-172",
+        "REQ-173",
+        "REQ-174",
+        "REQ-180",
+        "REQ-181"
+      ],
+      "planned_files": [
+        "pmcm/tasks.py",
+        "pmcm/context.py",
+        "pmcm/sessions.py",
+        "pmcm/adapters.py",
+        "tests/test_workflow.py"
+      ],
+      "acceptance_criteria": [
+        "Meet the individual criteria in REQUIREMENTS_MATRIX.json for every linked requirement.",
+        "Run feature-scoped verification and persist observed evidence and traceability before promotion."
+      ],
+      "verification_evidence": []
+    },
+    {
+      "task_id": "P1-04",
+      "title": "Checkpoints, recovery, Git, verification and resources",
+      "phase": 1,
+      "priority": 40,
+      "status": "PENDING",
+      "dependencies": [
+        "P1-03"
+      ],
+      "requirement_ids": [
+        "REQ-080",
+        "REQ-081",
+        "REQ-082",
+        "REQ-083",
+        "REQ-084",
+        "REQ-085",
+        "REQ-086",
+        "REQ-087",
+        "REQ-088",
+        "REQ-089",
+        "REQ-090",
+        "REQ-091",
+        "REQ-092",
+        "REQ-093",
+        "REQ-102",
+        "REQ-103",
+        "REQ-104",
+        "REQ-105",
+        "REQ-106",
+        "REQ-107",
+        "REQ-108",
+        "REQ-109",
+        "REQ-110",
+        "REQ-111",
+        "REQ-112",
+        "REQ-113",
+        "REQ-114",
+        "REQ-115",
+        "REQ-116",
+        "REQ-117",
+        "REQ-118",
+        "REQ-119",
+        "REQ-120",
+        "REQ-182",
+        "REQ-183"
+      ],
+      "planned_files": [
+        "pmcm/recovery.py",
+        "pmcm/verification.py",
+        "pmcm/resources.py",
+        "tests/test_recovery.py"
+      ],
+      "acceptance_criteria": [
+        "Meet the individual criteria in REQUIREMENTS_MATRIX.json for every linked requirement.",
+        "Run feature-scoped verification and persist observed evidence and traceability before promotion."
+      ],
+      "verification_evidence": []
+    },
+    {
+      "task_id": "P1-05",
+      "title": "Security, isolation and portable memory backups",
+      "phase": 1,
+      "priority": 50,
+      "status": "PENDING",
+      "dependencies": [
+        "P1-04"
+      ],
+      "requirement_ids": [
+        "REQ-015",
+        "REQ-121",
+        "REQ-124",
+        "REQ-125",
+        "REQ-126",
+        "REQ-127",
+        "REQ-128",
+        "REQ-129",
+        "REQ-130",
+        "REQ-131",
+        "REQ-132",
+        "REQ-133",
+        "REQ-134",
+        "REQ-135",
+        "REQ-136",
+        "REQ-137",
+        "REQ-138",
+        "REQ-139",
+        "REQ-140",
+        "REQ-141",
+        "REQ-179",
+        "REQ-184",
+        "REQ-185"
+      ],
+      "planned_files": [
+        "pmcm/security.py",
+        "pmcm/backup.py",
+        "tests/test_security_backup.py",
+        "docs/security.md"
+      ],
+      "acceptance_criteria": [
+        "Meet the individual criteria in REQUIREMENTS_MATRIX.json for every linked requirement.",
+        "Run feature-scoped verification and persist observed evidence and traceability before promotion."
+      ],
+      "verification_evidence": []
+    },
+    {
+      "task_id": "P1-06",
+      "title": "CLI, authenticated API and functional dashboard",
+      "phase": 1,
+      "priority": 60,
+      "status": "PENDING",
+      "dependencies": [
+        "P1-05"
+      ],
+      "requirement_ids": [
+        "REQ-005",
+        "REQ-006",
+        "REQ-007",
+        "REQ-122",
+        "REQ-123",
+        "REQ-142",
+        "REQ-143",
+        "REQ-144",
+        "REQ-145",
+        "REQ-146",
+        "REQ-147",
+        "REQ-148",
+        "REQ-149",
+        "REQ-150",
+        "REQ-151",
+        "REQ-152",
+        "REQ-153",
+        "REQ-154",
+        "REQ-155",
+        "REQ-156",
+        "REQ-157",
+        "REQ-158",
+        "REQ-159",
+        "REQ-160",
+        "REQ-161",
+        "REQ-162",
+        "REQ-163",
+        "REQ-164",
+        "REQ-165",
+        "REQ-166",
+        "REQ-167",
+        "REQ-177",
+        "REQ-178"
+      ],
+      "planned_files": [
+        "pmcm/cli.py",
+        "pmcm/api.py",
+        "pmcm/dashboard/",
+        "tests/test_interfaces.py"
+      ],
+      "acceptance_criteria": [
+        "Meet the individual criteria in REQUIREMENTS_MATRIX.json for every linked requirement.",
+        "Run feature-scoped verification and persist observed evidence and traceability before promotion."
+      ],
+      "verification_evidence": []
+    },
+    {
+      "task_id": "P1-07",
+      "title": "Installed acceptance, documentation and demonstration",
+      "phase": 1,
+      "priority": 70,
+      "status": "PENDING",
+      "dependencies": [
+        "P1-06"
+      ],
+      "requirement_ids": [
+        "REQ-001",
+        "REQ-008",
+        "REQ-009",
+        "REQ-010",
+        "REQ-175",
+        "REQ-176",
+        "REQ-187",
+        "REQ-188",
+        "REQ-189",
+        "REQ-191",
+        "REQ-192",
+        "REQ-193",
+        "REQ-194",
+        "REQ-195",
+        "REQ-196",
+        "REQ-197",
+        "REQ-198",
+        "REQ-199",
+        "REQ-200"
+      ],
+      "planned_files": [
+        "README.md",
+        "docs/",
+        "examples/",
+        "tests/test_lifecycle.py"
+      ],
+      "acceptance_criteria": [
+        "Meet the individual criteria in REQUIREMENTS_MATRIX.json for every linked requirement.",
+        "Run feature-scoped verification and persist observed evidence and traceability before promotion."
+      ],
+      "verification_evidence": []
+    }
+  ]
 }

@@ -13,9 +13,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-07"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Install and run core tests on Python 3.12+ and report the versions actually exercised."
+      ],
       "verification_evidence": []
     },
     {
@@ -25,11 +29,49 @@
       "source_line": 32,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
-      "task_ids": [],
-      "implementation_files": [],
-      "acceptance_criteria": [],
-      "verification_evidence": []
+      "status": "VERIFIED",
+      "task_ids": [
+        "P1-01"
+      ],
+      "implementation_files": [
+        "pyproject.toml",
+        "requirements.lock",
+        "pmcm/store.py",
+        "pmcm/projects.py",
+        "pmcm/util.py",
+        "pmcm/errors.py",
+        "pmcm/__init__.py",
+        "tests/test_foundation.py"
+      ],
+      "acceptance_criteria": [
+        "Reopen a durable database and test ordered migrations, unsupported schema rejection and transactional failure."
+      ],
+      "verification_evidence": [
+        {
+          "label": "P1-01-dependency-compatibility",
+          "result": ".project-memory/test-evidence/20261231T191236106785Z-d52eb76f/RESULT.json",
+          "run_id": "20261231T191236106785Z-d52eb76f",
+          "verification_checkpoint": "20261231T191225664894Z-f341f67b"
+        },
+        {
+          "label": "P1-01-install-lock",
+          "result": ".project-memory/test-evidence/20261231T191447732465Z-53908b83/RESULT.json",
+          "run_id": "20261231T191447732465Z-53908b83",
+          "verification_checkpoint": "20261231T191447795254Z-2493e44d"
+        },
+        {
+          "label": "P1-01-foundation",
+          "result": ".project-memory/test-evidence/20261231T191455264912Z-0fa00202/RESULT.json",
+          "run_id": "20261231T191455264912Z-0fa00202",
+          "verification_checkpoint": "20261231T191447795254Z-2493e44d"
+        },
+        {
+          "label": "P1-01-package-build",
+          "result": ".project-memory/test-evidence/20261231T191455574205Z-3d88fbf6/RESULT.json",
+          "run_id": "20261231T191455574205Z-3d88fbf6",
+          "verification_checkpoint": "20261231T191447795254Z-2493e44d"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-003",
@@ -39,9 +81,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-02"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Query a migrated FTS5 index and observe correctly scoped matches."
+      ],
       "verification_evidence": []
     },
     {
@@ -52,9 +98,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-02"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Round-trip JSON, ingest JSONL and render Markdown from structured product state."
+      ],
       "verification_evidence": []
     },
     {
@@ -65,9 +115,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-06"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Run the installed Typer entry point and exercise its command hierarchy."
+      ],
       "verification_evidence": []
     },
     {
@@ -78,9 +132,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-06"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Use FastAPI to serve a real versioned service endpoint with validated input."
+      ],
       "verification_evidence": []
     },
     {
@@ -91,9 +149,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-06"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Load the local dashboard and obtain live project data."
+      ],
       "verification_evidence": []
     },
     {
@@ -104,9 +166,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-07"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Document shared service boundaries and keep storage behind application services."
+      ],
       "verification_evidence": []
     },
     {
@@ -117,9 +183,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-07"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Exercise the synthetic workflow without Docker, AI or cloud and list runtime dependencies."
+      ],
       "verification_evidence": []
     },
     {
@@ -130,9 +200,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-07"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Exercise macOS and document path, subprocess and SQLite portability constraints plus actual test coverage."
+      ],
       "verification_evidence": []
     },
     {
@@ -142,11 +216,49 @@
       "source_line": 50,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
-      "task_ids": [],
-      "implementation_files": [],
-      "acceptance_criteria": [],
-      "verification_evidence": []
+      "status": "VERIFIED",
+      "task_ids": [
+        "P1-01"
+      ],
+      "implementation_files": [
+        "pyproject.toml",
+        "requirements.lock",
+        "pmcm/store.py",
+        "pmcm/projects.py",
+        "pmcm/util.py",
+        "pmcm/errors.py",
+        "pmcm/__init__.py",
+        "tests/test_foundation.py"
+      ],
+      "acceptance_criteria": [
+        "Register two distinct synthetic project roots."
+      ],
+      "verification_evidence": [
+        {
+          "label": "P1-01-dependency-compatibility",
+          "result": ".project-memory/test-evidence/20261231T191236106785Z-d52eb76f/RESULT.json",
+          "run_id": "20261231T191236106785Z-d52eb76f",
+          "verification_checkpoint": "20261231T191225664894Z-f341f67b"
+        },
+        {
+          "label": "P1-01-install-lock",
+          "result": ".project-memory/test-evidence/20261231T191447732465Z-53908b83/RESULT.json",
+          "run_id": "20261231T191447732465Z-53908b83",
+          "verification_checkpoint": "20261231T191447795254Z-2493e44d"
+        },
+        {
+          "label": "P1-01-foundation",
+          "result": ".project-memory/test-evidence/20261231T191455264912Z-0fa00202/RESULT.json",
+          "run_id": "20261231T191455264912Z-0fa00202",
+          "verification_checkpoint": "20261231T191447795254Z-2493e44d"
+        },
+        {
+          "label": "P1-01-package-build",
+          "result": ".project-memory/test-evidence/20261231T191455574205Z-3d88fbf6/RESULT.json",
+          "run_id": "20261231T191455574205Z-3d88fbf6",
+          "verification_checkpoint": "20261231T191447795254Z-2493e44d"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-012",
@@ -155,11 +267,49 @@
       "source_line": 51,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
-      "task_ids": [],
-      "implementation_files": [],
-      "acceptance_criteria": [],
-      "verification_evidence": []
+      "status": "VERIFIED",
+      "task_ids": [
+        "P1-01"
+      ],
+      "implementation_files": [
+        "pyproject.toml",
+        "requirements.lock",
+        "pmcm/store.py",
+        "pmcm/projects.py",
+        "pmcm/util.py",
+        "pmcm/errors.py",
+        "pmcm/__init__.py",
+        "tests/test_foundation.py"
+      ],
+      "acceptance_criteria": [
+        "Return stable unique IDs after reopening the registry."
+      ],
+      "verification_evidence": [
+        {
+          "label": "P1-01-dependency-compatibility",
+          "result": ".project-memory/test-evidence/20261231T191236106785Z-d52eb76f/RESULT.json",
+          "run_id": "20261231T191236106785Z-d52eb76f",
+          "verification_checkpoint": "20261231T191225664894Z-f341f67b"
+        },
+        {
+          "label": "P1-01-install-lock",
+          "result": ".project-memory/test-evidence/20261231T191447732465Z-53908b83/RESULT.json",
+          "run_id": "20261231T191447732465Z-53908b83",
+          "verification_checkpoint": "20261231T191447795254Z-2493e44d"
+        },
+        {
+          "label": "P1-01-foundation",
+          "result": ".project-memory/test-evidence/20261231T191455264912Z-0fa00202/RESULT.json",
+          "run_id": "20261231T191455264912Z-0fa00202",
+          "verification_checkpoint": "20261231T191447795254Z-2493e44d"
+        },
+        {
+          "label": "P1-01-package-build",
+          "result": ".project-memory/test-evidence/20261231T191455574205Z-3d88fbf6/RESULT.json",
+          "run_id": "20261231T191455574205Z-3d88fbf6",
+          "verification_checkpoint": "20261231T191447795254Z-2493e44d"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-013",
@@ -168,11 +318,49 @@
       "source_line": 52,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
-      "task_ids": [],
-      "implementation_files": [],
-      "acceptance_criteria": [],
-      "verification_evidence": []
+      "status": "VERIFIED",
+      "task_ids": [
+        "P1-01"
+      ],
+      "implementation_files": [
+        "pyproject.toml",
+        "requirements.lock",
+        "pmcm/store.py",
+        "pmcm/projects.py",
+        "pmcm/util.py",
+        "pmcm/errors.py",
+        "pmcm/__init__.py",
+        "tests/test_foundation.py"
+      ],
+      "acceptance_criteria": [
+        "Persist validated root, title, status and settings."
+      ],
+      "verification_evidence": [
+        {
+          "label": "P1-01-dependency-compatibility",
+          "result": ".project-memory/test-evidence/20261231T191236106785Z-d52eb76f/RESULT.json",
+          "run_id": "20261231T191236106785Z-d52eb76f",
+          "verification_checkpoint": "20261231T191225664894Z-f341f67b"
+        },
+        {
+          "label": "P1-01-install-lock",
+          "result": ".project-memory/test-evidence/20261231T191447732465Z-53908b83/RESULT.json",
+          "run_id": "20261231T191447732465Z-53908b83",
+          "verification_checkpoint": "20261231T191447795254Z-2493e44d"
+        },
+        {
+          "label": "P1-01-foundation",
+          "result": ".project-memory/test-evidence/20261231T191455264912Z-0fa00202/RESULT.json",
+          "run_id": "20261231T191455264912Z-0fa00202",
+          "verification_checkpoint": "20261231T191447795254Z-2493e44d"
+        },
+        {
+          "label": "P1-01-package-build",
+          "result": ".project-memory/test-evidence/20261231T191455574205Z-3d88fbf6/RESULT.json",
+          "run_id": "20261231T191455574205Z-3d88fbf6",
+          "verification_checkpoint": "20261231T191447795254Z-2493e44d"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-014",
@@ -182,9 +370,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-03"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Change one project's context settings and verify the other project's defaults."
+      ],
       "verification_evidence": []
     },
     {
@@ -195,9 +387,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-05"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Reject cross-project reads, writes and relationships across services."
+      ],
       "verification_evidence": []
     },
     {
@@ -207,11 +403,49 @@
       "source_line": 55,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
-      "task_ids": [],
-      "implementation_files": [],
-      "acceptance_criteria": [],
-      "verification_evidence": []
+      "status": "VERIFIED",
+      "task_ids": [
+        "P1-01"
+      ],
+      "implementation_files": [
+        "pyproject.toml",
+        "requirements.lock",
+        "pmcm/store.py",
+        "pmcm/projects.py",
+        "pmcm/util.py",
+        "pmcm/errors.py",
+        "pmcm/__init__.py",
+        "tests/test_foundation.py"
+      ],
+      "acceptance_criteria": [
+        "List and select persisted projects by ID or unambiguous name."
+      ],
+      "verification_evidence": [
+        {
+          "label": "P1-01-dependency-compatibility",
+          "result": ".project-memory/test-evidence/20261231T191236106785Z-d52eb76f/RESULT.json",
+          "run_id": "20261231T191236106785Z-d52eb76f",
+          "verification_checkpoint": "20261231T191225664894Z-f341f67b"
+        },
+        {
+          "label": "P1-01-install-lock",
+          "result": ".project-memory/test-evidence/20261231T191447732465Z-53908b83/RESULT.json",
+          "run_id": "20261231T191447732465Z-53908b83",
+          "verification_checkpoint": "20261231T191447795254Z-2493e44d"
+        },
+        {
+          "label": "P1-01-foundation",
+          "result": ".project-memory/test-evidence/20261231T191455264912Z-0fa00202/RESULT.json",
+          "run_id": "20261231T191455264912Z-0fa00202",
+          "verification_checkpoint": "20261231T191447795254Z-2493e44d"
+        },
+        {
+          "label": "P1-01-package-build",
+          "result": ".project-memory/test-evidence/20261231T191455574205Z-3d88fbf6/RESULT.json",
+          "run_id": "20261231T191455574205Z-3d88fbf6",
+          "verification_checkpoint": "20261231T191447795254Z-2493e44d"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-017",
@@ -220,11 +454,49 @@
       "source_line": 56,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
-      "task_ids": [],
-      "implementation_files": [],
-      "acceptance_criteria": [],
-      "verification_evidence": []
+      "status": "VERIFIED",
+      "task_ids": [
+        "P1-01"
+      ],
+      "implementation_files": [
+        "pyproject.toml",
+        "requirements.lock",
+        "pmcm/store.py",
+        "pmcm/projects.py",
+        "pmcm/util.py",
+        "pmcm/errors.py",
+        "pmcm/__init__.py",
+        "tests/test_foundation.py"
+      ],
+      "acceptance_criteria": [
+        "Compare source trees before and after registering and inspecting them."
+      ],
+      "verification_evidence": [
+        {
+          "label": "P1-01-dependency-compatibility",
+          "result": ".project-memory/test-evidence/20261231T191236106785Z-d52eb76f/RESULT.json",
+          "run_id": "20261231T191236106785Z-d52eb76f",
+          "verification_checkpoint": "20261231T191225664894Z-f341f67b"
+        },
+        {
+          "label": "P1-01-install-lock",
+          "result": ".project-memory/test-evidence/20261231T191447732465Z-53908b83/RESULT.json",
+          "run_id": "20261231T191447732465Z-53908b83",
+          "verification_checkpoint": "20261231T191447795254Z-2493e44d"
+        },
+        {
+          "label": "P1-01-foundation",
+          "result": ".project-memory/test-evidence/20261231T191455264912Z-0fa00202/RESULT.json",
+          "run_id": "20261231T191455264912Z-0fa00202",
+          "verification_checkpoint": "20261231T191447795254Z-2493e44d"
+        },
+        {
+          "label": "P1-01-package-build",
+          "result": ".project-memory/test-evidence/20261231T191455574205Z-3d88fbf6/RESULT.json",
+          "run_id": "20261231T191455574205Z-3d88fbf6",
+          "verification_checkpoint": "20261231T191447795254Z-2493e44d"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-018",
@@ -234,9 +506,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-02"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Import a bounded requirements document and expose its source."
+      ],
       "verification_evidence": []
     },
     {
@@ -247,9 +523,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-02"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Read back original bytes unchanged after amendments."
+      ],
       "verification_evidence": []
     },
     {
@@ -260,9 +540,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-02"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Compare an independently calculated SHA-256 and detect corruption."
+      ],
       "verification_evidence": []
     },
     {
@@ -273,9 +557,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-02"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Persist decomposed requirements with stable identifiers and parent relationships."
+      ],
       "verification_evidence": []
     },
     {
@@ -286,9 +574,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-02"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Resolve each imported requirement to its source and location."
+      ],
       "verification_evidence": []
     },
     {
@@ -299,9 +591,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-02"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Link requirement IDs to tasks, implementation paths and verification evidence."
+      ],
       "verification_evidence": []
     },
     {
@@ -312,9 +608,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-02"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Report coverage by requirement with unresolved and blocked work."
+      ],
       "verification_evidence": []
     },
     {
@@ -325,9 +625,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-02"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Record ordered amendments with rationale and retrieve version history."
+      ],
       "verification_evidence": []
     },
     {
@@ -338,9 +642,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-02"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Preserve the baseline and prior revisions through explicit amendments."
+      ],
       "verification_evidence": []
     },
     {
@@ -351,9 +659,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-02"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Create and retrieve overview and current-state records."
+      ],
       "verification_evidence": []
     },
     {
@@ -364,9 +676,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-02"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Preserve decisions with rationale in versioned memory."
+      ],
       "verification_evidence": []
     },
     {
@@ -377,9 +693,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-02"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Create and retrieve implementation progress records."
+      ],
       "verification_evidence": []
     },
     {
@@ -390,9 +710,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-02"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Expose completed, pending and blocked tasks from durable state."
+      ],
       "verification_evidence": []
     },
     {
@@ -403,9 +727,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-02"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Create and retrieve issue and debt records."
+      ],
       "verification_evidence": []
     },
     {
@@ -416,9 +744,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-02"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Inspect verification results and evidence from durable state."
+      ],
       "verification_evidence": []
     },
     {
@@ -429,9 +761,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-02"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Retrieve next-action and handoff records."
+      ],
       "verification_evidence": []
     },
     {
@@ -442,9 +778,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-02"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Observe consecutive immutable audit events for development actions."
+      ],
       "verification_evidence": []
     },
     {
@@ -455,9 +795,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-02"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Retrieve previous and current revisions of a mutable record."
+      ],
       "verification_evidence": []
     },
     {
@@ -468,9 +812,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-02"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Inject a failing transaction and verify state remains consistent."
+      ],
       "verification_evidence": []
     },
     {
@@ -481,9 +829,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-02"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Produce a structured JSON view and a human-readable Markdown view of the same record."
+      ],
       "verification_evidence": []
     },
     {
@@ -494,9 +846,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-02"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Detect a malformed or hash-inconsistent record and identify it."
+      ],
       "verification_evidence": []
     },
     {
@@ -507,9 +863,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-02"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Find indexed memory and conversation content in one project."
+      ],
       "verification_evidence": []
     },
     {
@@ -520,9 +880,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-02"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Find indexed requirements, tasks and decisions."
+      ],
       "verification_evidence": []
     },
     {
@@ -533,9 +897,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-02"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Combine project, session and type filters."
+      ],
       "verification_evidence": []
     },
     {
@@ -546,9 +914,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-02"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Return excerpts and resolvable identifiers for each match."
+      ],
       "verification_evidence": []
     },
     {
@@ -559,9 +931,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-02"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Repeat equal-score searches and observe stable ordering."
+      ],
       "verification_evidence": []
     },
     {
@@ -572,9 +948,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-02"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Insert or update a record and query without a full rebuild."
+      ],
       "verification_evidence": []
     },
     {
@@ -585,9 +965,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-02"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Retrieve via a documented product-independent adapter contract."
+      ],
       "verification_evidence": []
     },
     {
@@ -598,9 +982,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-02"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Run all retrieval tests with local FTS5 only."
+      ],
       "verification_evidence": []
     },
     {
@@ -611,9 +999,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-03"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Configure window and output reservation and observe their difference as input budget."
+      ],
       "verification_evidence": []
     },
     {
@@ -624,9 +1016,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-03"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Test accepted endpoints and rejection outside the 4096–1048576 range."
+      ],
       "verification_evidence": []
     },
     {
@@ -637,9 +1033,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-03"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Report estimator identity and distinguish estimates from adapter-measured counts."
+      ],
       "verification_evidence": []
     },
     {
@@ -650,9 +1050,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-03"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Verify a deterministic conservative default estimate for UTF-8 content."
+      ],
       "verification_evidence": []
     },
     {
@@ -663,9 +1067,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-03"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Report counts, available input and threshold flags from the same calculation."
+      ],
       "verification_evidence": []
     },
     {
@@ -676,9 +1084,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-03"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Include higher-priority material first under a constrained budget."
+      ],
       "verification_evidence": []
     },
     {
@@ -689,9 +1101,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-03"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Include mandatory requirements and security policies or explicitly report unsatisfiable budget."
+      ],
       "verification_evidence": []
     },
     {
@@ -702,9 +1118,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-03"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Use the selected task and relevant search references when assembling context."
+      ],
       "verification_evidence": []
     },
     {
@@ -715,9 +1135,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-03"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Avoid duplicate optional content and retain source references."
+      ],
       "verification_evidence": []
     },
     {
@@ -728,9 +1152,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-03"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Repeat compaction and compare deterministic output, omissions and counts."
+      ],
       "verification_evidence": []
     },
     {
@@ -741,9 +1169,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-03"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Retrieve full source records after compaction."
+      ],
       "verification_evidence": []
     },
     {
@@ -754,9 +1186,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-03"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Produce a compact continuation package with selection and next actions."
+      ],
       "verification_evidence": []
     },
     {
@@ -767,9 +1203,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-03"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "List omitted items with reasons and retrieval identifiers."
+      ],
       "verification_evidence": []
     },
     {
@@ -780,9 +1220,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-03"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Store context policy per project without provider-specific fields."
+      ],
       "verification_evidence": []
     },
     {
@@ -793,9 +1237,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-03"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Give tasks stable IDs independent of title edits and sessions."
+      ],
       "verification_evidence": []
     },
     {
@@ -806,9 +1254,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-03"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Persist and resolve task-to-requirement links."
+      ],
       "verification_evidence": []
     },
     {
@@ -819,9 +1271,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-03"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Validate priority and dependency identifiers before committing."
+      ],
       "verification_evidence": []
     },
     {
@@ -832,9 +1288,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-03"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Reject absent acceptance criteria and expose saved criteria."
+      ],
       "verification_evidence": []
     },
     {
@@ -845,9 +1305,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-03"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Persist task status and progress changes."
+      ],
       "verification_evidence": []
     },
     {
@@ -858,9 +1322,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-03"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Select the same prioritized eligible task on repeated calls."
+      ],
       "verification_evidence": []
     },
     {
@@ -871,9 +1339,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-03"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Reject dependency cycles and leave the previous graph intact."
+      ],
       "verification_evidence": []
     },
     {
@@ -884,9 +1356,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-03"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Record failure and blocked reasons and support resuming eligibility."
+      ],
       "verification_evidence": []
     },
     {
@@ -897,9 +1373,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-03"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Require successful linked evidence and explicit acceptance before VERIFIED."
+      ],
       "verification_evidence": []
     },
     {
@@ -910,9 +1390,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-03"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Resume the active unfinished task by stable ID."
+      ],
       "verification_evidence": []
     },
     {
@@ -923,9 +1407,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-03"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Create a session and recover it after restarting the service."
+      ],
       "verification_evidence": []
     },
     {
@@ -936,9 +1424,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-03"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Preserve and list independently generated session identifiers."
+      ],
       "verification_evidence": []
     },
     {
@@ -949,9 +1441,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-03"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "List timestamped historical sessions and current status."
+      ],
       "verification_evidence": []
     },
     {
@@ -962,9 +1458,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-03"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Associate tasks, events and generated context with the chosen session."
+      ],
       "verification_evidence": []
     },
     {
@@ -975,9 +1475,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-03"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Resume an existing logical session without losing history."
+      ],
       "verification_evidence": []
     },
     {
@@ -988,9 +1492,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-03"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Close an active session and create its successor atomically."
+      ],
       "verification_evidence": []
     },
     {
@@ -1001,9 +1509,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-03"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Produce rollover and continuation packages with task and context references."
+      ],
       "verification_evidence": []
     },
     {
@@ -1014,9 +1526,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-03"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Verify old sessions and associations remain inspectable."
+      ],
       "verification_evidence": []
     },
     {
@@ -1027,9 +1543,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-03"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Run logical transitions through a deterministic mock adapter."
+      ],
       "verification_evidence": []
     },
     {
@@ -1040,9 +1560,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-04"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Create and inspect a product checkpoint for a synthetic project."
+      ],
       "verification_evidence": []
     },
     {
@@ -1053,9 +1577,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-04"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Trigger manual and configured periodic capture through an explicit local runner."
+      ],
       "verification_evidence": []
     },
     {
@@ -1066,9 +1594,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-04"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Capture twice without changes and observe reuse, then capture changed state."
+      ],
       "verification_evidence": []
     },
     {
@@ -1079,9 +1611,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-04"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Observe ordered checkpoint history and previous-checkpoint references."
+      ],
       "verification_evidence": []
     },
     {
@@ -1092,9 +1628,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-04"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Verify project-relative manifest entries against independent file hashes."
+      ],
       "verification_evidence": []
     },
     {
@@ -1105,9 +1645,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-04"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Capture project-local Git branch, commit and change status."
+      ],
       "verification_evidence": []
     },
     {
@@ -1118,9 +1662,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-04"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Include persisted active operation and unfinished tasks in a snapshot."
+      ],
       "verification_evidence": []
     },
     {
@@ -1131,9 +1679,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-04"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Identify an unfinished operation after reopening state."
+      ],
       "verification_evidence": []
     },
     {
@@ -1144,9 +1696,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-04"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Report added, changed and missing files relative to a checkpoint."
+      ],
       "verification_evidence": []
     },
     {
@@ -1157,9 +1713,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-04"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Generate recovery next actions based on interruption and state drift."
+      ],
       "verification_evidence": []
     },
     {
@@ -1170,9 +1730,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-04"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Show observation status separately from evidence-backed task verification."
+      ],
       "verification_evidence": []
     },
     {
@@ -1183,9 +1747,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-04"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Reject a checkpoint altered without a corresponding valid integrity record."
+      ],
       "verification_evidence": []
     },
     {
@@ -1196,9 +1764,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-04"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Verify recovery leaves existing project files unchanged."
+      ],
       "verification_evidence": []
     },
     {
@@ -1209,9 +1781,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-04"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Produce a portable non-overwriting handoff with references."
+      ],
       "verification_evidence": []
     },
     {
@@ -1222,9 +1798,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-02"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Import and index the documented JSONL message format."
+      ],
       "verification_evidence": []
     },
     {
@@ -1235,9 +1815,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-02"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Reproduce identical original archive bytes after ingestion."
+      ],
       "verification_evidence": []
     },
     {
@@ -1248,9 +1832,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-02"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Expose archive source, counts, timestamps and SHA-256."
+      ],
       "verification_evidence": []
     },
     {
@@ -1261,9 +1849,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-02"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Filter indexed messages by archived session."
+      ],
       "verification_evidence": []
     },
     {
@@ -1274,9 +1866,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-02"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Retrieve matching excerpts with archive and message locators."
+      ],
       "verification_evidence": []
     },
     {
@@ -1287,9 +1883,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-02"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Reimport the same bytes and observe one archive and no duplicate indexed rows."
+      ],
       "verification_evidence": []
     },
     {
@@ -1300,9 +1900,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-02"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Process a large synthetic archive with bounded line reads and atomic visibility."
+      ],
       "verification_evidence": []
     },
     {
@@ -1313,9 +1917,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-02"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Export archive metadata as a portable JSON file."
+      ],
       "verification_evidence": []
     },
     {
@@ -1326,9 +1934,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-04"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Detect Git in a synthetic root and distinguish a non-Git root."
+      ],
       "verification_evidence": []
     },
     {
@@ -1339,9 +1951,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-04"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Read branch, commit and status for clean, dirty and detached repositories."
+      ],
       "verification_evidence": []
     },
     {
@@ -1352,9 +1968,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-04"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Record commit references for checkpoints and tasks."
+      ],
       "verification_evidence": []
     },
     {
@@ -1365,9 +1985,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-04"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Identify tracked modifications and untracked paths."
+      ],
       "verification_evidence": []
     },
     {
@@ -1378,9 +2002,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-04"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Run Git inspection without altering repository files or touching parent repositories."
+      ],
       "verification_evidence": []
     },
     {
@@ -1391,9 +2019,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-04"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Record an explicitly invoked trusted verification command and its result."
+      ],
       "verification_evidence": []
     },
     {
@@ -1404,9 +2036,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-04"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Verify start, completion, elapsed duration and exit code fields."
+      ],
       "verification_evidence": []
     },
     {
@@ -1417,9 +2053,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-04"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Retrieve persisted bounded test and build output."
+      ],
       "verification_evidence": []
     },
     {
@@ -1430,9 +2070,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-04"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Produce distinct passed, failed, interrupted and timed-out evidence."
+      ],
       "verification_evidence": []
     },
     {
@@ -1443,9 +2087,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-04"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Resolve evidence links from both tasks and requirements."
+      ],
       "verification_evidence": []
     },
     {
@@ -1456,9 +2104,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-04"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Find a run that remains unfinished after interruption."
+      ],
       "verification_evidence": []
     },
     {
@@ -1469,9 +2121,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-04"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Report evidence, requirement coverage and unresolved acceptance."
+      ],
       "verification_evidence": []
     },
     {
@@ -1482,9 +2138,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-04"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Report available host and root filesystem resource values where supported."
+      ],
       "verification_evidence": []
     },
     {
@@ -1495,9 +2155,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-04"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Report process memory and project storage usage with units."
+      ],
       "verification_evidence": []
     },
     {
@@ -1508,9 +2172,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-04"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Show persisted context usage and database size."
+      ],
       "verification_evidence": []
     },
     {
@@ -1521,9 +2189,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-04"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Configure limits and exercise warnings when usage crosses them."
+      ],
       "verification_evidence": []
     },
     {
@@ -1534,9 +2206,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-04"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Start no implicit polling worker during ordinary requests."
+      ],
       "verification_evidence": []
     },
     {
@@ -1547,9 +2223,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-04"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Demonstrate streamed archive processing and bounded manifests."
+      ],
       "verification_evidence": []
     },
     {
@@ -1560,9 +2240,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-04"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Surface unavailable metrics and exceeded limits clearly."
+      ],
       "verification_evidence": []
     },
     {
@@ -1573,9 +2257,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-05"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Run with outbound access absent and state on local disk."
+      ],
       "verification_evidence": []
     },
     {
@@ -1586,9 +2274,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-06"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Verify the default startup address is loopback and reject other bindings."
+      ],
       "verification_evidence": []
     },
     {
@@ -1599,9 +2291,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-06"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Reject missing or invalid API credentials and accept a valid token."
+      ],
       "verification_evidence": []
     },
     {
@@ -1612,9 +2308,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-05"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Enforce project membership for every nested resource and relationship."
+      ],
       "verification_evidence": []
     },
     {
@@ -1625,9 +2325,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-05"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Reject absolute and escaping paths in root-relative operations."
+      ],
       "verification_evidence": []
     },
     {
@@ -1638,9 +2342,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-05"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Reject symlinked file inputs or components that could escape the chosen boundary."
+      ],
       "verification_evidence": []
     },
     {
@@ -1651,9 +2359,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-05"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Reject malformed and oversized archive content and create exports exclusively."
+      ],
       "verification_evidence": []
     },
     {
@@ -1664,9 +2376,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-05"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Bound request and import sizes, validate structures and fail without partial state."
+      ],
       "verification_evidence": []
     },
     {
@@ -1677,9 +2393,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-05"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Exclude sensitive file classes from passive collection and document trusted explicit ingestion."
+      ],
       "verification_evidence": []
     },
     {
@@ -1690,9 +2410,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-05"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Exercise the product with no outbound runtime calls or telemetry."
+      ],
       "verification_evidence": []
     },
     {
@@ -1703,9 +2427,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-05"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Verify no AI endpoint or fallback is configured or invoked."
+      ],
       "verification_evidence": []
     },
     {
@@ -1716,9 +2444,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-05"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Check that inspection, recovery, exports and restore preserve existing files."
+      ],
       "verification_evidence": []
     },
     {
@@ -1729,9 +2461,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-05"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Query durable audit events for security-relevant operations without logging credentials."
+      ],
       "verification_evidence": []
     },
     {
@@ -1742,9 +2478,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-05"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Document local principals, boundaries, untrusted data and residual risks."
+      ],
       "verification_evidence": []
     },
     {
@@ -1755,9 +2495,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-05"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Export all durable state for one project including original imported bytes and history."
+      ],
       "verification_evidence": []
     },
     {
@@ -1768,9 +2512,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-05"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Export versioned metadata and integrity hashes and verify them independently."
+      ],
       "verification_evidence": []
     },
     {
@@ -1781,9 +2529,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-05"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Reject tampered or structurally invalid packages before publishing restored state."
+      ],
       "verification_evidence": []
     },
     {
@@ -1794,9 +2546,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-05"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Restore to a fresh isolated project ID with an existing explicit source-root selection."
+      ],
       "verification_evidence": []
     },
     {
@@ -1807,9 +2563,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-05"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Reject unknown newer package or schema versions."
+      ],
       "verification_evidence": []
     },
     {
@@ -1820,9 +2580,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-05"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Refuse overwrites and preserve source package bytes and existing destinations."
+      ],
       "verification_evidence": []
     },
     {
@@ -1833,9 +2597,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-05"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Document and exercise supported migration and restore procedures."
+      ],
       "verification_evidence": []
     },
     {
@@ -1846,9 +2614,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-06"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Exercise all listed CLI command families in a synthetic workflow."
+      ],
       "verification_evidence": []
     },
     {
@@ -1859,9 +2631,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-06"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Observe consistent help and actionable command errors."
+      ],
       "verification_evidence": []
     },
     {
@@ -1872,9 +2648,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-06"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Parse machine-readable command output with a JSON parser."
+      ],
       "verification_evidence": []
     },
     {
@@ -1885,9 +2665,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-06"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Observe distinct exit status for success, invalid usage and failed operations."
+      ],
       "verification_evidence": []
     },
     {
@@ -1898,9 +2682,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-06"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Require explicit project selection for scoped command families."
+      ],
       "verification_evidence": []
     },
     {
@@ -1911,9 +2699,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-06"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Serve application routes under a versioned API prefix."
+      ],
       "verification_evidence": []
     },
     {
@@ -1924,9 +2716,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-06"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Create, list and inspect projects through the authenticated API."
+      ],
       "verification_evidence": []
     },
     {
@@ -1937,9 +2733,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-06"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Create and inspect requirements and tasks through the authenticated API."
+      ],
       "verification_evidence": []
     },
     {
@@ -1950,9 +2750,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-06"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Write, retrieve and search memory through the authenticated API."
+      ],
       "verification_evidence": []
     },
     {
@@ -1963,9 +2767,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-06"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Configure and use context assembly and compaction through the authenticated API."
+      ],
       "verification_evidence": []
     },
     {
@@ -1976,9 +2784,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-06"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Start and roll over sessions and retrieve recovery analysis through the authenticated API."
+      ],
       "verification_evidence": []
     },
     {
@@ -1989,9 +2801,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-06"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Create and inspect checkpoints and export handoff through the authenticated API."
+      ],
       "verification_evidence": []
     },
     {
@@ -2002,9 +2818,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-06"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Retrieve verification evidence, coverage and resource status through authenticated routes."
+      ],
       "verification_evidence": []
     },
     {
@@ -2015,9 +2835,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-06"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Exercise malformed, unauthorized and missing-resource requests and compare error shape."
+      ],
       "verification_evidence": []
     },
     {
@@ -2028,9 +2852,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-06"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Retrieve an authenticated OpenAPI schema matching versioned routes."
+      ],
       "verification_evidence": []
     },
     {
@@ -2041,9 +2869,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-06"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Start the dashboard against a running product instance and load real data."
+      ],
       "verification_evidence": []
     },
     {
@@ -2054,9 +2886,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-06"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Select between independent projects and show the selected project's overview."
+      ],
       "verification_evidence": []
     },
     {
@@ -2067,9 +2903,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-06"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Show requirement counts, unresolved status and traceable targets."
+      ],
       "verification_evidence": []
     },
     {
@@ -2080,9 +2920,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-06"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Show queue ordering, task status and dependency relationships."
+      ],
       "verification_evidence": []
     },
     {
@@ -2093,9 +2937,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-06"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Show current budget, consumption and threshold visualization."
+      ],
       "verification_evidence": []
     },
     {
@@ -2106,9 +2954,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-06"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Search live records and open a real matching record."
+      ],
       "verification_evidence": []
     },
     {
@@ -2119,9 +2971,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-06"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Render stored session and checkpoint history."
+      ],
       "verification_evidence": []
     },
     {
@@ -2132,9 +2988,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-06"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Show actual recovery state and suggested actions."
+      ],
       "verification_evidence": []
     },
     {
@@ -2145,9 +3005,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-06"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Show actual verification runs with evidence details."
+      ],
       "verification_evidence": []
     },
     {
@@ -2158,9 +3022,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-06"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Show live resource metrics and persist validated project limits."
+      ],
       "verification_evidence": []
     },
     {
@@ -2171,9 +3039,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-06"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Exercise empty, unauthorized and error states with clear feedback."
+      ],
       "verification_evidence": []
     },
     {
@@ -2184,9 +3056,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-03"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Expose provider-independent types and operations suitable for a model adapter."
+      ],
       "verification_evidence": []
     },
     {
@@ -2197,9 +3073,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-03"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Expose protocol boundaries with no agent-vendor dependency."
+      ],
       "verification_evidence": []
     },
     {
@@ -2210,9 +3090,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-03"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Allow a deterministic tokenizer substitute with truthful count origin reporting."
+      ],
       "verification_evidence": []
     },
     {
@@ -2223,9 +3107,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-03"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Allow a local retrieval implementation to satisfy a documented protocol."
+      ],
       "verification_evidence": []
     },
     {
@@ -2236,9 +3124,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-03"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Provide bounded deterministic summarization without mutating inputs."
+      ],
       "verification_evidence": []
     },
     {
@@ -2249,9 +3141,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-03"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Expose session transition contracts independent of provider process lifecycle."
+      ],
       "verification_evidence": []
     },
     {
@@ -2262,9 +3158,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-03"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Use deterministic adapters in tests and identify them as simulations."
+      ],
       "verification_evidence": []
     },
     {
@@ -2275,9 +3175,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-07"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Run focused unit tests of core validation and services."
+      ],
       "verification_evidence": []
     },
     {
@@ -2288,9 +3192,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-07"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Exercise database reopen, migration and an unsupported version in integration tests."
+      ],
       "verification_evidence": []
     },
     {
@@ -2301,9 +3209,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-06"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Run CLI and authenticated API tests across success and failure paths."
+      ],
       "verification_evidence": []
     },
     {
@@ -2314,9 +3226,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-06"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Exercise dashboard project selection, live panel rendering and errors."
+      ],
       "verification_evidence": []
     },
     {
@@ -2327,9 +3243,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-05"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Exercise isolation of IDs, resources, searches and relationships across two projects."
+      ],
       "verification_evidence": []
     },
     {
@@ -2340,9 +3260,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-03"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Test exact budget limits, mandatory overload and deterministic compaction."
+      ],
       "verification_evidence": []
     },
     {
@@ -2353,9 +3277,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-03"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Test dependency ordering, cycle rejection and unchanged state on failure."
+      ],
       "verification_evidence": []
     },
     {
@@ -2366,9 +3294,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-04"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Reopen an in-progress operation and verify read-only recovery output."
+      ],
       "verification_evidence": []
     },
     {
@@ -2379,9 +3311,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-04"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Inject deliberate fixture corruption and verify diagnostics."
+      ],
       "verification_evidence": []
     },
     {
@@ -2392,9 +3328,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-05"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Exercise hostile paths, symlinks, malformed inputs and API authorization."
+      ],
       "verification_evidence": []
     },
     {
@@ -2405,9 +3345,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-05"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Exercise isolated restore and rejection of tampering, incompatible versions and overwrites."
+      ],
       "verification_evidence": []
     },
     {
@@ -2418,9 +3362,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-02"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Import a large synthetic archive and prove incremental indexing behavior."
+      ],
       "verification_evidence": []
     },
     {
@@ -2431,9 +3379,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-07"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Run a synthetic registration-to-recovery lifecycle through installed entry points."
+      ],
       "verification_evidence": []
     },
     {
@@ -2444,9 +3396,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-07"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Verify a clean isolated install, doctor and loopback startup."
+      ],
       "verification_evidence": []
     },
     {
@@ -2457,9 +3413,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-07"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Build and install a Python wheel with the pmcm script and bundled assets."
+      ],
       "verification_evidence": []
     },
     {
@@ -2469,11 +3429,49 @@
       "source_line": 385,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
-      "task_ids": [],
-      "implementation_files": [],
-      "acceptance_criteria": [],
-      "verification_evidence": []
+      "status": "VERIFIED",
+      "task_ids": [
+        "P1-01"
+      ],
+      "implementation_files": [
+        "pyproject.toml",
+        "requirements.lock",
+        "pmcm/store.py",
+        "pmcm/projects.py",
+        "pmcm/util.py",
+        "pmcm/errors.py",
+        "pmcm/__init__.py",
+        "tests/test_foundation.py"
+      ],
+      "acceptance_criteria": [
+        "Pin compatible direct and transitive dependencies for repeatable installation."
+      ],
+      "verification_evidence": [
+        {
+          "label": "P1-01-dependency-compatibility",
+          "result": ".project-memory/test-evidence/20261231T191236106785Z-d52eb76f/RESULT.json",
+          "run_id": "20261231T191236106785Z-d52eb76f",
+          "verification_checkpoint": "20261231T191225664894Z-f341f67b"
+        },
+        {
+          "label": "P1-01-install-lock",
+          "result": ".project-memory/test-evidence/20261231T191447732465Z-53908b83/RESULT.json",
+          "run_id": "20261231T191447732465Z-53908b83",
+          "verification_checkpoint": "20261231T191447795254Z-2493e44d"
+        },
+        {
+          "label": "P1-01-foundation",
+          "result": ".project-memory/test-evidence/20261231T191455264912Z-0fa00202/RESULT.json",
+          "run_id": "20261231T191455264912Z-0fa00202",
+          "verification_checkpoint": "20261231T191447795254Z-2493e44d"
+        },
+        {
+          "label": "P1-01-package-build",
+          "result": ".project-memory/test-evidence/20261231T191455574205Z-3d88fbf6/RESULT.json",
+          "run_id": "20261231T191455574205Z-3d88fbf6",
+          "verification_checkpoint": "20261231T191447795254Z-2493e44d"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-191",
@@ -2483,9 +3481,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-07"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Document isolated installation and startup commands and exercise them."
+      ],
       "verification_evidence": []
     },
     {
@@ -2496,9 +3498,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-07"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Document decisions, dependencies and shared service interfaces."
+      ],
       "verification_evidence": []
     },
     {
@@ -2509,9 +3515,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-07"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Document schema tables, invariants and migration behavior."
+      ],
       "verification_evidence": []
     },
     {
@@ -2522,9 +3532,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-07"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Document CLI workflows, API auth and OpenAPI discovery."
+      ],
       "verification_evidence": []
     },
     {
@@ -2535,9 +3549,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-07"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Document trust boundaries and practical handling of sensitive inputs."
+      ],
       "verification_evidence": []
     },
     {
@@ -2548,9 +3566,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-07"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Document backup integrity, isolated restore and recovery limitations."
+      ],
       "verification_evidence": []
     },
     {
@@ -2561,9 +3583,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-07"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Address invalid budgets, unavailable FTS5, authentication, corrupt data and interrupted operations."
+      ],
       "verification_evidence": []
     },
     {
@@ -2574,9 +3600,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-07"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Provide an isolated reproducible synthetic demonstration with expected results."
+      ],
       "verification_evidence": []
     },
     {
@@ -2587,9 +3617,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-07"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Record versions and platforms actually tested and unresolved limitations."
+      ],
       "verification_evidence": []
     },
     {
@@ -2600,9 +3634,13 @@
       "phase": 1,
       "mandatory": true,
       "status": "NOT_STARTED",
-      "task_ids": [],
+      "task_ids": [
+        "P1-07"
+      ],
       "implementation_files": [],
-      "acceptance_criteria": [],
+      "acceptance_criteria": [
+        "Publish traceability from every requirement to implementation and observed acceptance evidence."
+      ],
       "verification_evidence": []
     }
   ],
