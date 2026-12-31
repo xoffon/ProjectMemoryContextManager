@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-31T19:22:21.735921+00:00",
+  "generated_at": "2026-12-31T19:42:30.544436+00:00",
   "files": {
     ".gitignore": {
       "status": "OK",
@@ -37,10 +37,20 @@
       "size": 435,
       "sha256": "f023cbc8aa5f45f111e1d36ed87904e3e50c11d6c65ff7b59c3a1ad0ccbc4dc8"
     },
+    "pmcm/git.py": {
+      "status": "OK",
+      "size": 2792,
+      "sha256": "67ef927b1dfcbc25fdfdd08ccaf5464e0b2575ad50704bc273b501db0399035b"
+    },
     "pmcm/imports.py": {
       "status": "OK",
       "size": 2562,
       "sha256": "e07e1d65ed4691779815686b05c8eb605ad1da9a54f9707057b65f749e1ca80c"
+    },
+    "pmcm/processes.py": {
+      "status": "OK",
+      "size": 2260,
+      "sha256": "a23f87b566d756cf35ffa1990f6ac86bf65f1050a21e828798554cd60f4e7904"
     },
     "pmcm/projects.py": {
       "status": "OK",
@@ -52,10 +62,25 @@
       "size": 8714,
       "sha256": "7bf7c5a72b474a9c10f29a9f57b3d7222b77c1c6d75642fb4bdfdae0181375ca"
     },
+    "pmcm/recovery.py": {
+      "status": "OK",
+      "size": 10528,
+      "sha256": "4e11e702463da7acd0b6226fa36a832f53e5bab0d8509b534fd3f422e24ebb52"
+    },
     "pmcm/requirements.py": {
       "status": "OK",
       "size": 7977,
       "sha256": "04a958eaa9e55a1003d46f6eab30a8f41e96c956a813c9e2e1c73ac5fdef17e8"
+    },
+    "pmcm/resources.py": {
+      "status": "OK",
+      "size": 2762,
+      "sha256": "fb926541778e812d2210df0abd73a7bcd43839a09aec8930a620e4c2813747d1"
+    },
+    "pmcm/security.py": {
+      "status": "OK",
+      "size": 1672,
+      "sha256": "ac6cd553cd13d7ae04a0f7b2a916e7b44eeb4180fbdab1afb9ebf0ab63e2a47a"
     },
     "pmcm/sessions.py": {
       "status": "OK",
@@ -69,13 +94,18 @@
     },
     "pmcm/tasks.py": {
       "status": "OK",
-      "size": 7797,
-      "sha256": "f6cd57a7287b8d4268d8019e2d7458ab23a03a412fd7e9ed42c3be7f2a912908"
+      "size": 7974,
+      "sha256": "940c5fe83e11d0b4861aa19664c979684fd3ec523aa78ab45e5e1a1113e06599"
     },
     "pmcm/util.py": {
       "status": "OK",
       "size": 3115,
       "sha256": "a0c37d48319f977bb2b9c7d2b5bbc1f543960eecd2d424683ffc507cf3f74281"
+    },
+    "pmcm/verification.py": {
+      "status": "OK",
+      "size": 3783,
+      "sha256": "629370f0275002644a1960e7ed8a4f8132528d022650a6cf8fd46fa0126c5f17"
     },
     "pyproject.toml": {
       "status": "OK",
@@ -126,6 +156,11 @@
       "status": "OK",
       "size": 5684,
       "sha256": "09fca5b22c0d0a51467a8cc4d843855b892e38b00432ff64b732937cbd2e7603"
+    },
+    "tests/test_recovery.py": {
+      "status": "OK",
+      "size": 6668,
+      "sha256": "88134ab2f376c5e0c238b1d18682b0e454d9496634d6ebd16048e709b3c31c87"
     },
     "tests/test_workflow.py": {
       "status": "OK",

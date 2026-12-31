@@ -1,3 +1,3 @@
 # Next Actions
 
-P1-04: implement product checkpoints, read-only recovery and Git observation, command evidence and resource reports.
+P1-05: implement portable backup and isolation checks. Harden file publishing and validate package corruption and destination collisions.

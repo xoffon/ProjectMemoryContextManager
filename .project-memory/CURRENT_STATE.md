@@ -1,3 +1,3 @@
 # Current State
 
-86/200 requirements currently verified. Eleven tests passed, including dependency rejection and resumption, budget handling, deterministic compaction and logical rollover.
+124/200 requirements currently verified. Fifteen tests passed. Evidence covers checkpoint reuse, manifest drift, interrupted operations, Git status, test outcomes and evidence-backed task acceptance.

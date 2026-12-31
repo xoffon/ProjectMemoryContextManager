@@ -137,6 +137,9 @@ class Tasks:
                     covered.update(result["requirement_ids"])
                 if not set(data["requirements"]).issubset(covered):
                     raise Conflict("Verification evidence must cover all linked requirements.")
+            if status in {"COMPLETED", "VERIFIED"}:
+                from .git import inspect_git
+                data["git_commit"] = inspect_git(project["root"]).get("commit")
             data.update(status=status, reason=reason)
             return put_record(db, project_id, "task", task["title"], task["body"], record_id=task_id,
                               metadata=data, session_id=session_id or task["session_id"])

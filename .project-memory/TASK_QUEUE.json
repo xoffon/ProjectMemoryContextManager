@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project_id": "25c84b7a-7040-4326-9a1e-47f47a2ee32b",
-  "updated_at": "2026-12-31T19:22:21.710037+00:00",
+  "updated_at": "2026-12-31T19:42:30.520106+00:00",
   "tasks": [
     {
       "task_id": "P1-01",
@@ -227,7 +227,7 @@
       "title": "Checkpoints, recovery, Git, verification and resources",
       "phase": 1,
       "priority": 40,
-      "status": "READY",
+      "status": "VERIFIED",
       "dependencies": [
         "P1-03"
       ],
@@ -237,7 +237,6 @@
         "REQ-032",
         "REQ-069",
         "REQ-080",
-        "REQ-081",
         "REQ-082",
         "REQ-083",
         "REQ-084",
@@ -282,14 +281,31 @@
         "Meet the individual criteria in REQUIREMENTS_MATRIX.json for every linked requirement.",
         "Run feature-scoped verification and persist observed evidence and traceability before promotion."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-04-recovery",
+          "result": ".project-memory/test-evidence/20261231T194203715311Z-f7f91753/RESULT.json",
+          "run_id": "20261231T194203715311Z-f7f91753",
+          "verification_checkpoint": "20261231T194203786079Z-ec6db9b1"
+        }
+      ],
+      "implementation_files": [
+        "pmcm/git.py",
+        "pmcm/processes.py",
+        "pmcm/recovery.py",
+        "pmcm/resources.py",
+        "pmcm/security.py",
+        "pmcm/verification.py",
+        "pmcm/tasks.py",
+        "tests/test_recovery.py"
+      ]
     },
     {
       "task_id": "P1-05",
       "title": "Security, isolation and portable memory backups",
       "phase": 1,
       "priority": 50,
-      "status": "PENDING",
+      "status": "READY",
       "dependencies": [
         "P1-04"
       ],
@@ -343,6 +359,7 @@
         "REQ-005",
         "REQ-006",
         "REQ-007",
+        "REQ-081",
         "REQ-122",
         "REQ-123",
         "REQ-142",

@@ -702,15 +702,31 @@
       "source_line": 67,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-04"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/git.py",
+        "pmcm/processes.py",
+        "pmcm/recovery.py",
+        "pmcm/resources.py",
+        "pmcm/security.py",
+        "pmcm/verification.py",
+        "pmcm/tasks.py",
+        "tests/test_recovery.py"
+      ],
       "acceptance_criteria": [
         "Link requirement IDs to tasks, implementation paths and verification evidence."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-04-recovery",
+          "result": ".project-memory/test-evidence/20261231T194203715311Z-f7f91753/RESULT.json",
+          "run_id": "20261231T194203715311Z-f7f91753",
+          "verification_checkpoint": "20261231T194203786079Z-ec6db9b1"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-024",
@@ -719,15 +735,31 @@
       "source_line": 68,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-04"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/git.py",
+        "pmcm/processes.py",
+        "pmcm/recovery.py",
+        "pmcm/resources.py",
+        "pmcm/security.py",
+        "pmcm/verification.py",
+        "pmcm/tasks.py",
+        "tests/test_recovery.py"
+      ],
       "acceptance_criteria": [
         "Report coverage by requirement with unresolved and blocked work."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-04-recovery",
+          "result": ".project-memory/test-evidence/20261231T194203715311Z-f7f91753/RESULT.json",
+          "run_id": "20261231T194203715311Z-f7f91753",
+          "verification_checkpoint": "20261231T194203786079Z-ec6db9b1"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-025",
@@ -953,15 +985,31 @@
       "source_line": 81,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-04"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/git.py",
+        "pmcm/processes.py",
+        "pmcm/recovery.py",
+        "pmcm/resources.py",
+        "pmcm/security.py",
+        "pmcm/verification.py",
+        "pmcm/tasks.py",
+        "tests/test_recovery.py"
+      ],
       "acceptance_criteria": [
         "Inspect verification results and evidence from durable state."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-04-recovery",
+          "result": ".project-memory/test-evidence/20261231T194203715311Z-f7f91753/RESULT.json",
+          "run_id": "20261231T194203715311Z-f7f91753",
+          "verification_checkpoint": "20261231T194203786079Z-ec6db9b1"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-033",
@@ -2086,15 +2134,31 @@
       "source_line": 147,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-04"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/git.py",
+        "pmcm/processes.py",
+        "pmcm/recovery.py",
+        "pmcm/resources.py",
+        "pmcm/security.py",
+        "pmcm/verification.py",
+        "pmcm/tasks.py",
+        "tests/test_recovery.py"
+      ],
       "acceptance_criteria": [
         "Require successful linked evidence and explicit acceptance before VERIFIED."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-04-recovery",
+          "result": ".project-memory/test-evidence/20261231T194203715311Z-f7f91753/RESULT.json",
+          "run_id": "20261231T194203715311Z-f7f91753",
+          "verification_checkpoint": "20261231T194203786079Z-ec6db9b1"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-070",
@@ -2413,15 +2477,31 @@
       "source_line": 170,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-04"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/git.py",
+        "pmcm/processes.py",
+        "pmcm/recovery.py",
+        "pmcm/resources.py",
+        "pmcm/security.py",
+        "pmcm/verification.py",
+        "pmcm/tasks.py",
+        "tests/test_recovery.py"
+      ],
       "acceptance_criteria": [
         "Create and inspect a product checkpoint for a synthetic project."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-04-recovery",
+          "result": ".project-memory/test-evidence/20261231T194203715311Z-f7f91753/RESULT.json",
+          "run_id": "20261231T194203715311Z-f7f91753",
+          "verification_checkpoint": "20261231T194203786079Z-ec6db9b1"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-081",
@@ -2432,7 +2512,7 @@
       "mandatory": true,
       "status": "NOT_STARTED",
       "task_ids": [
-        "P1-04"
+        "P1-06"
       ],
       "implementation_files": [],
       "acceptance_criteria": [
@@ -2447,15 +2527,31 @@
       "source_line": 172,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-04"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/git.py",
+        "pmcm/processes.py",
+        "pmcm/recovery.py",
+        "pmcm/resources.py",
+        "pmcm/security.py",
+        "pmcm/verification.py",
+        "pmcm/tasks.py",
+        "tests/test_recovery.py"
+      ],
       "acceptance_criteria": [
         "Capture twice without changes and observe reuse, then capture changed state."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-04-recovery",
+          "result": ".project-memory/test-evidence/20261231T194203715311Z-f7f91753/RESULT.json",
+          "run_id": "20261231T194203715311Z-f7f91753",
+          "verification_checkpoint": "20261231T194203786079Z-ec6db9b1"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-083",
@@ -2464,15 +2560,31 @@
       "source_line": 173,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-04"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/git.py",
+        "pmcm/processes.py",
+        "pmcm/recovery.py",
+        "pmcm/resources.py",
+        "pmcm/security.py",
+        "pmcm/verification.py",
+        "pmcm/tasks.py",
+        "tests/test_recovery.py"
+      ],
       "acceptance_criteria": [
         "Observe ordered checkpoint history and previous-checkpoint references."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-04-recovery",
+          "result": ".project-memory/test-evidence/20261231T194203715311Z-f7f91753/RESULT.json",
+          "run_id": "20261231T194203715311Z-f7f91753",
+          "verification_checkpoint": "20261231T194203786079Z-ec6db9b1"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-084",
@@ -2481,15 +2593,31 @@
       "source_line": 174,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-04"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/git.py",
+        "pmcm/processes.py",
+        "pmcm/recovery.py",
+        "pmcm/resources.py",
+        "pmcm/security.py",
+        "pmcm/verification.py",
+        "pmcm/tasks.py",
+        "tests/test_recovery.py"
+      ],
       "acceptance_criteria": [
         "Verify project-relative manifest entries against independent file hashes."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-04-recovery",
+          "result": ".project-memory/test-evidence/20261231T194203715311Z-f7f91753/RESULT.json",
+          "run_id": "20261231T194203715311Z-f7f91753",
+          "verification_checkpoint": "20261231T194203786079Z-ec6db9b1"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-085",
@@ -2498,15 +2626,31 @@
       "source_line": 175,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-04"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/git.py",
+        "pmcm/processes.py",
+        "pmcm/recovery.py",
+        "pmcm/resources.py",
+        "pmcm/security.py",
+        "pmcm/verification.py",
+        "pmcm/tasks.py",
+        "tests/test_recovery.py"
+      ],
       "acceptance_criteria": [
         "Capture project-local Git branch, commit and change status."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-04-recovery",
+          "result": ".project-memory/test-evidence/20261231T194203715311Z-f7f91753/RESULT.json",
+          "run_id": "20261231T194203715311Z-f7f91753",
+          "verification_checkpoint": "20261231T194203786079Z-ec6db9b1"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-086",
@@ -2515,15 +2659,31 @@
       "source_line": 176,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-04"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/git.py",
+        "pmcm/processes.py",
+        "pmcm/recovery.py",
+        "pmcm/resources.py",
+        "pmcm/security.py",
+        "pmcm/verification.py",
+        "pmcm/tasks.py",
+        "tests/test_recovery.py"
+      ],
       "acceptance_criteria": [
         "Include persisted active operation and unfinished tasks in a snapshot."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-04-recovery",
+          "result": ".project-memory/test-evidence/20261231T194203715311Z-f7f91753/RESULT.json",
+          "run_id": "20261231T194203715311Z-f7f91753",
+          "verification_checkpoint": "20261231T194203786079Z-ec6db9b1"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-087",
@@ -2532,15 +2692,31 @@
       "source_line": 177,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-04"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/git.py",
+        "pmcm/processes.py",
+        "pmcm/recovery.py",
+        "pmcm/resources.py",
+        "pmcm/security.py",
+        "pmcm/verification.py",
+        "pmcm/tasks.py",
+        "tests/test_recovery.py"
+      ],
       "acceptance_criteria": [
         "Identify an unfinished operation after reopening state."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-04-recovery",
+          "result": ".project-memory/test-evidence/20261231T194203715311Z-f7f91753/RESULT.json",
+          "run_id": "20261231T194203715311Z-f7f91753",
+          "verification_checkpoint": "20261231T194203786079Z-ec6db9b1"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-088",
@@ -2549,15 +2725,31 @@
       "source_line": 178,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-04"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/git.py",
+        "pmcm/processes.py",
+        "pmcm/recovery.py",
+        "pmcm/resources.py",
+        "pmcm/security.py",
+        "pmcm/verification.py",
+        "pmcm/tasks.py",
+        "tests/test_recovery.py"
+      ],
       "acceptance_criteria": [
         "Report added, changed and missing files relative to a checkpoint."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-04-recovery",
+          "result": ".project-memory/test-evidence/20261231T194203715311Z-f7f91753/RESULT.json",
+          "run_id": "20261231T194203715311Z-f7f91753",
+          "verification_checkpoint": "20261231T194203786079Z-ec6db9b1"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-089",
@@ -2566,15 +2758,31 @@
       "source_line": 179,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-04"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/git.py",
+        "pmcm/processes.py",
+        "pmcm/recovery.py",
+        "pmcm/resources.py",
+        "pmcm/security.py",
+        "pmcm/verification.py",
+        "pmcm/tasks.py",
+        "tests/test_recovery.py"
+      ],
       "acceptance_criteria": [
         "Generate recovery next actions based on interruption and state drift."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-04-recovery",
+          "result": ".project-memory/test-evidence/20261231T194203715311Z-f7f91753/RESULT.json",
+          "run_id": "20261231T194203715311Z-f7f91753",
+          "verification_checkpoint": "20261231T194203786079Z-ec6db9b1"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-090",
@@ -2583,15 +2791,31 @@
       "source_line": 180,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-04"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/git.py",
+        "pmcm/processes.py",
+        "pmcm/recovery.py",
+        "pmcm/resources.py",
+        "pmcm/security.py",
+        "pmcm/verification.py",
+        "pmcm/tasks.py",
+        "tests/test_recovery.py"
+      ],
       "acceptance_criteria": [
         "Show observation status separately from evidence-backed task verification."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-04-recovery",
+          "result": ".project-memory/test-evidence/20261231T194203715311Z-f7f91753/RESULT.json",
+          "run_id": "20261231T194203715311Z-f7f91753",
+          "verification_checkpoint": "20261231T194203786079Z-ec6db9b1"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-091",
@@ -2600,15 +2824,31 @@
       "source_line": 181,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-04"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/git.py",
+        "pmcm/processes.py",
+        "pmcm/recovery.py",
+        "pmcm/resources.py",
+        "pmcm/security.py",
+        "pmcm/verification.py",
+        "pmcm/tasks.py",
+        "tests/test_recovery.py"
+      ],
       "acceptance_criteria": [
         "Reject a checkpoint altered without a corresponding valid integrity record."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-04-recovery",
+          "result": ".project-memory/test-evidence/20261231T194203715311Z-f7f91753/RESULT.json",
+          "run_id": "20261231T194203715311Z-f7f91753",
+          "verification_checkpoint": "20261231T194203786079Z-ec6db9b1"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-092",
@@ -2617,15 +2857,31 @@
       "source_line": 182,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-04"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/git.py",
+        "pmcm/processes.py",
+        "pmcm/recovery.py",
+        "pmcm/resources.py",
+        "pmcm/security.py",
+        "pmcm/verification.py",
+        "pmcm/tasks.py",
+        "tests/test_recovery.py"
+      ],
       "acceptance_criteria": [
         "Verify recovery leaves existing project files unchanged."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-04-recovery",
+          "result": ".project-memory/test-evidence/20261231T194203715311Z-f7f91753/RESULT.json",
+          "run_id": "20261231T194203715311Z-f7f91753",
+          "verification_checkpoint": "20261231T194203786079Z-ec6db9b1"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-093",
@@ -2634,15 +2890,31 @@
       "source_line": 183,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-04"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/git.py",
+        "pmcm/processes.py",
+        "pmcm/recovery.py",
+        "pmcm/resources.py",
+        "pmcm/security.py",
+        "pmcm/verification.py",
+        "pmcm/tasks.py",
+        "tests/test_recovery.py"
+      ],
       "acceptance_criteria": [
         "Produce a portable non-overwriting handoff with references."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-04-recovery",
+          "result": ".project-memory/test-evidence/20261231T194203715311Z-f7f91753/RESULT.json",
+          "run_id": "20261231T194203715311Z-f7f91753",
+          "verification_checkpoint": "20261231T194203786079Z-ec6db9b1"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-094",
@@ -2899,15 +3171,31 @@
       "source_line": 204,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-04"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/git.py",
+        "pmcm/processes.py",
+        "pmcm/recovery.py",
+        "pmcm/resources.py",
+        "pmcm/security.py",
+        "pmcm/verification.py",
+        "pmcm/tasks.py",
+        "tests/test_recovery.py"
+      ],
       "acceptance_criteria": [
         "Detect Git in a synthetic root and distinguish a non-Git root."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-04-recovery",
+          "result": ".project-memory/test-evidence/20261231T194203715311Z-f7f91753/RESULT.json",
+          "run_id": "20261231T194203715311Z-f7f91753",
+          "verification_checkpoint": "20261231T194203786079Z-ec6db9b1"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-103",
@@ -2916,15 +3204,31 @@
       "source_line": 205,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-04"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/git.py",
+        "pmcm/processes.py",
+        "pmcm/recovery.py",
+        "pmcm/resources.py",
+        "pmcm/security.py",
+        "pmcm/verification.py",
+        "pmcm/tasks.py",
+        "tests/test_recovery.py"
+      ],
       "acceptance_criteria": [
         "Read branch, commit and status for clean, dirty and detached repositories."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-04-recovery",
+          "result": ".project-memory/test-evidence/20261231T194203715311Z-f7f91753/RESULT.json",
+          "run_id": "20261231T194203715311Z-f7f91753",
+          "verification_checkpoint": "20261231T194203786079Z-ec6db9b1"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-104",
@@ -2933,15 +3237,31 @@
       "source_line": 206,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-04"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/git.py",
+        "pmcm/processes.py",
+        "pmcm/recovery.py",
+        "pmcm/resources.py",
+        "pmcm/security.py",
+        "pmcm/verification.py",
+        "pmcm/tasks.py",
+        "tests/test_recovery.py"
+      ],
       "acceptance_criteria": [
         "Record commit references for checkpoints and tasks."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-04-recovery",
+          "result": ".project-memory/test-evidence/20261231T194203715311Z-f7f91753/RESULT.json",
+          "run_id": "20261231T194203715311Z-f7f91753",
+          "verification_checkpoint": "20261231T194203786079Z-ec6db9b1"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-105",
@@ -2950,15 +3270,31 @@
       "source_line": 207,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-04"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/git.py",
+        "pmcm/processes.py",
+        "pmcm/recovery.py",
+        "pmcm/resources.py",
+        "pmcm/security.py",
+        "pmcm/verification.py",
+        "pmcm/tasks.py",
+        "tests/test_recovery.py"
+      ],
       "acceptance_criteria": [
         "Identify tracked modifications and untracked paths."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-04-recovery",
+          "result": ".project-memory/test-evidence/20261231T194203715311Z-f7f91753/RESULT.json",
+          "run_id": "20261231T194203715311Z-f7f91753",
+          "verification_checkpoint": "20261231T194203786079Z-ec6db9b1"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-106",
@@ -2967,15 +3303,31 @@
       "source_line": 208,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-04"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/git.py",
+        "pmcm/processes.py",
+        "pmcm/recovery.py",
+        "pmcm/resources.py",
+        "pmcm/security.py",
+        "pmcm/verification.py",
+        "pmcm/tasks.py",
+        "tests/test_recovery.py"
+      ],
       "acceptance_criteria": [
         "Run Git inspection without altering repository files or touching parent repositories."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-04-recovery",
+          "result": ".project-memory/test-evidence/20261231T194203715311Z-f7f91753/RESULT.json",
+          "run_id": "20261231T194203715311Z-f7f91753",
+          "verification_checkpoint": "20261231T194203786079Z-ec6db9b1"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-107",
@@ -2984,15 +3336,31 @@
       "source_line": 218,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-04"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/git.py",
+        "pmcm/processes.py",
+        "pmcm/recovery.py",
+        "pmcm/resources.py",
+        "pmcm/security.py",
+        "pmcm/verification.py",
+        "pmcm/tasks.py",
+        "tests/test_recovery.py"
+      ],
       "acceptance_criteria": [
         "Record an explicitly invoked trusted verification command and its result."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-04-recovery",
+          "result": ".project-memory/test-evidence/20261231T194203715311Z-f7f91753/RESULT.json",
+          "run_id": "20261231T194203715311Z-f7f91753",
+          "verification_checkpoint": "20261231T194203786079Z-ec6db9b1"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-108",
@@ -3001,15 +3369,31 @@
       "source_line": 219,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-04"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/git.py",
+        "pmcm/processes.py",
+        "pmcm/recovery.py",
+        "pmcm/resources.py",
+        "pmcm/security.py",
+        "pmcm/verification.py",
+        "pmcm/tasks.py",
+        "tests/test_recovery.py"
+      ],
       "acceptance_criteria": [
         "Verify start, completion, elapsed duration and exit code fields."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-04-recovery",
+          "result": ".project-memory/test-evidence/20261231T194203715311Z-f7f91753/RESULT.json",
+          "run_id": "20261231T194203715311Z-f7f91753",
+          "verification_checkpoint": "20261231T194203786079Z-ec6db9b1"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-109",
@@ -3018,15 +3402,31 @@
       "source_line": 220,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-04"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/git.py",
+        "pmcm/processes.py",
+        "pmcm/recovery.py",
+        "pmcm/resources.py",
+        "pmcm/security.py",
+        "pmcm/verification.py",
+        "pmcm/tasks.py",
+        "tests/test_recovery.py"
+      ],
       "acceptance_criteria": [
         "Retrieve persisted bounded test and build output."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-04-recovery",
+          "result": ".project-memory/test-evidence/20261231T194203715311Z-f7f91753/RESULT.json",
+          "run_id": "20261231T194203715311Z-f7f91753",
+          "verification_checkpoint": "20261231T194203786079Z-ec6db9b1"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-110",
@@ -3035,15 +3435,31 @@
       "source_line": 221,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-04"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/git.py",
+        "pmcm/processes.py",
+        "pmcm/recovery.py",
+        "pmcm/resources.py",
+        "pmcm/security.py",
+        "pmcm/verification.py",
+        "pmcm/tasks.py",
+        "tests/test_recovery.py"
+      ],
       "acceptance_criteria": [
         "Produce distinct passed, failed, interrupted and timed-out evidence."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-04-recovery",
+          "result": ".project-memory/test-evidence/20261231T194203715311Z-f7f91753/RESULT.json",
+          "run_id": "20261231T194203715311Z-f7f91753",
+          "verification_checkpoint": "20261231T194203786079Z-ec6db9b1"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-111",
@@ -3052,15 +3468,31 @@
       "source_line": 222,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-04"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/git.py",
+        "pmcm/processes.py",
+        "pmcm/recovery.py",
+        "pmcm/resources.py",
+        "pmcm/security.py",
+        "pmcm/verification.py",
+        "pmcm/tasks.py",
+        "tests/test_recovery.py"
+      ],
       "acceptance_criteria": [
         "Resolve evidence links from both tasks and requirements."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-04-recovery",
+          "result": ".project-memory/test-evidence/20261231T194203715311Z-f7f91753/RESULT.json",
+          "run_id": "20261231T194203715311Z-f7f91753",
+          "verification_checkpoint": "20261231T194203786079Z-ec6db9b1"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-112",
@@ -3069,15 +3501,31 @@
       "source_line": 223,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-04"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/git.py",
+        "pmcm/processes.py",
+        "pmcm/recovery.py",
+        "pmcm/resources.py",
+        "pmcm/security.py",
+        "pmcm/verification.py",
+        "pmcm/tasks.py",
+        "tests/test_recovery.py"
+      ],
       "acceptance_criteria": [
         "Find a run that remains unfinished after interruption."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-04-recovery",
+          "result": ".project-memory/test-evidence/20261231T194203715311Z-f7f91753/RESULT.json",
+          "run_id": "20261231T194203715311Z-f7f91753",
+          "verification_checkpoint": "20261231T194203786079Z-ec6db9b1"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-113",
@@ -3086,15 +3534,31 @@
       "source_line": 224,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-04"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/git.py",
+        "pmcm/processes.py",
+        "pmcm/recovery.py",
+        "pmcm/resources.py",
+        "pmcm/security.py",
+        "pmcm/verification.py",
+        "pmcm/tasks.py",
+        "tests/test_recovery.py"
+      ],
       "acceptance_criteria": [
         "Report evidence, requirement coverage and unresolved acceptance."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-04-recovery",
+          "result": ".project-memory/test-evidence/20261231T194203715311Z-f7f91753/RESULT.json",
+          "run_id": "20261231T194203715311Z-f7f91753",
+          "verification_checkpoint": "20261231T194203786079Z-ec6db9b1"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-114",
@@ -3103,15 +3567,31 @@
       "source_line": 231,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-04"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/git.py",
+        "pmcm/processes.py",
+        "pmcm/recovery.py",
+        "pmcm/resources.py",
+        "pmcm/security.py",
+        "pmcm/verification.py",
+        "pmcm/tasks.py",
+        "tests/test_recovery.py"
+      ],
       "acceptance_criteria": [
         "Report available host and root filesystem resource values where supported."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-04-recovery",
+          "result": ".project-memory/test-evidence/20261231T194203715311Z-f7f91753/RESULT.json",
+          "run_id": "20261231T194203715311Z-f7f91753",
+          "verification_checkpoint": "20261231T194203786079Z-ec6db9b1"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-115",
@@ -3120,15 +3600,31 @@
       "source_line": 232,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-04"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/git.py",
+        "pmcm/processes.py",
+        "pmcm/recovery.py",
+        "pmcm/resources.py",
+        "pmcm/security.py",
+        "pmcm/verification.py",
+        "pmcm/tasks.py",
+        "tests/test_recovery.py"
+      ],
       "acceptance_criteria": [
         "Report process memory and project storage usage with units."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-04-recovery",
+          "result": ".project-memory/test-evidence/20261231T194203715311Z-f7f91753/RESULT.json",
+          "run_id": "20261231T194203715311Z-f7f91753",
+          "verification_checkpoint": "20261231T194203786079Z-ec6db9b1"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-116",
@@ -3137,15 +3633,31 @@
       "source_line": 233,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-04"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/git.py",
+        "pmcm/processes.py",
+        "pmcm/recovery.py",
+        "pmcm/resources.py",
+        "pmcm/security.py",
+        "pmcm/verification.py",
+        "pmcm/tasks.py",
+        "tests/test_recovery.py"
+      ],
       "acceptance_criteria": [
         "Show persisted context usage and database size."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-04-recovery",
+          "result": ".project-memory/test-evidence/20261231T194203715311Z-f7f91753/RESULT.json",
+          "run_id": "20261231T194203715311Z-f7f91753",
+          "verification_checkpoint": "20261231T194203786079Z-ec6db9b1"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-117",
@@ -3154,15 +3666,31 @@
       "source_line": 234,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-04"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/git.py",
+        "pmcm/processes.py",
+        "pmcm/recovery.py",
+        "pmcm/resources.py",
+        "pmcm/security.py",
+        "pmcm/verification.py",
+        "pmcm/tasks.py",
+        "tests/test_recovery.py"
+      ],
       "acceptance_criteria": [
         "Configure limits and exercise warnings when usage crosses them."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-04-recovery",
+          "result": ".project-memory/test-evidence/20261231T194203715311Z-f7f91753/RESULT.json",
+          "run_id": "20261231T194203715311Z-f7f91753",
+          "verification_checkpoint": "20261231T194203786079Z-ec6db9b1"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-118",
@@ -3171,15 +3699,31 @@
       "source_line": 235,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-04"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/git.py",
+        "pmcm/processes.py",
+        "pmcm/recovery.py",
+        "pmcm/resources.py",
+        "pmcm/security.py",
+        "pmcm/verification.py",
+        "pmcm/tasks.py",
+        "tests/test_recovery.py"
+      ],
       "acceptance_criteria": [
         "Start no implicit polling worker during ordinary requests."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-04-recovery",
+          "result": ".project-memory/test-evidence/20261231T194203715311Z-f7f91753/RESULT.json",
+          "run_id": "20261231T194203715311Z-f7f91753",
+          "verification_checkpoint": "20261231T194203786079Z-ec6db9b1"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-119",
@@ -3188,15 +3732,31 @@
       "source_line": 236,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-04"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/git.py",
+        "pmcm/processes.py",
+        "pmcm/recovery.py",
+        "pmcm/resources.py",
+        "pmcm/security.py",
+        "pmcm/verification.py",
+        "pmcm/tasks.py",
+        "tests/test_recovery.py"
+      ],
       "acceptance_criteria": [
         "Demonstrate streamed archive processing and bounded manifests."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-04-recovery",
+          "result": ".project-memory/test-evidence/20261231T194203715311Z-f7f91753/RESULT.json",
+          "run_id": "20261231T194203715311Z-f7f91753",
+          "verification_checkpoint": "20261231T194203786079Z-ec6db9b1"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-120",
@@ -3205,15 +3765,31 @@
       "source_line": 237,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-04"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/git.py",
+        "pmcm/processes.py",
+        "pmcm/recovery.py",
+        "pmcm/resources.py",
+        "pmcm/security.py",
+        "pmcm/verification.py",
+        "pmcm/tasks.py",
+        "tests/test_recovery.py"
+      ],
       "acceptance_criteria": [
         "Surface unavailable metrics and exceeded limits clearly."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-04-recovery",
+          "result": ".project-memory/test-evidence/20261231T194203715311Z-f7f91753/RESULT.json",
+          "run_id": "20261231T194203715311Z-f7f91753",
+          "verification_checkpoint": "20261231T194203786079Z-ec6db9b1"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-121",
@@ -4385,15 +4961,31 @@
       "source_line": 371,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-04"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/git.py",
+        "pmcm/processes.py",
+        "pmcm/recovery.py",
+        "pmcm/resources.py",
+        "pmcm/security.py",
+        "pmcm/verification.py",
+        "pmcm/tasks.py",
+        "tests/test_recovery.py"
+      ],
       "acceptance_criteria": [
         "Reopen an in-progress operation and verify read-only recovery output."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-04-recovery",
+          "result": ".project-memory/test-evidence/20261231T194203715311Z-f7f91753/RESULT.json",
+          "run_id": "20261231T194203715311Z-f7f91753",
+          "verification_checkpoint": "20261231T194203786079Z-ec6db9b1"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-183",
@@ -4402,15 +4994,31 @@
       "source_line": 372,
       "phase": 1,
       "mandatory": true,
-      "status": "NOT_STARTED",
+      "status": "VERIFIED",
       "task_ids": [
         "P1-04"
       ],
-      "implementation_files": [],
+      "implementation_files": [
+        "pmcm/git.py",
+        "pmcm/processes.py",
+        "pmcm/recovery.py",
+        "pmcm/resources.py",
+        "pmcm/security.py",
+        "pmcm/verification.py",
+        "pmcm/tasks.py",
+        "tests/test_recovery.py"
+      ],
       "acceptance_criteria": [
         "Inject deliberate fixture corruption and verify diagnostics."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P1-04-recovery",
+          "result": ".project-memory/test-evidence/20261231T194203715311Z-f7f91753/RESULT.json",
+          "run_id": "20261231T194203715311Z-f7f91753",
+          "verification_checkpoint": "20261231T194203786079Z-ec6db9b1"
+        }
+      ]
     },
     {
       "requirement_id": "REQ-184",
