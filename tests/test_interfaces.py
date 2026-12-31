@@ -76,6 +76,24 @@ class InterfaceTest(StoreFixture):
         resources = self.http.get(self.prefix + "/resources", headers=self.auth).json()
         self.assertTrue(resources["warnings"])
 
+    def test_control_center_and_sync_share_scoped_services(self):
+        memory = self.source / ".project-memory"
+        memory.mkdir()
+        (memory / "PROJECT_OVERVIEW.md").write_text("# Previewed\n\nSource overview.\n")
+        portfolio = self.http.get("/api/v1/projects/summary", headers=self.auth)
+        self.assertEqual(portfolio.json()[0]["name"], "Interface")
+        preview = self.http.post(self.prefix + "/memory/sync", headers=self.auth, json={})
+        self.assertEqual(preview.status_code, 200, preview.text)
+        self.assertFalse(preview.json()["applied"])
+        self.assertFalse(Records(self.store).list("Interface", "overview"))
+        applied = self.http.post(self.prefix + "/memory/sync", headers=self.auth,
+                                 json={"dry_run": False, "expected": preview.json()["fingerprint"]})
+        self.assertTrue(applied.json()["applied"], applied.text)
+        overview = self.http.get(self.prefix + "/overview", headers=self.auth).json()
+        self.assertIn("Source overview.", overview["overview"]["current"]["body"])
+        self.assertIn("source_sha256", self.http.get(self.prefix + "/memory/sync_entry/"
+                      + overview["overview"]["current"]["id"], headers=self.auth).json()["metadata"])
+
     def test_api_routes_and_dashboard_local_assets(self):
         schema = self.http.get("/api/v1/openapi.json", headers=self.auth).json()
         self.assertIn("/api/v1/projects/{project}/requirements/coverage", schema["paths"])

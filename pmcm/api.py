@@ -3,7 +3,7 @@
 import hmac
 from pathlib import Path
 import re
-from typing import Annotated
+from typing import Annotated, Literal
 
 from fastapi import APIRouter, Depends, FastAPI, Query, Request
 from fastapi.exceptions import RequestValidationError
@@ -15,6 +15,8 @@ from starlette.exceptions import HTTPException
 
 from .archives import Archives
 from .context import Context
+from .control import Control
+from .git import inspect_git
 from .errors import PMCMError
 from .memory_sync import MemorySync
 from .projects import Projects
@@ -225,6 +227,22 @@ def create_app(store, token):
     @api.post("/projects", status_code=201)
     def project_add(data: ProjectInput):
         return projects.add(data.name, data.root, data.description)
+
+    @api.get("/projects/summary")
+    def project_summary():
+        return Control(store).portfolio()
+
+    @api.get(base + "/overview")
+    def control_overview(project: str):
+        return Control(store).project(project)
+
+    @api.get(base + "/git")
+    def git_status(project: str):
+        return inspect_git(projects.get(project)["root"])
+
+    @api.get(base + "/source/{pane}")
+    def control_source(project: str, pane: Literal["tasks", "sessions", "recovery", "verification"]):
+        return Control(store).source(project, pane)
 
     @api.get(base)
     def project_status(project: str):

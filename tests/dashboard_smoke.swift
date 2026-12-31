@@ -43,39 +43,65 @@ final class DashboardSmoke: NSObject, WKNavigationDelegate {
                     await wait(() => byId("notice").textContent.includes("valid local access token"));
                     byId("token").value = token;
                     submit(byId("login"));
-                    await wait(() => !byId("workspace").hidden && panelHas("Live overview for WebKit"));
                     const select = byId("projects");
-                    select.selectedIndex = 1;
-                    select.dispatchEvent(new Event("change"));
-                    await wait(() => panelHas("No overview or current-state records."));
-                    select.selectedIndex = 0;
-                    select.dispatchEvent(new Event("change"));
+                    const panel = byId("panel");
+                    const choose = name => {
+                      select.value = Array.from(select.options).find(option => option.text === name).value;
+                      select.dispatchEvent(new Event("change"));
+                    };
+                    const click = label => {
+                      const control = Array.from(panel.querySelectorAll("button")).find(button => button.textContent === label);
+                      if (!control || control.disabled) throw new Error("Unavailable control: " + label);
+                      control.click();
+                    };
+                    await wait(() => !byId("workspace").hidden && panelHas("All projects"));
+                    await wait(() => panelHas("one") && panelHas("two"));
+                    choose("one");
+                    await wait(() => panel.querySelector("strong") && panelHas("Live overview for WebKit"));
+                    if (document.getElementById("untrusted") || panel.querySelector('[href^="javascript:"]')) {
+                      throw new Error("Untrusted source markup was rendered as active DOM.");
+                    }
+                    choose("two");
+                    await wait(() => panelHas("No current document."));
+                    choose("one");
                     document.querySelector('[data-view="search"]').click();
                     await wait(() => byId("panel").querySelector("input"));
-                    const panel = byId("panel");
-                    panel.querySelector("input").value = "uniqueneedle";
+                    panel.querySelector('input[type="search"]').value = "uniqueneedle";
                     submit(panel.querySelector("form"));
-                    await wait(() => panel.querySelector("summary"));
-                    panel.querySelector("summary").click();
-                    await wait(() => panel.querySelector("pre")?.textContent.includes("uniqueneedle"));
+                    await wait(() => panel.querySelector("tbody button"));
+                    panel.querySelector("tbody button").click();
+                    await wait(() => panel.querySelector(".details")?.textContent.includes("uniqueneedle"));
                     document.querySelector('[data-view="context"]').click();
                     await wait(() => panel.querySelector("meter"));
-                    for (const [view, label] of [
+                    for (const [route, label] of [
                       ["requirements", "REQ-101"], ["tasks", "Browser task"],
                       ["sessions", "Browser session"], ["recovery", "Next actions"],
                       ["verification", "Browser verification"]
                     ]) {
-                      document.querySelector('[data-view="' + view + '"]').click();
+                      document.querySelector('[data-view="' + route + '"]').click();
                       await wait(() => panelHas(label));
                     }
                     document.querySelector('[data-view="resources"]').click();
-                    await wait(() => byId("resource-database_max"));
+                    await wait(() => byId("resource-database_max") && panelHas("KB"));
                     byId("resource-database_max").value = "1";
                     submit(panel.querySelector("form"));
                     await wait(() => panelHas("database exceeds"));
-                    return "WebKit verified authentication, project switching, empty state, record search, context, requirements, tasks, sessions, recovery, verification and resource settings.";
+                    document.querySelector('[data-view="portfolio"]').click();
+                    await wait(() => byId("register-name"));
+                    byId("register-name").value = "Browser registered";
+                    byId("register-root").value = registeredRoot;
+                    submit(byId("register-name").form);
+                    await wait(() => panelHas("Preview memory changes"));
+                    click("Preview memory changes");
+                    await wait(() => panelHas("Import preview"));
+                    click("Apply sync");
+                    await wait(() => panelHas("Memory synchronized"));
+                    document.querySelector('[data-view="overview"]').click();
+                    await wait(() => panelHas("Imported in WebKit"));
+                    return "WebKit verified authentication, project switching, empty state, record search, context, requirements, tasks, sessions, recovery, verification resource settings, project registration, safe Markdown and memory preview/apply.";
                     """,
-                    arguments: ["token": ProcessInfo.processInfo.environment["PMCM_API_TOKEN"] ?? ""],
+                    arguments: ["token": ProcessInfo.processInfo.environment["PMCM_API_TOKEN"] ?? "",
+                                "registeredRoot": CommandLine.arguments[2]],
                     in: nil,
                     contentWorld: .page
                 )
@@ -97,7 +123,7 @@ final class DashboardSmoke: NSObject, WKNavigationDelegate {
     }
 }
 
-guard CommandLine.arguments.count == 2, let target = URL(string: CommandLine.arguments[1]) else {
+guard CommandLine.arguments.count == 3, let target = URL(string: CommandLine.arguments[1]) else {
     exit(2)
 }
 let application = NSApplication.shared

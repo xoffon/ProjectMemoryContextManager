@@ -56,3 +56,6 @@ Resolved test-harness failures. P1-02 duplicated inherited fixtures on its first
 - P11-02. P11-02-repository-preview passed. Evidence .project-memory/test-evidence/20261231T210232559721Z-d533f683/RESULT.json.
 
 - P11-03. P11-03-hardening passed. Evidence .project-memory/test-evidence/20261231T212852963355Z-1d260b1a/RESULT.json.
+
+- P11-04. P11-04-interfaces passed. Evidence .project-memory/test-evidence/20261231T213700040186Z-8518f054/RESULT.json.
+- P11-04. P11-04-browser passed. Evidence .project-memory/test-evidence/20261231T213701989438Z-25f8d31c/RESULT.json.

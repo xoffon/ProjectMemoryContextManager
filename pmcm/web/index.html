@@ -3,37 +3,42 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PMCM · Project workspace</title>
+  <title>PMCM · Project Control Center</title>
   <link rel="stylesheet" href="/style.css">
   <script src="/app.js" defer></script>
 </head>
 <body>
-  <header class="top"><strong>PMCM</strong><span>Project workspace</span><span class="local">Local</span></header>
+  <header class="top">
+    <div class="brand"><strong>PMCM</strong><span>Project Control Center</span></div>
+    <button id="disconnect" type="button" class="quiet" hidden>Disconnect</button>
+  </header>
   <main>
     <form id="login" class="card login">
-      <h1>Open your workspace</h1>
+      <h1>Connect to PMCM</h1>
       <label for="token">Local access token</label>
       <div class="inline"><input id="token" type="password" autocomplete="off" required><button type="submit">Connect</button></div>
-      <p>Use the token shown by <code>pmcm dashboard</code>.</p>
+      <p class="muted">Use the token shown by <code>pmcm dashboard</code>.</p>
     </form>
     <p id="notice" role="status" aria-live="polite" hidden></p>
     <div id="workspace" hidden>
-      <aside>
+      <aside class="sidebar">
         <label for="projects">Project</label>
         <select id="projects"></select>
-        <nav id="navigation" aria-label="Project sections">
+        <nav aria-label="Workspace sections">
+          <button type="button" data-view="portfolio">All projects</button>
           <button type="button" data-view="overview">Overview</button>
           <button type="button" data-view="requirements">Requirements</button>
-          <button type="button" data-view="tasks">Tasks</button>
-          <button type="button" data-view="context">Context</button>
+          <button type="button" data-view="tasks">Task queue</button>
+          <button type="button" data-view="context">Context budget</button>
           <button type="button" data-view="search">Memory search</button>
           <button type="button" data-view="sessions">Sessions &amp; checkpoints</button>
           <button type="button" data-view="recovery">Recovery</button>
           <button type="button" data-view="verification">Verification</button>
           <button type="button" data-view="resources">Resources</button>
+          <button type="button" data-view="sync">Memory sync</button>
         </nav>
       </aside>
-      <section id="panel" class="card" aria-live="polite"></section>
+      <section id="panel" aria-live="polite"></section>
     </div>
   </main>
 </body>

@@ -21,3 +21,5 @@ Architecture and 200 requirement acceptance criteria recorded. P1-01 is eligible
 - P11-02. Four sync tests passed, including existing manual data preservation, preview staleness, conflict handling, concurrent rerun and injected rollback. Preview also read the real .project-memory tree using a disposable database.
 
 - P11-03. Lease-based recovery distinguishes active, expired and unconfirmed operations. Development batches recover atomically under a common lock. Regression tests cover stale evidence, credentials, path changes, restore links and concurrent checkpoints.
+
+- P11-04. API and true WebKit verify the project portfolio, project creation, sync preview/apply, safe Markdown, project data panels and resource settings.

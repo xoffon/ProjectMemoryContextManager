@@ -26,10 +26,15 @@ def main():
         cli += ["--db", str(root / "state.sqlite3")]
         (root / "one").mkdir()
         (root / "two").mkdir()
+        third = root / "new-project"
+        memory = third / ".project-memory"
+        memory.mkdir(parents=True)
+        (memory / "PROJECT_OVERVIEW.md").write_text("# Synced Overview\n\n**Imported in WebKit**.\n")
+        (memory / "MASTER_REQUIREMENTS.md").write_text("REQ-001: Keep source metadata.\n")
         for name in ("one", "two"):
             subprocess.run(cli + ["project", "add", name, str(root / name)], check=True, capture_output=True)
         subprocess.run(cli + ["memory", "put", "-p", "one", "overview", "Live overview for WebKit",
-                              "--body", "uniqueneedle synthetic fixture"], check=True, capture_output=True)
+                              "--body", "**Live overview for WebKit** uniqueneedle <img id=untrusted> [unsafe](javascript:alert(1))"], check=True, capture_output=True)
         baseline = root / "one" / "requirements.md"
         baseline.write_text("REQ-101: Browser coverage tracks live requirements.\n", encoding="utf-8")
         commands = [
@@ -59,7 +64,7 @@ def main():
                     time.sleep(0.1)
             else:
                 raise RuntimeError("Loopback dashboard did not respond.")
-            subprocess.run([str(executable), url], env=environment, cwd=project, timeout=30, check=True)
+            subprocess.run([str(executable), url, str(third)], env=environment, cwd=project, timeout=30, check=True)
         finally:
             process.terminate()
             process.wait(timeout=5)

@@ -126,7 +126,7 @@ class Requirements:
             return coverage(db, require_project(db, selector)["id"])
 
 
-def coverage(db, project_id):
+def coverage(db, project_id, *, include_details=True):
     from .tasks import accepted_requirement
 
     requirements = {row["id"]: record_view(row) | {"tasks": []} for row in db.execute(
@@ -147,10 +147,14 @@ def coverage(db, project_id):
     from .memory_sync import observations
 
     source_tasks = {}
-    for item in observations(db, project_id, "source_task", limit=20_000):
-        for req_id in item["metadata"].get("requirement_ids", []):
-            if isinstance(req_id, str):
-                source_tasks.setdefault(req_id, []).append(item)
+    if include_details:
+        for item in observations(db, project_id, "source_task", limit=20_000):
+            for req_id in item["metadata"].get("requirement_ids", []):
+                if isinstance(req_id, str):
+                    source_tasks.setdefault(req_id, []).append({
+                        "id": item["id"], "title": item["title"], "metadata": item["metadata"],
+                        "provenance": item["provenance"],
+                    })
     claims = {item["metadata"]["requirement_id"]: item
               for item in observations(db, project_id, "requirement_claim", limit=20_000)}
     source_counts = Counter()
@@ -169,4 +173,5 @@ def coverage(db, project_id):
         req["source_tasks"] = source_tasks.get(req["id"], [])
         if req["imported_claim"]:
             source_counts[req["imported_claim"]["metadata"].get("status", "UNKNOWN")] += 1
-    return {"counts": counts, "source_counts": dict(source_counts), "requirements": list(requirements.values())}
+    return {"counts": counts, "source_counts": dict(source_counts),
+            "requirements": list(requirements.values()) if include_details else []}

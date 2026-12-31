@@ -6,11 +6,11 @@
   "product_version": "0.1.0",
   "development_status": "PHASE_1_1_IN_PROGRESS",
   "current_objective": "Independently audit and harden Phase 1 and build PMCM 0.1.1",
-  "current_task_id": "P11-04",
+  "current_task_id": "P11-05",
   "current_task_status": "READY",
-  "current_step": "P11-04 is eligible. Build and exercise the project control center, safe Markdown views and project registration plus memory preview/apply.",
+  "current_step": "P11-05 is eligible. Close audit items against targeted tests, update release documentation, build and exercise 0.1.1 offline, and record the final handoff.",
   "last_verified_checkpoint": null,
-  "last_verified_git_commit": "7bd5cea778335608695476baea285c2c987b79ef",
+  "last_verified_git_commit": "750ebc5d0f2d0a9ff84f14aedd5991b80caddad8",
   "current_git_branch": "main",
   "completed_tasks": [
     "P1-01",
@@ -22,35 +22,40 @@
     "P1-07",
     "P11-01",
     "P11-02",
-    "P11-03"
+    "P11-03",
+    "P11-04"
   ],
   "pending_tasks": [
-    "P11-04",
     "P11-05"
   ],
   "blocked_tasks": [],
   "relevant_requirement_ids": [
-    "REQ-147",
-    "REQ-148",
-    "REQ-149",
-    "REQ-150",
-    "REQ-151",
-    "REQ-152",
-    "REQ-153",
-    "REQ-154",
-    "REQ-155",
-    "REQ-156",
-    "REQ-157",
-    "REQ-158",
-    "REQ-159",
-    "REQ-160",
-    "REQ-161",
-    "REQ-162",
-    "REQ-163",
-    "REQ-164",
-    "REQ-165",
-    "REQ-166",
-    "REQ-167"
+    "REQ-175",
+    "REQ-176",
+    "REQ-177",
+    "REQ-178",
+    "REQ-179",
+    "REQ-180",
+    "REQ-181",
+    "REQ-182",
+    "REQ-183",
+    "REQ-184",
+    "REQ-185",
+    "REQ-186",
+    "REQ-187",
+    "REQ-188",
+    "REQ-189",
+    "REQ-190",
+    "REQ-191",
+    "REQ-192",
+    "REQ-193",
+    "REQ-194",
+    "REQ-195",
+    "REQ-196",
+    "REQ-197",
+    "REQ-198",
+    "REQ-199",
+    "REQ-200"
   ],
   "modified_files": [
     "docs/phase-1-1-audit.md",
@@ -64,9 +69,9 @@
     "verification_checkpoint": "20261231T195432000974Z-49566117"
   },
   "last_successful_test": {
-    "label": "P11-03-hardening",
-    "run_id": "20261231T212852963355Z-1d260b1a",
-    "result": ".project-memory/test-evidence/20261231T212852963355Z-1d260b1a/RESULT.json"
+    "label": "P11-04-browser",
+    "run_id": "20261231T213701989438Z-25f8d31c",
+    "result": ".project-memory/test-evidence/20261231T213701989438Z-25f8d31c/RESULT.json"
   },
   "failed_tests": [],
   "unresolved_errors": [],
@@ -76,8 +81,8 @@
     "Context counts are UTF-8 byte estimates by default."
   ],
   "next_actions": [
-    "P11-04 is eligible. Build and exercise the project control center, safe Markdown views and project registration plus memory preview/apply."
+    "P11-05 is eligible. Close audit items against targeted tests, update release documentation, build and exercise 0.1.1 offline, and record the final handoff."
   ],
-  "last_updated_at": "2026-12-31T21:29:44.617034+00:00",
+  "last_updated_at": "2026-12-31T21:37:55.591488+00:00",
   "development_stage": "1.1"
 }
