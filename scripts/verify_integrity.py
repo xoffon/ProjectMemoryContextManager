@@ -37,12 +37,22 @@ REQUIRED_FILES = [
 ]
 
 def verify():
+    from dev_state import locked
+    with locked(MEM):
+        return _verify()
+
+
+def _verify():
     errors = []
     warnings = []
     valid_checkpoints = 0
 
     if MEM.is_symlink() or CHECKPOINTS.is_symlink():
         raise RuntimeError("Unsafe memory directory")
+
+    from dev_state import pending
+    if pending(MEM):
+        errors.append("Development state transaction is incomplete. Run scripts/dev_state.py reconcile.")
 
     documents = {}
 
@@ -149,6 +159,15 @@ def verify():
         errors.append(
             "Master requirements integrity failure"
         )
+
+    if expected_hash and master.get("status") == "OK" and master.get("sha256") == expected_hash:
+        import re
+        source = (MEM / "MASTER_REQUIREMENTS.md").read_text(encoding="utf-8").splitlines()
+        baseline = [(index, line) for index, line in enumerate(source, 1) if re.match(r"REQ-\d{3}: ", line)]
+        registered = [(item.get("source_line"), f"{item.get('requirement_id')}: {item.get('title')}")
+                      for item in matrix.get("requirements", []) if isinstance(item, dict)]
+        if registered != baseline or len(registered) != 200:
+            errors.append("Registered requirement IDs, titles or source lines differ from the baseline.")
 
     checkpoint_ids = set()
     checkpoint_records = []

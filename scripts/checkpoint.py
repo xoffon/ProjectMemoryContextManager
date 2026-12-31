@@ -10,6 +10,8 @@ from pathlib import Path
 from datetime import datetime, timezone
 from uuid import uuid4
 
+from dev_state import locked, pending
+
 ROOT = Path(__file__).resolve().parent.parent
 MEM = ROOT / ".project-memory"
 CHECKPOINTS = MEM / "checkpoints"
@@ -250,6 +252,13 @@ def latest_valid_checkpoint():
     return None
 
 def create_checkpoint(reason, force=False):
+    with locked(MEM, write=True):
+        if pending(MEM):
+            return {"status": "STATE_TRANSACTION_PENDING", "checkpoint_id": None}
+        return _create_checkpoint(reason, force)
+
+
+def _create_checkpoint(reason, force):
     if MEM.is_symlink() or CHECKPOINTS.is_symlink():
         raise RuntimeError("Unsafe memory directory")
 

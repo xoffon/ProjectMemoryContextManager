@@ -263,13 +263,22 @@ def checkpoint_policy(ctx: typer.Context, project: Selection, interval: int):
 
 @memory_app.command("operation-start")
 def operation_start(ctx: typer.Context, project: Selection, title: str,
-                    task: str | None = None, session: str | None = None):
-    output(Recovery(store(ctx)).operation(project, title, task_id=task, session_id=session))
+                    task: str | None = None, session: str | None = None,
+                    owner: str = "local-operator", lease_seconds: int = 900):
+    output(Recovery(store(ctx)).operation(project, title, task_id=task, session_id=session,
+                                          owner=owner, lease_seconds=lease_seconds))
+
+
+@memory_app.command("operation-heartbeat")
+def operation_heartbeat(ctx: typer.Context, project: Selection, operation_id: str,
+                        owner: str = "local-operator", lease_seconds: int = 900):
+    output(Recovery(store(ctx)).heartbeat(project, operation_id, owner=owner, lease_seconds=lease_seconds))
 
 
 @memory_app.command("operation-finish")
-def operation_finish(ctx: typer.Context, project: Selection, operation_id: str, outcome: str):
-    output(Recovery(store(ctx)).finish_operation(project, operation_id, outcome))
+def operation_finish(ctx: typer.Context, project: Selection, operation_id: str, outcome: str,
+                     owner: str = "local-operator"):
+    output(Recovery(store(ctx)).finish_operation(project, operation_id, outcome, owner=owner))
 
 
 @session_app.command("start")

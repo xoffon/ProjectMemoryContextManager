@@ -11,14 +11,30 @@ from .util import checked_path, timestamp
 CHUNK = 65_536
 
 
+def open_regular(path):
+    flags = (os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0)
+             | getattr(os, "O_BINARY", 0))
+    if os.open not in os.supports_dir_fd or not hasattr(os, "O_DIRECTORY"):
+        return os.open(checked_path(path), flags)
+    directory_flags = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW
+    directory = os.open(path.anchor, directory_flags)
+    try:
+        for component in path.parts[1:-1]:
+            following = os.open(component, directory_flags, dir_fd=directory)
+            os.close(directory)
+            directory = following
+        return os.open(path.name, flags, dir_fd=directory)
+    finally:
+        os.close(directory)
+
+
 @contextmanager
 def open_input(value, byte_limit):
     path = checked_path(value)
     if not path.is_file():
         raise PMCMError("The selected input must be a regular file.")
     try:
-        fd = os.open(path, os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0)
-                     | getattr(os, "O_NONBLOCK", 0) | getattr(os, "O_BINARY", 0))
+        fd = open_regular(path)
     except OSError as exc:
         raise PMCMError("Cannot open the selected input.") from exc
     with os.fdopen(fd, "rb") as stream:

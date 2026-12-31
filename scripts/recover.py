@@ -4,6 +4,8 @@ import argparse
 import json
 from pathlib import Path
 
+from dev_state import locked, operation_health, pending
+
 from checkpoint import (
     ROOT,
     MEM,
@@ -26,11 +28,11 @@ READY_STATUSES = {
     "IN_PROGRESS",
 }
 
-def load_state(name, checkpoint):
+def load_state(name, checkpoint, *, checkpoint_only=False):
     path = MEM / name
 
     try:
-        if path.is_symlink():
+        if checkpoint_only or path.is_symlink():
             raise ValueError("Symlink excluded")
 
         data = json.loads(
@@ -177,23 +179,29 @@ def find_ready_tasks(queue):
     return ready
 
 def generate_report():
+    with locked(MEM):
+        return _generate_report()
+
+
+def _generate_report():
     checkpoint = latest_valid_checkpoint()
     current = collect_snapshot()
+    interrupted_batch = pending(MEM) is not None
 
     recovery, recovery_source = load_state(
-        "RECOVERY_STATE.json", checkpoint
+        "RECOVERY_STATE.json", checkpoint, checkpoint_only=interrupted_batch
     )
 
     operation, operation_source = load_state(
-        "ACTIVE_OPERATION.json", checkpoint
+        "ACTIVE_OPERATION.json", checkpoint, checkpoint_only=interrupted_batch
     )
 
     queue, queue_source = load_state(
-        "TASK_QUEUE.json", checkpoint
+        "TASK_QUEUE.json", checkpoint, checkpoint_only=interrupted_batch
     )
 
     matrix, matrix_source = load_state(
-        "REQUIREMENTS_MATRIX.json", checkpoint
+        "REQUIREMENTS_MATRIX.json", checkpoint, checkpoint_only=interrupted_batch
     )
 
     warnings = []
@@ -218,22 +226,14 @@ def generate_report():
         if source != "CURRENT":
             warnings.append(f"{name}: {source}")
 
-    operation_status = operation.get(
-        "status", "UNKNOWN"
-    )
-
-    interrupted = operation_status not in {
-        "IDLE",
-        "COMPLETED",
-        "FAILED",
-        "CANCELLED"
-    }
-
+    health = operation_health(operation)
+    interrupted = health == "EXPIRED"
     if interrupted:
-        warnings.append(
-            "Active operation requires reconciliation."
-        )
-
+        warnings.append("The development operation lease expired. Reconcile it before resuming.")
+    if health == "UNCONFIRMED":
+        warnings.append("The recorded operation has no verifiable lease.")
+    if interrupted_batch:
+        warnings.append("A development-state batch is incomplete. Run scripts/dev_state.py reconcile.")
     integrity = requirements_integrity(matrix)
 
     if integrity["status"] != "VALID":
@@ -252,7 +252,7 @@ def generate_report():
             "Repository differs from latest checkpoint."
         )
 
-    ready_tasks = find_ready_tasks(queue)
+    ready_tasks = [] if interrupted_batch else find_ready_tasks(queue)
 
     return {
         "schema_version": 1,
@@ -293,6 +293,8 @@ def generate_report():
         ),
         "active_operation": operation,
         "interrupted_operation": interrupted,
+        "operation_health": health,
+        "state_transaction_pending": interrupted_batch,
         "requirements_integrity": integrity,
         "ready_tasks": ready_tasks,
         "next_actions": recovery.get(

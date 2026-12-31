@@ -8,6 +8,7 @@ import json
 
 from .errors import IntegrityError, LimitExceeded, PMCMError
 from .imports import CHUNK, create_original, open_input
+from .integrity import check_relationships
 from .projects import add_project, require_project
 from .records import RECORD_FIELDS, record_digest, record_view
 from .store import MIGRATIONS, append_event
@@ -230,6 +231,7 @@ class Backup:
                                (metadata["status"], text(metadata["created_at"], "Creation date", 64),
                                 text(metadata["updated_at"], "Update date", 64), project["id"]))
                     result = import_payload(db, project["id"], reader)
+                    check_relationships(db, project["id"])
                     append_event(db, project["id"], "backup.restored", {"sha256": result["sha256"]})
                     return require_project(db, project["id"])
             except (KeyError, TypeError, ValueError, AttributeError, RecursionError, Base64Error) as exc:

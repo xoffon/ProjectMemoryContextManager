@@ -1,5 +1,6 @@
 import hashlib
 import json
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 import shutil
 import subprocess
@@ -26,7 +27,8 @@ class RecoveryTest(StoreFixture):
         self.source = self.root / "project"
         self.source.mkdir()
         self.project = Projects(self.store).add("Recovery", self.source)
-        self.recovery = Recovery(self.store)
+        self.now = datetime.now(timezone.utc)
+        self.recovery = Recovery(self.store, clock=lambda: self.now)
 
     def test_checkpoints_deduplicate_and_detect_drift_interruption_and_corruption(self):
         work = self.source / "work.txt"
@@ -46,10 +48,13 @@ class RecoveryTest(StoreFixture):
         self.assertEqual(first["checkpoint"]["metadata"]["observation"], "OBSERVED_ONLY")
         operation = self.recovery.operation("Recovery", "Edit work")
         work.write_text("modified")
-        reopened = Recovery(Store(self.db_path))
+        reopened = Recovery(Store(self.db_path), clock=lambda: self.now)
         analysis = reopened.analyze("Recovery")
         self.assertEqual(analysis["changes"]["changed"], ["work.txt"])
-        self.assertEqual(analysis["interrupted_operations"][0]["id"], operation["id"])
+        self.assertEqual(analysis["active_operations"][0]["id"], operation["id"])
+        self.assertEqual(analysis["interrupted_operations"], [])
+        self.now += timedelta(minutes=16)
+        self.assertEqual(reopened.analyze("Recovery")["interrupted_operations"][0]["id"], operation["id"])
         self.assertEqual(work.read_text(), "modified")
         self.recovery.finish_operation("Recovery", operation["id"], "Reviewed")
         second = reopened.checkpoint("Recovery")

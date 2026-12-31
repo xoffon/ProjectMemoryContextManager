@@ -1,13 +1,14 @@
 """Project-local synchronization of development memory as sourced observations."""
 
 from collections import Counter
+from contextlib import contextmanager
 from dataclasses import dataclass
 import json
 from pathlib import Path
 import os
 
 from .errors import Conflict, IntegrityError, LimitExceeded, PMCMError
-from .imports import get_original, open_input, original_by_digest
+from .imports import get_original, open_input, open_regular, original_by_digest
 from .projects import require_project
 from .records import MAX_BODY, put_record, record_digest, record_view
 from .requirements import MAX_SOURCE, parse_requirements
@@ -290,6 +291,36 @@ def document_entries(source, baseline, requirement_ids):
         yield entry(source, kind, title, safe_details(value))
 
 
+@contextmanager
+def source_lock(root):
+    lock_path = scoped_path(root, f"{FOLDER}/logs/development-state.lock", allow_missing=True)
+    if not lock_path.exists():
+        yield
+        return
+    try:
+        import fcntl
+    except ImportError:
+        yield
+        return
+    fd = open_regular(lock_path)
+    try:
+        try:
+            fcntl.flock(fd, fcntl.LOCK_SH | fcntl.LOCK_NB)
+        except BlockingIOError as exc:
+            raise Conflict("The source project is updating its memory. Retry the preview.") from exc
+        pointer = scoped_path(root, f"{FOLDER}/logs/state-transaction.json", allow_missing=True)
+        if pointer.exists():
+            with open_input(pointer, 4096) as (_, stream, _):
+                try:
+                    if json.load(stream).get("status") == "APPLYING":
+                        raise Conflict("The source project has an unfinished memory batch. Reconcile it first.")
+                except (ValueError, AttributeError) as exc:
+                    raise IntegrityError("The source transaction journal is invalid.") from exc
+        yield
+    finally:
+        os.close(fd)
+
+
 def catalog(root):
     sources, skipped = load_sources(root)
     baseline = sources.get(f"{FOLDER}/MASTER_REQUIREMENTS.md")
@@ -377,7 +408,8 @@ class MemorySync:
         with self.store.transaction() as db:
             project = require_project(db, selector)
         root = Path(project["root"])
-        sources, skipped, baseline, requirements, entries = catalog(root)
+        with source_lock(root):
+            sources, skipped, baseline, requirements, entries = catalog(root)
         project_id = project["id"]
         with self.store.transaction(write=not dry_run) as db:
             project = require_project(db, project_id)

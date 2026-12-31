@@ -85,7 +85,8 @@ def put_record(db, project_id, kind, title, body="", *, record_id=None, metadata
     db.execute("INSERT INTO record_history VALUES (?, ?, ?, ?, ?, ?)",
                (project_id, kind, record_id, revision + 1, json_text(record), digest))
     if audit:
-        append_event(db, project_id, f"{kind}.recorded", {"id": record_id, "revision": revision + 1})
+        append_event(db, project_id, f"{kind}.recorded", {"id": record_id, "revision": revision + 1,
+                                                       **({"session_id": session_id} if session_id else {})})
     return record
 
 

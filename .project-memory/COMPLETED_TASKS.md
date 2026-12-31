@@ -9,3 +9,4 @@
 - P1-07 Installed acceptance, documentation and demonstration
 - P11-01 Independent baseline audit and observed failures
 - P11-02 Project memory import and synchronization
+- P11-03 State, recovery and reliability hardening

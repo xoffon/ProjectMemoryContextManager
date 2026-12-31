@@ -19,3 +19,5 @@ Architecture and 200 requirement acceptance criteria recorded. P1-01 is eligible
 - P11-01. Reviewed each registered requirement separately; reproduced stale amended evidence, false interruption and credential echo; confirmed the live PMCM contradiction in read-only mode.
 
 - P11-02. Four sync tests passed, including existing manual data preservation, preview staleness, conflict handling, concurrent rerun and injected rollback. Preview also read the real .project-memory tree using a disposable database.
+
+- P11-03. Lease-based recovery distinguishes active, expired and unconfirmed operations. Development batches recover atomically under a common lock. Regression tests cover stale evidence, credentials, path changes, restore links and concurrent checkpoints.

@@ -29,11 +29,29 @@ def redact(value):
     return _SECRET_ASSIGNMENT.sub(r"\1[REDACTED]", _PRIVATE_KEY.sub("[REDACTED PRIVATE KEY]", value))
 
 
+def credential_values(argv):
+    values = set()
+    for index, arg in enumerate(argv):
+        flag, separator, inline = arg.partition("=")
+        if flag.lower() in _SECRET_FLAGS:
+            candidate = inline if separator else argv[index + 1] if index + 1 < len(argv) else ""
+            if candidate:
+                values.add(candidate)
+    return tuple(sorted(values, key=len, reverse=True))
+
+
+def redact_values(value, credentials):
+    for secret in credentials:
+        value = value.replace(secret, "[REDACTED]")
+    return redact(value)
+
+
 def safe_command(argv):
+    credentials = credential_values(argv)
     result = []
     hide = False
     for arg in argv:
-        result.append("[REDACTED]" if hide else redact(arg))
+        result.append("[REDACTED]" if hide else redact_values(arg, credentials))
         hide = arg.lower() in _SECRET_FLAGS
     return result
 

@@ -60,6 +60,32 @@ def check_dependencies(graph, task_id, dependencies):
             pending.extend(graph[dep]["metadata"]["dependencies"])
 
 
+def run_covers(run, requirement):
+    req_id = requirement["id"]
+    if req_id not in run.get("requirement_ids", []):
+        return False
+    revisions = run.get("requirement_revisions")
+    if revisions is not None:
+        return revisions.get(req_id) == requirement["revision"]
+    # Old evidence has no revision map. An earlier command cannot verify a later amendment.
+    return bool(run.get("started_at") and run["started_at"] >= requirement["created_at"])
+
+
+def accepted_requirement(db, project_id, task, requirement):
+    data = task["metadata"]
+    if data["status"] != "VERIFIED" or not data.get("evidence"):
+        return False
+    versions = data.get("accepted_requirements")
+    if versions is not None and versions.get(requirement["id"]) != requirement["revision"]:
+        return False
+    for run_id in data["evidence"]:
+        run = get_record(db, project_id, "verification", run_id)["metadata"]
+        if (run.get("task_id") == task["id"] and run.get("status") == "PASSED" and run.get("exit_code") == 0
+                and run.get("completed_at") and run_covers(run, requirement)):
+            return True
+    return False
+
+
 class Tasks:
     def __init__(self, store):
         self.store = store
@@ -100,7 +126,7 @@ class Tasks:
             task = get_record(db, project_id, "task", task_id)
             data = task["metadata"].copy()
             current = data["status"]
-            if status not in TRANSITIONS[current] and (status != current or current == "VERIFIED"):
+            if status != current and status not in TRANSITIONS[current]:
                 raise Conflict(f"Cannot change task status from {current} to {status}.")
             if status in {"IN_PROGRESS", "VERIFIED"} and not eligible(task, task_graph(db, project_id)):
                 raise Conflict("The task has unverified dependencies.")
@@ -129,14 +155,19 @@ class Tasks:
             if status == "VERIFIED":
                 if not data["evidence"] or not data["implementation"]:
                     raise Conflict("Accepting a task requires successful evidence and implementation paths.")
+                requirements = {req: get_record(db, project_id, "requirement", req)
+                                for req in data["requirements"]}
                 covered = set()
                 for run_id in data["evidence"]:
                     result = get_record(db, project_id, "verification", run_id)["metadata"]
                     if result.get("status") != "PASSED" or result.get("exit_code") != 0 or not result.get("completed_at"):
                         raise Conflict("All selected verification runs must be complete and passed.")
-                    covered.update(result["requirement_ids"])
+                    if result.get("task_id") != task_id:
+                        raise Conflict("All selected evidence must belong to this task.")
+                    covered.update(req for req, record in requirements.items() if run_covers(result, record))
                 if not set(data["requirements"]).issubset(covered):
-                    raise Conflict("Verification evidence must cover all linked requirements.")
+                    raise Conflict("Verification evidence must cover the current revision of all linked requirements.")
+                data["accepted_requirements"] = {req: value["revision"] for req, value in requirements.items()}
             if status in {"COMPLETED", "VERIFIED"}:
                 from .git import inspect_git
                 data["git_commit"] = inspect_git(project["root"]).get("commit")

@@ -127,6 +127,8 @@ class Requirements:
 
 
 def coverage(db, project_id):
+    from .tasks import accepted_requirement
+
     requirements = {row["id"]: record_view(row) | {"tasks": []} for row in db.execute(
         "SELECT * FROM records WHERE project_id = ? AND kind = 'requirement' ORDER BY id", (project_id,)
     )}
@@ -136,8 +138,10 @@ def coverage(db, project_id):
         data = task["metadata"]
         for req_id in data["requirements"]:
             if req_id in requirements:
+                current = accepted_requirement(db, project_id, task, requirements[req_id])
+                status = "STALE" if data["status"] == "VERIFIED" and not current else data["status"]
                 requirements[req_id]["tasks"].append(
-                    {"id": task["id"], "status": data["status"], "evidence": data.get("evidence", []),
+                    {"id": task["id"], "status": status, "evidence": data.get("evidence", []),
                      "implementation": data.get("implementation", []), "reason": data.get("reason")})
     from collections import Counter
     from .memory_sync import observations
