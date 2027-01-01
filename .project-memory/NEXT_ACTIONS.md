@@ -1,3 +1,3 @@
 # Next Actions
 
-P21-03. Load the bundled V2 plugin in the installed OpenCode, wire its hooks and confirm context reaches the model request.
+P21-04. Add OpenCode telemetry and continuation to the existing Project Control Center and verify a real browser.

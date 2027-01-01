@@ -55,7 +55,7 @@ def loopback_url(value):
             raise ValueError
     except ValueError as exc:
         raise PMCMError("Use an HTTP loopback PMCM address with an explicit port.") from exc
-    return f"http://{endpoint.hostname}:{endpoint.port}"
+    return f"http://127.0.0.1:{endpoint.port}"
 
 
 def label(value, field):
@@ -220,7 +220,7 @@ class OpenCode:
                 outcome = {"status": result["status"], "id": result.get("id")}
             except PMCMError as exc:
                 outcome = {"status": "unavailable", "code": exc.code}
-        return {"accepted": accepted, "duplicates": duplicates, "checkpoint": outcome}
+        return {"accepted": accepted, "duplicates": duplicates, "checkpoint": outcome, "archive_text": config["archive_text"]}
 
     @staticmethod
     def observed_session(db, project_id, session, kind, model=None, mark_task=None):

@@ -29,3 +29,5 @@ Architecture and 200 requirement acceptance criteria recorded. P1-01 is eligible
 - P21-01. Verified installed OpenCode V2.5.1 plugin and REST contracts, exact loopback model inventory and bounded scoped bridge architecture.
 
 - P21-02. Verified isolated bridge activation, revoked and cross-root access, deduplication, redaction, bounded context and automatic checkpoint.
+
+- P21-03. Installed OpenCode V2 dispatches bounded nonpersistent continuation context, deduplicates the same turn, executes scoped tools, records test exit and provider counters and keeps working after bridge disable.

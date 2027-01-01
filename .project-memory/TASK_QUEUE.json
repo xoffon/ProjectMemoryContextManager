@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project_id": "25c84b7a-7040-4326-9a1e-47f47a2ee32b",
-  "updated_at": "2027-01-01T10:48:39.969408+00:00",
+  "updated_at": "2027-01-01T11:53:22.698627+00:00",
   "tasks": [
     {
       "task_id": "P1-01",
@@ -1118,7 +1118,7 @@
       "phase": 2,
       "stage": "2.1",
       "priority": 230,
-      "status": "READY",
+      "status": "VERIFIED",
       "dependencies": [
         "P21-02"
       ],
@@ -1140,7 +1140,13 @@
         "Verify scoped retrieval and explicit curated note capture using OpenCode tool registration.",
         "Refuse wrong location and invalid credentials, bound requests, keep normal OpenCode working on bridge failure and avoid unrelated process changes."
       ],
-      "verification_evidence": []
+      "verification_evidence": [
+        {
+          "label": "P21-03-live-plugin",
+          "run_id": "20270101T115256761661Z-a9f6143e",
+          "result": ".project-memory/test-evidence/20270101T115256761661Z-a9f6143e/RESULT.json"
+        }
+      ]
     },
     {
       "task_id": "P21-04",
@@ -1148,7 +1154,7 @@
       "phase": 2,
       "stage": "2.1",
       "priority": 240,
-      "status": "PENDING",
+      "status": "READY",
       "dependencies": [
         "P21-03"
       ],
