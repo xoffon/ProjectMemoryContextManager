@@ -101,7 +101,14 @@ class RecoveryTest(StoreFixture):
         with self.store.transaction(write=True) as db:
             incomplete = put_record(db, self.project["id"], "verification", "Interrupted run",
                                     metadata={"status": "RUNNING"})
-        self.assertIn(incomplete["id"], verification.report("Recovery")["incomplete"])
+        with self.store.transaction(write=True) as db:
+            for index in range(101):
+                put_record(db, self.project["id"], "verification", "Later completed run",
+                           metadata={"status": "PASSED", "completed_at": "2026-01-01T00:00:00+00:00"},
+                           audit=False)
+        older = verification.report("Recovery")
+        self.assertIn(incomplete["id"], older["incomplete"])
+        self.assertFalse(any(run["id"] == incomplete["id"] for run in older["runs"]))
 
     @unittest.skipUnless(shutil.which("git"), "Git is optional")
     def test_git_boundary_and_worktree_observation(self):

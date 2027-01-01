@@ -214,6 +214,12 @@ def memory_sync(ctx: typer.Context, project: Selection, apply: bool = False, exp
         raise typer.Exit(code=1)
 
 
+@memory_app.command("sync-policy")
+def memory_sync_policy(ctx: typer.Context, project: Selection, max_files: int = 1200, max_total_mib: int = 96):
+    """Set the selected project's limits for scanning registered memory sources."""
+    output(MemorySync(store(ctx)).configure(project, max_files=max_files, max_total_mib=max_total_mib))
+
+
 @memory_app.command("put")
 def memory_put(ctx: typer.Context, project: Selection, kind: str, title: str, body: str = "",
                record_id: str | None = None, revision: int | None = None, session: str | None = None):

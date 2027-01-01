@@ -175,11 +175,11 @@ class Tasks:
             return put_record(db, project_id, "task", task["title"], task["body"], record_id=task_id,
                               metadata=data, session_id=session_id or task["session_id"])
 
-    def list(self, selector):
+    def list(self, selector, *, limit=None, offset=0):
         with self.store.transaction() as db:
             graph = task_graph(db, require_project(db, selector)["id"])
             return [task | {"eligible": task["metadata"]["status"] in {"PENDING", "IN_PROGRESS"}
-                            and eligible(task, graph)} for task in ordered_tasks(graph)]
+                            and eligible(task, graph)} for task in ordered_tasks(graph)[offset:offset + limit if limit is not None else None]]
 
     def next(self, selector):
         with self.store.transaction() as db:

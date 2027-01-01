@@ -22,3 +22,7 @@ Run `pmcm restore /path/to/memory.jsonl Recovered /path/to/empty-root` with a fr
 | Verification remains incomplete | Inspect recovery and the original command. Record a new run after reconciling its actual side effects. |
 | Git metadata cannot be inspected | Register the actual Git root. Inspect linked worktrees and externally stored metadata separately. |
 | File limit or resource warning shown | Review the reported exclusions, disk capacity and resource settings. Supply a smaller archive if an import exceeds the size limit. |
+
+## Development repository recovery
+
+In the PMCM development repository, run the AGENTS.md bootstrap before resuming. Development checkpoints and mutations share one lock. An incomplete development batch retains previous and intended checksums in recovery history. Run `python3 -B scripts/dev_state.py reconcile` to complete a prepared batch. A file with an outside change requires reconciliation before the helper proceeds. Claim an eligible recorded operation after reviewing its Git and evidence state, then renew its lease with `scripts/dev_state.py heartbeat`. The product’s SQLite recovery and the development journal represent separate operational scopes.

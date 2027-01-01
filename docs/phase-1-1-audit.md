@@ -11,6 +11,23 @@ The frozen requirements and the original Phase 1 acceptance report remain availa
 
 Baseline rerun [test result](../.project-memory/test-evidence/20261231T203535092788Z-f9699ddd/RESULT.json). Synthetic [reproductions](../.project-memory/test-evidence/20261231T203543575641Z-b8f32e47/RESULT.json).
 
+## Release outcome
+
+The baseline assessment found 168 supported, 21 partial and 11 defective requirement entries. The 32 affected entries have targeted closure evidence. The [audit data](../.project-memory/PHASE_1_1_AUDIT.json) contains each disposition.
+
+PMCM 0.1.1 installed offline on macOS 26.2 arm64 with Python 3.12.12 and 3.14.11. Each environment passed 34 tests. The installed WebKit dashboard passed. The upgrade rehearsal preserved all 202 existing records and the original requirements source in a disposable SQLite copy. Source-reported claims and native acceptance are displayed separately.
+
+Wheel <code>dist/pmcm-0.1.1-py3-none-any.whl</code>. SHA-256 <code>f5dfc8dd702d6e47d0eb07025c676a82f0878c3a5b0d99c73e5e5cc79a4143ec</code>. [Update and synchronization instructions](upgrade-0.1.1.md).
+
+- [P11-05-wheel](../.project-memory/test-evidence/20261231T214355725875Z-8e270f16/RESULT.json)
+- [P11-05-install-py312](../.project-memory/test-evidence/20261231T214356724061Z-7aaec04f/RESULT.json)
+- [P11-05-regression-py312](../.project-memory/test-evidence/20261231T214359715693Z-5fe155c4/RESULT.json)
+- [P11-05-install-py314](../.project-memory/test-evidence/20261231T214408415138Z-1050a3d9/RESULT.json)
+- [P11-05-regression-py314](../.project-memory/test-evidence/20261231T214411229408Z-ccba9d49/RESULT.json)
+- [P11-05-browser](../.project-memory/test-evidence/20261231T214420639435Z-0f90dc83/RESULT.json)
+- [P11-05-preservation](../.project-memory/test-evidence/20261231T214434291990Z-7e4142da/RESULT.json)
+- [P11-05-audit](../.project-memory/test-evidence/20261231T214556838922Z-6a9f4381/RESULT.json)
+
 ## Requirement-by-requirement review
 
 | Requirement | Baseline | Observation |
@@ -215,3 +232,40 @@ Baseline rerun [test result](../.project-memory/test-evidence/20261231T203535092
 | REQ-198 | SUPPORTED | The synthetic inventory demonstration is reproducible. |
 | REQ-199 | SUPPORTED | macOS versions and known platform gaps are documented. |
 | REQ-200 | PARTIAL | Original report links all IDs to files, but reused shared suite results as individual assurance. |
+
+## Targeted closures
+
+| Requirement | Change | Evidence |
+| --- | --- | --- |
+| REQ-014 | Project memory scan limits are independently configured, bounded and exercised in a second project. | [test_project_limits_and_source_names_with_hash_characters](../.project-memory/test-evidence/20261231T214411229408Z-ccba9d49/RESULT.json) |
+| REQ-023 | Evidence identifies the exact requirement revision and acceptance becomes stale on amendment. | [test_new_requirement_revision_needs_current_evidence_and_masks_echo](../.project-memory/test-evidence/20261231T214411229408Z-ccba9d49/RESULT.json) |
+| REQ-024 | Native coverage reopens after amendment. The real snapshot rehearsal separately verifies 200 source claims and 200 open native requirements. | [test_new_requirement_revision_needs_current_evidence_and_masks_echo](../.project-memory/test-evidence/20261231T214411229408Z-ccba9d49/RESULT.json), [preservation](../.project-memory/test-evidence/20261231T214434291990Z-7e4142da/RESULT.json) |
+| REQ-027 | Current confirmed source documents take precedence. Existing manual notes remain available as saved documents. | [test_control_center_and_sync_share_scoped_services](../.project-memory/test-evidence/20261231T214411229408Z-ccba9d49/RESULT.json), [preservation](../.project-memory/test-evidence/20261231T214434291990Z-7e4142da/RESULT.json), [browser](../.project-memory/test-evidence/20261231T214420639435Z-0f90dc83/RESULT.json) |
+| REQ-029 | Implementation progress and development history are included by the real source catalogue. | [test_catalogue_history_links_and_development_evidence](../.project-memory/test-evidence/20261231T214411229408Z-ccba9d49/RESULT.json), [preservation](../.project-memory/test-evidence/20261231T214434291990Z-7e4142da/RESULT.json) |
+| REQ-030 | Imported task state and dependency data are displayed as sourced observations alongside native task state. | [test_dry_run_adopts_manual_data_and_keeps_source_claims_separate](../.project-memory/test-evidence/20261231T214411229408Z-ccba9d49/RESULT.json), [browser](../.project-memory/test-evidence/20261231T214420639435Z-0f90dc83/RESULT.json) |
+| REQ-032 | Imported run metadata is observed and leaves native acceptance unchanged. | [test_catalogue_history_links_and_development_evidence](../.project-memory/test-evidence/20261231T214411229408Z-ccba9d49/RESULT.json) |
+| REQ-033 | Root next actions and handoff documents and recovery records are covered by the real memory-tree rehearsal. | [test_catalogue_history_links_and_development_evidence](../.project-memory/test-evidence/20261231T214411229408Z-ccba9d49/RESULT.json), [preservation](../.project-memory/test-evidence/20261231T214434291990Z-7e4142da/RESULT.json) |
+| REQ-038 | Version conflicts and stale previews are surfaced. The overview and current-state views identify their source. | [test_stale_preview_local_edits_and_injected_failure](../.project-memory/test-evidence/20261231T214411229408Z-ccba9d49/RESULT.json), [browser](../.project-memory/test-evidence/20261231T214420639435Z-0f90dc83/RESULT.json) |
+| REQ-069 | Old evidence cannot accept an amended requirement. A fresh run can reaffirm the task. | [test_new_requirement_revision_needs_current_evidence_and_masks_echo](../.project-memory/test-evidence/20261231T214411229408Z-ccba9d49/RESULT.json) |
+| REQ-074 | Attached records produce events with the logical session ID. Verification records inherit the task session. | [test_measured_adapter_and_logical_session_history](../.project-memory/test-evidence/20261231T214411229408Z-ccba9d49/RESULT.json) |
+| REQ-087 | Product recovery distinguishes active, expired and legacy unconfirmed work. | [test_native_lease_identifies_running_expired_and_legacy_operations](../.project-memory/test-evidence/20261231T214411229408Z-ccba9d49/RESULT.json) |
+| REQ-089 | Reconciliation actions use expired or unconfirmed operation states. A current lease drives active state. | [test_native_lease_identifies_running_expired_and_legacy_operations](../.project-memory/test-evidence/20261231T214411229408Z-ccba9d49/RESULT.json) |
+| REQ-096 | A duplicate import returns the original archive timestamp and fingerprint. | [test_archive_streams_large_input_and_preserves_bytes](../.project-memory/test-evidence/20261231T214411229408Z-ccba9d49/RESULT.json) |
+| REQ-111 | Evidence persists the sampled requirement revisions and rejects stale acceptance. | [test_new_requirement_revision_needs_current_evidence_and_masks_echo](../.project-memory/test-evidence/20261231T214411229408Z-ccba9d49/RESULT.json) |
+| REQ-112 | An incomplete run remains visible after more than 100 later completed runs. | [test_trusted_commands_record_pass_failure_timeout_and_acceptance](../.project-memory/test-evidence/20261231T214411229408Z-ccba9d49/RESULT.json) |
+| REQ-113 | Verification coverage reports actual native acceptance and reopened amended requirements. | [test_new_requirement_revision_needs_current_evidence_and_masks_echo](../.project-memory/test-evidence/20261231T214411229408Z-ccba9d49/RESULT.json) |
+| REQ-126 | POSIX descriptor-relative input rejects a directory that changes to a symlink before open. | [test_input_rejects_path_component_replaced_between_check_and_open](../.project-memory/test-evidence/20261231T214411229408Z-ccba9d49/RESULT.json) |
+| REQ-128 | Request bodies, source scan limits and primary requirement and task response pages have explicit bounds. | [test_api_shares_state_and_retains_local_boundaries](../.project-memory/test-evidence/20261231T214411229408Z-ccba9d49/RESULT.json), [test_control_center_and_sync_share_scoped_services](../.project-memory/test-evidence/20261231T214411229408Z-ccba9d49/RESULT.json), [test_project_limits_and_source_names_with_hash_characters](../.project-memory/test-evidence/20261231T214411229408Z-ccba9d49/RESULT.json) |
+| REQ-129 | A recognized credential value is absent from both the saved command and its echoed output. | [test_new_requirement_revision_needs_current_evidence_and_masks_echo](../.project-memory/test-evidence/20261231T214411229408Z-ccba9d49/RESULT.json) |
+| REQ-133 | Rejected requests emit rate-limited audit warnings without including the supplied credential. | [test_api_shares_state_and_retains_local_boundaries](../.project-memory/test-evidence/20261231T214411229408Z-ccba9d49/RESULT.json) |
+| REQ-137 | A package with valid digests and a missing task dependency fails before the restored project appears. | [test_semantically_inconsistent_backup_rolls_back_before_publication](../.project-memory/test-evidence/20261231T214411229408Z-ccba9d49/RESULT.json) |
+| REQ-157 | The installed control center renders live API data and verifies safe memory inspection in WebKit. | [test_control_center_and_sync_share_scoped_services](../.project-memory/test-evidence/20261231T214411229408Z-ccba9d49/RESULT.json), [browser](../.project-memory/test-evidence/20261231T214420639435Z-0f90dc83/RESULT.json) |
+| REQ-158 | WebKit exercises the portfolio, switching projects and registration. | [test_control_center_and_sync_share_scoped_services](../.project-memory/test-evidence/20261231T214411229408Z-ccba9d49/RESULT.json), [browser](../.project-memory/test-evidence/20261231T214420639435Z-0f90dc83/RESULT.json) |
+| REQ-159 | Coverage, source claims, task links and evidence references have separate table columns and detail views. | [test_control_center_and_sync_share_scoped_services](../.project-memory/test-evidence/20261231T214411229408Z-ccba9d49/RESULT.json), [browser](../.project-memory/test-evidence/20261231T214420639435Z-0f90dc83/RESULT.json), [preservation](../.project-memory/test-evidence/20261231T214434291990Z-7e4142da/RESULT.json) |
+| REQ-160 | Task queue displays source status, dependency IDs and native eligibility in a filterable table. | [test_control_center_and_sync_share_scoped_services](../.project-memory/test-evidence/20261231T214411229408Z-ccba9d49/RESULT.json), [browser](../.project-memory/test-evidence/20261231T214420639435Z-0f90dc83/RESULT.json) |
+| REQ-163 | The installed browser tests session and checkpoint panels populated with real records. | [test_catalogue_history_links_and_development_evidence](../.project-memory/test-evidence/20261231T214411229408Z-ccba9d49/RESULT.json), [browser](../.project-memory/test-evidence/20261231T214420639435Z-0f90dc83/RESULT.json) |
+| REQ-164 | Dashboard recovery consumes separate active, expired and unconfirmed operation lists. | [test_native_lease_identifies_running_expired_and_legacy_operations](../.project-memory/test-evidence/20261231T214411229408Z-ccba9d49/RESULT.json), [browser](../.project-memory/test-evidence/20261231T214420639435Z-0f90dc83/RESULT.json) |
+| REQ-165 | Native verification details and imported evidence are distinct. Captured credential values are redacted. | [test_new_requirement_revision_needs_current_evidence_and_masks_echo](../.project-memory/test-evidence/20261231T214411229408Z-ccba9d49/RESULT.json), [browser](../.project-memory/test-evidence/20261231T214420639435Z-0f90dc83/RESULT.json) |
+| REQ-182 | Clock-controlled expiry, injected batch interruption and concurrent checkpoints have distinct regressions. | [test_native_lease_identifies_running_expired_and_legacy_operations](../.project-memory/test-evidence/20261231T214411229408Z-ccba9d49/RESULT.json), [test_development_batch_reconciliation_and_concurrent_checkpoint](../.project-memory/test-evidence/20261231T214411229408Z-ccba9d49/RESULT.json) |
+| REQ-184 | Negative path replacement and local authentication tests exercise the discovered boundaries. | [test_input_rejects_path_component_replaced_between_check_and_open](../.project-memory/test-evidence/20261231T214411229408Z-ccba9d49/RESULT.json), [test_api_shares_state_and_retains_local_boundaries](../.project-memory/test-evidence/20261231T214411229408Z-ccba9d49/RESULT.json) |
+| REQ-200 | The original report is preserved. This independent report records each baseline observation and its specific closure evidence. | [audit_reconciliation](../.project-memory/test-evidence/20261231T214556838922Z-6a9f4381/RESULT.json) |

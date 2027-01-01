@@ -46,7 +46,8 @@ class Archives:
                 project_id = require_project(db, selector)["id"]
                 existing = original_by_digest(db, project_id, "archive", digest)
                 if existing:
-                    return get_record(db, project_id, "archive", existing["id"])["metadata"] | {"duplicate": True}
+                    record = get_record(db, project_id, "archive", existing["id"])
+                    return record["metadata"] | {"created_at": record["created_at"], "duplicate": True}
                 archive_id = identifier()
                 rowid = create_original(db, project_id, "archive", archive_id, path.name, digest, size)
                 count = 0

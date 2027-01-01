@@ -98,7 +98,7 @@ final class DashboardSmoke: NSObject, WKNavigationDelegate {
                     await wait(() => panelHas("Memory synchronized"));
                     document.querySelector('[data-view="overview"]').click();
                     await wait(() => panelHas("Imported in WebKit"));
-                    return "WebKit verified authentication, project switching, empty state, record search, context, requirements, tasks, sessions, recovery, verification resource settings, project registration, safe Markdown and memory preview/apply.";
+                    return "WebKit verified authentication, project switching, empty state, record search, context, requirements, tasks, sessions, recovery, verification, resource settings, project registration, safe Markdown and memory preview/apply.";
                     """,
                     arguments: ["token": ProcessInfo.processInfo.environment["PMCM_API_TOKEN"] ?? "",
                                 "registeredRoot": CommandLine.arguments[2]],

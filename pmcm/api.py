@@ -1,8 +1,11 @@
 """Loopback-only HTTP interface sharing the standalone application services."""
 
 import hmac
+import logging
 from pathlib import Path
 import re
+from threading import Lock
+import time
 from typing import Annotated, Literal
 
 from fastapi import APIRouter, Depends, FastAPI, Query, Request
@@ -54,6 +57,15 @@ class LocalBoundary:
     def __init__(self, app, token):
         self.app = app
         self.credential = ("Bearer " + token).encode("ascii")
+        self.audit_lock = Lock()
+        self.last_audit = {}
+
+    def audit_denial(self, reason):
+        with self.audit_lock:
+            now = time.monotonic()
+            if now - self.last_audit.get(reason, -60) >= 30:
+                self.last_audit[reason] = now
+                logging.getLogger("pmcm.security").warning("Rejected local API request: %s", reason)
 
     async def __call__(self, scope, receive, send):
         if scope["type"] != "http":
@@ -69,11 +81,13 @@ class LocalBoundary:
         host = headers.get("host", "")
         origin = headers.get("origin")
         if not LOCAL_HOST.fullmatch(host) or (origin and origin != f"http://{host}"):
+            self.audit_denial("origin_or_host")
             await error(403, "local_only", "Use the local PMCM address.")(scope, receive, private_send)
             return
         if scope["path"].startswith("/api/"):
             credential = headers.get("authorization", "").encode("latin-1")
             if not hmac.compare_digest(credential, self.credential):
+                self.audit_denial("authentication")
                 await error(401, "unauthorized", "Enter a valid local access token.",
                             {"WWW-Authenticate": "Bearer"})(scope, receive, private_send)
                 return
@@ -260,12 +274,14 @@ def create_app(store, token):
         return requirements.import_source(project, data.path)
 
     @api.get(base + "/requirements/coverage")
-    def requirement_coverage(project: str):
-        return requirements.coverage(project)
+    def requirement_coverage(project: str, limit: Annotated[int, Query(ge=1, le=1000)] = 1000,
+                             offset: Annotated[int, Query(ge=0, le=10000000)] = 0):
+        return requirements.coverage(project, limit=limit, offset=offset)
 
     @api.get(base + "/tasks")
-    def task_list(project: str):
-        return tasks.list(project)
+    def task_list(project: str, limit: Annotated[int, Query(ge=1, le=1000)] = 1000,
+                  offset: Annotated[int, Query(ge=0, le=10000000)] = 0):
+        return tasks.list(project, limit=limit, offset=offset)
 
     @api.post(base + "/tasks", status_code=201)
     def task_create(project: str, data: TaskInput):

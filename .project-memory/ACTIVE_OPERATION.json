@@ -1,81 +1,132 @@
 {
   "schema_version": 1,
-  "operation_id": "OP-9d014ffe4807",
-  "task_id": "P11-04",
+  "operation_id": "OP-eacba98fd3bb",
+  "task_id": "P11-05",
   "status": "COMPLETED",
-  "started_at": "2026-12-31T21:29:51.384694+00:00",
-  "intended_action": "Project Control Center",
+  "started_at": "2026-12-31T21:38:03.250155+00:00",
+  "intended_action": "Independent re-audit and 0.1.1 release",
   "requirement_ids": [
-    "REQ-147",
-    "REQ-148",
-    "REQ-149",
-    "REQ-150",
-    "REQ-151",
-    "REQ-152",
-    "REQ-153",
-    "REQ-154",
-    "REQ-155",
-    "REQ-156",
-    "REQ-157",
-    "REQ-158",
-    "REQ-159",
-    "REQ-160",
-    "REQ-161",
-    "REQ-162",
-    "REQ-163",
-    "REQ-164",
-    "REQ-165",
-    "REQ-166",
-    "REQ-167"
+    "REQ-175",
+    "REQ-176",
+    "REQ-177",
+    "REQ-178",
+    "REQ-179",
+    "REQ-180",
+    "REQ-181",
+    "REQ-182",
+    "REQ-183",
+    "REQ-184",
+    "REQ-185",
+    "REQ-186",
+    "REQ-187",
+    "REQ-188",
+    "REQ-189",
+    "REQ-190",
+    "REQ-191",
+    "REQ-192",
+    "REQ-193",
+    "REQ-194",
+    "REQ-195",
+    "REQ-196",
+    "REQ-197",
+    "REQ-198",
+    "REQ-199",
+    "REQ-200"
   ],
   "lease": {
     "owner": "phase11-codex",
-    "heartbeat_at": "2026-12-31T21:29:51.384929+00:00",
-    "expires_at": "2026-12-31T21:44:51.384929+00:00"
+    "heartbeat_at": "2027-01-01T09:56:12.472137+00:00",
+    "expires_at": "2027-01-01T10:11:12.472137+00:00"
   },
   "expected_modified_files": [
-    "pmcm/web",
-    "pmcm/api.py",
-    "pmcm/control.py",
-    "tests/dashboard_smoke.swift"
+    "README.md",
+    "docs",
+    "pyproject.toml",
+    "pmcm/__init__.py",
+    ".project-memory/PHASE_1_1_AUDIT.json"
   ],
   "verification_commands": [
-    "P11-04-interfaces and P11-04-browser"
+    "P11-05-offline install, regression, installed browser, source preservation and audit consistency"
   ],
-  "recovery_instructions": "Build the multi-project control center, source sync UI, safe Markdown, structured views and real browser coverage.",
-  "completed_at": "2026-12-31T21:37:55.591488+00:00",
+  "recovery_instructions": "Finish targeted audit closures, then build 0.1.1 and verify on both clean offline macOS runtimes. Publish audit and handoff.",
+  "completed_at": "2027-01-01T09:56:12.563101+00:00",
   "actual_modified_files": [
     ".project-memory/ACTIVE_OPERATION.json",
     ".project-memory/DEVELOPMENT_EVENTS.jsonl",
     ".project-memory/NEXT_ACTIONS.md",
     ".project-memory/PENDING_TASKS.md",
+    ".project-memory/PHASE_1_1_AUDIT.json",
     ".project-memory/RECOVERY_STATE.json",
     ".project-memory/SESSION_HANDOFF.md",
     ".project-memory/TASK_QUEUE.json",
+    "README.md",
+    "docs/architecture.md",
+    "docs/phase-1-1-audit.md",
+    "docs/recovery.md",
+    "docs/security.md",
+    "docs/upgrade-0.1.1.md",
+    "docs/usage.md",
+    "pmcm/__init__.py",
     "pmcm/api.py",
-    "pmcm/control.py",
+    "pmcm/archives.py",
+    "pmcm/cli.py",
+    "pmcm/memory_sync.py",
     "pmcm/requirements.py",
+    "pmcm/tasks.py",
     "pmcm/web/app.js",
-    "pmcm/web/index.html",
-    "pmcm/web/style.css",
-    "tests/dashboard_browser.py",
+    "pyproject.toml",
+    "tests/check_live_upgrade.py",
     "tests/dashboard_smoke.swift",
-    "tests/test_interfaces.py"
+    "tests/test_interfaces.py",
+    "tests/test_memory_sync.py",
+    "tests/test_records.py",
+    "tests/test_recovery.py",
+    "tests/test_workflow.py"
   ],
   "outcome": "VERIFIED",
   "verification_evidence": [
     {
-      "label": "P11-04-interfaces",
-      "run_id": "20261231T213700040186Z-8518f054",
-      "result": ".project-memory/test-evidence/20261231T213700040186Z-8518f054/RESULT.json"
+      "label": "P11-05-wheel",
+      "run_id": "20261231T214355725875Z-8e270f16",
+      "result": ".project-memory/test-evidence/20261231T214355725875Z-8e270f16/RESULT.json"
     },
     {
-      "label": "P11-04-browser",
-      "run_id": "20261231T213701989438Z-25f8d31c",
-      "result": ".project-memory/test-evidence/20261231T213701989438Z-25f8d31c/RESULT.json"
+      "label": "P11-05-install-py312",
+      "run_id": "20261231T214356724061Z-7aaec04f",
+      "result": ".project-memory/test-evidence/20261231T214356724061Z-7aaec04f/RESULT.json"
+    },
+    {
+      "label": "P11-05-install-py314",
+      "run_id": "20261231T214408415138Z-1050a3d9",
+      "result": ".project-memory/test-evidence/20261231T214408415138Z-1050a3d9/RESULT.json"
+    },
+    {
+      "label": "P11-05-regression-py312",
+      "run_id": "20261231T214359715693Z-5fe155c4",
+      "result": ".project-memory/test-evidence/20261231T214359715693Z-5fe155c4/RESULT.json"
+    },
+    {
+      "label": "P11-05-regression-py314",
+      "run_id": "20261231T214411229408Z-ccba9d49",
+      "result": ".project-memory/test-evidence/20261231T214411229408Z-ccba9d49/RESULT.json"
+    },
+    {
+      "label": "P11-05-browser",
+      "run_id": "20261231T214420639435Z-0f90dc83",
+      "result": ".project-memory/test-evidence/20261231T214420639435Z-0f90dc83/RESULT.json"
+    },
+    {
+      "label": "P11-05-preservation",
+      "run_id": "20261231T214434291990Z-7e4142da",
+      "result": ".project-memory/test-evidence/20261231T214434291990Z-7e4142da/RESULT.json"
+    },
+    {
+      "label": "P11-05-audit",
+      "run_id": "20261231T214556838922Z-6a9f4381",
+      "result": ".project-memory/test-evidence/20261231T214556838922Z-6a9f4381/RESULT.json"
     }
   ],
   "remaining_work": [
-    "P11-05 is eligible. Close audit items against targeted tests, update release documentation, build and exercise 0.1.1 offline, and record the final handoff."
+    "Phase 1.1 complete. On “Devam et”, run the AGENTS.md bootstrap and consult docs/phase-1-1-audit.md."
   ]
 }

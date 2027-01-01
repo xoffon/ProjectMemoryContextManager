@@ -73,6 +73,8 @@ class WorkflowTest(StoreFixture):
         old = sessions.start("Demo")
         note = Records(self.store).put("Demo", "note", "Needle session", "needle",
                                        session_id=old["id"])
+        self.assertTrue(any(event["payload"].get("session_id") == old["id"] and event["payload"].get("id") == note["id"]
+                            for event in Records(self.store).events("Demo")))
         self.assertEqual(Records(self.store).search("Demo", "needle", session_id=old["id"])[0]["id"],
                          note["id"])
         self.assertEqual(sessions.continue_session("Demo", old["id"])["session"]["id"], old["id"])

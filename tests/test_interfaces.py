@@ -46,6 +46,12 @@ class InterfaceTest(StoreFixture):
     def test_api_shares_state_and_retains_local_boundaries(self):
         self.assertEqual(self.http.get("/api/v1/projects").status_code, 401)
         self.assertEqual(self.http.get("/api/v1/projects", headers={"Authorization": "Bearer wrong"}).status_code, 401)
+        isolated = TestClient(create_app(self.store, TOKEN), base_url="http://127.0.0.1")
+        self.addCleanup(isolated.close)
+        with self.assertLogs("pmcm.security", level="WARNING") as audit:
+            self.assertEqual(isolated.get("/api/v1/projects",
+                                          headers={"Authorization": "Bearer hidden-marker"}).status_code, 401)
+        self.assertNotIn("hidden-marker", "\n".join(audit.output))
         self.assertEqual(self.http.get("/api/v1/projects", headers=self.auth | {"host": "example.invalid"}).status_code, 403)
         self.assertEqual(self.http.get("/api/v1/projects", headers=self.auth | {"origin": "https://example.invalid"}).status_code, 403)
         self.assertEqual(self.http.get("/api/v1/openapi.json", headers=self.auth).status_code, 200)
@@ -91,6 +97,8 @@ class InterfaceTest(StoreFixture):
         self.assertTrue(applied.json()["applied"], applied.text)
         overview = self.http.get(self.prefix + "/overview", headers=self.auth).json()
         self.assertIn("Source overview.", overview["overview"]["current"]["body"])
+        self.assertEqual(self.http.get(self.prefix + "/tasks?limit=1001", headers=self.auth).status_code, 422)
+        self.assertEqual(self.http.get(self.prefix + "/requirements/coverage?limit=1001", headers=self.auth).status_code, 422)
         self.assertIn("source_sha256", self.http.get(self.prefix + "/memory/sync_entry/"
                       + overview["overview"]["current"]["id"], headers=self.auth).json()["metadata"])
 

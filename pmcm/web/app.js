@@ -422,6 +422,9 @@ const views = {
     const result = section("Requirements coverage");
     result.append(tiles({Verified: data.counts.verified, Open: data.counts.open, Blocked: data.counts.blocked}),
                   properties({"Source-reported status": totals(data.source_counts)}));
+    if (data.total_requirements > data.requirements.length) {
+      result.append(paragraph("Showing the first " + data.requirements.length + " requirement records. Coverage includes all requirements."));
+    }
     const inspector = cardDetails();
     result.append(browse(data.requirements, {
       label: "requirements", state: item => item.coverage, search: item => item.id + " " + item.body,

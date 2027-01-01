@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pmcm"
-version = "0.1.0"
+version = "0.1.1"
 description = "Local project memory, context and recovery"
 requires-python = ">=3.12"
 dependencies = ["typer==0.35.0", "fastapi==0.170.9", "uvicorn==0.58.0"]

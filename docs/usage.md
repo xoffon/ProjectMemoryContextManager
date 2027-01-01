@@ -50,3 +50,9 @@ curl -fsS -H "Authorization: Bearer $PMCM_API_TOKEN" http://127.0.0.1:8765/api/v
 ```
 
 Project-scoped routes use `/api/v1/projects/{project}`. The project identifier is required even when the registry contains one project. Error responses use an `error` object containing `code` and `message`. The API exposes evidence for inspection. Trusted command execution is available through the local CLI.
+
+## Project Control Center
+
+The All projects view shows current native requirement coverage and task status across registered projects. Select a project to inspect Git, requirements and evidence, task dependencies, searchable memory, context capacity, recovery and resource use. The Requirements and Task queue views can filter and sort their records. API task and coverage lists accept `limit` and `offset`; the coverage totals include every requirement.
+
+Use the [upgrade and synchronization guide](upgrade-0.1.1.md) to register projects and import existing memory safely. Source status and dates travel with imported observations. Review the native coverage totals to assess evidence accepted in PMCM.

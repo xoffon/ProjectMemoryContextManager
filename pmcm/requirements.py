@@ -121,12 +121,12 @@ class Requirements:
         with self.store.transaction() as db:
             return record_history(db, require_project(db, selector)["id"], "requirement", req_id)
 
-    def coverage(self, selector):
+    def coverage(self, selector, *, limit=None, offset=0):
         with self.store.transaction() as db:
-            return coverage(db, require_project(db, selector)["id"])
+            return coverage(db, require_project(db, selector)["id"], limit=limit, offset=offset)
 
 
-def coverage(db, project_id, *, include_details=True):
+def coverage(db, project_id, *, include_details=True, limit=None, offset=0):
     from .tasks import accepted_requirement
 
     requirements = {row["id"]: record_view(row) | {"tasks": []} for row in db.execute(
@@ -173,5 +173,6 @@ def coverage(db, project_id, *, include_details=True):
         req["source_tasks"] = source_tasks.get(req["id"], [])
         if req["imported_claim"]:
             source_counts[req["imported_claim"]["metadata"].get("status", "UNKNOWN")] += 1
-    return {"counts": counts, "source_counts": dict(source_counts),
-            "requirements": list(requirements.values()) if include_details else []}
+    page = list(requirements.values())[offset:offset + limit if limit is not None else None] if include_details else []
+    return {"counts": counts, "source_counts": dict(source_counts), "requirements": page,
+            "total_requirements": len(requirements)}

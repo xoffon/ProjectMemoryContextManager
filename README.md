@@ -1,6 +1,6 @@
 # Project Memory & Context Manager
 
-PMCM keeps project requirements, decisions, evidence, tasks and continuation context in a local SQLite database. It works without a model, agent or cloud account.
+PMCM 0.1.1 keeps project requirements, decisions, evidence, tasks and continuation context in a local SQLite database. It works without a model, agent or cloud account.
 
 ## Install
 
@@ -32,6 +32,8 @@ Register a directory you are authorized to use and start the loopback dashboard.
 
 Open [the local dashboard](http://127.0.0.1:8765) and enter the token printed at startup. To supply a token, set `PMCM_API_TOKEN` to a locally generated 32–256 character ASCII URL-safe secret before starting the server.
 
+- [Update to 0.1.1 and synchronize existing memory](docs/upgrade-0.1.1.md)
+- [Phase 1.1 independent audit](docs/phase-1-1-audit.md)
 - [CLI and REST API](docs/usage.md)
 - [Architecture, storage and extension interfaces](docs/architecture.md)
 - [Security and trust model](docs/security.md)

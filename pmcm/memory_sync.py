@@ -9,12 +9,12 @@ import os
 
 from .errors import Conflict, IntegrityError, LimitExceeded, PMCMError
 from .imports import get_original, open_input, open_regular, original_by_digest
-from .projects import require_project
+from .projects import Projects, require_project
 from .records import MAX_BODY, put_record, record_digest, record_view
 from .requirements import MAX_SOURCE, parse_requirements
 from .security import excluded, redact, safe_command
 from .store import append_event
-from .util import identifier, json_text, scoped_path, sha256, timestamp
+from .util import identifier, integer, json_text, scoped_path, sha256, text, timestamp
 
 FOLDER = ".project-memory"
 MAX_FILE = 8 * 1024 * 1024
@@ -47,6 +47,7 @@ class Source:
 class Entry:
     key: str
     source: str
+    filename: str
     kind: str
     title: str
     body: str
@@ -110,11 +111,11 @@ def source_files(root):
         yield supervisor
 
 
-def load_sources(root):
+def load_sources(root, limits):
     sources, skipped = {}, []
     total = 0
     for index, path in enumerate(source_files(root), 1):
-        if index > MAX_FILES:
+        if index > limits.get("max_files", MAX_FILES):
             raise LimitExceeded("Project memory exceeds the synchronization file count limit.")
         relative = path.relative_to(root).as_posix()
         if path.is_symlink() or path.is_junction():
@@ -122,7 +123,7 @@ def load_sources(root):
             continue
         try:
             with open_input(scoped_path(root, relative), MAX_FILE) as (_, stream, size):
-                if total + size > MAX_TOTAL:
+                if total + size > limits.get("max_total_bytes", MAX_TOTAL):
                     raise LimitExceeded("Project memory exceeds the synchronization size limit.")
                 before = os.fstat(stream.fileno())
                 data = stream.read(size + 1)
@@ -179,7 +180,17 @@ def safe_fields(value):
 
 def entry(source, kind, title, body, data=None, *, part=""):
     key = f"{source.path}#{part}" if part else source.path
-    return Entry(key, key, kind, bounded_text(title, 512), bounded_text(body), data or {})
+    return Entry(key, key, source.path, kind, bounded_text(title, 512), bounded_text(body), data or {})
+
+
+def validate_claim(item, *, list_fields):
+    if "status" in item:
+        text(item["status"], "Source status", 64)
+    for key in list_fields:
+        if key in item and (not isinstance(item[key], list) or not all(isinstance(val, str) for val in item[key])):
+            raise IntegrityError(f"Source {key} must be a list of strings.")
+    if "verification_evidence" in item and not isinstance(item["verification_evidence"], list):
+        raise IntegrityError("Source verification evidence must be a list.")
 
 
 def matrix_entries(source, baseline, requirement_ids):
@@ -197,6 +208,7 @@ def matrix_entries(source, baseline, requirement_ids):
         if req_id in seen or req_id not in requirement_ids:
             raise IntegrityError("The requirements matrix contains a duplicate or missing baseline ID.")
         seen.add(req_id)
+        validate_claim(item, list_fields=("task_ids", "acceptance_criteria", "implementation_files"))
         data = safe_fields(subset(item, ("requirement_id", "task_ids", "source_line",
                                                     "status", "acceptance_criteria", "implementation_files")))
         data["evidence_count"] = len(item.get("verification_evidence", []))
@@ -214,6 +226,9 @@ def queue_entries(source):
                 or not 0 < len(item["task_id"]) <= 128 or item["task_id"] in seen):
             raise IntegrityError("A source task ID is missing, invalid or repeated.")
         seen.add(item["task_id"])
+        validate_claim(item, list_fields=("dependencies", "requirement_ids", "acceptance_criteria", "implementation_files"))
+        if "priority" in item:
+            integer(item["priority"], "Source task priority", 0, 10_000)
         data = safe_fields(subset(item, ("task_id", "status", "priority", "dependencies", "requirement_ids",
                                                     "acceptance_criteria", "implementation_files", "stage")))
         data["evidence_count"] = len(item.get("verification_evidence", []))
@@ -321,8 +336,8 @@ def source_lock(root):
         os.close(fd)
 
 
-def catalog(root):
-    sources, skipped = load_sources(root)
+def catalog(root, limits):
+    sources, skipped = load_sources(root, limits)
     baseline = sources.get(f"{FOLDER}/MASTER_REQUIREMENTS.md")
     requirements = []
     if baseline:
@@ -404,17 +419,24 @@ class MemorySync:
     def __init__(self, store):
         self.store = store
 
+    def configure(self, selector, *, max_files=MAX_FILES, max_total_mib=96):
+        limits = {"max_files": integer(max_files, "Memory source limit", 1, MAX_FILES),
+                  "max_total_bytes": integer(max_total_mib, "Memory MiB limit", 1, 96) * 1048576}
+        Projects(self.store).configure(selector, "memory", limits)
+        return limits
+
     def run(self, selector, *, dry_run=True, expected=None):
         with self.store.transaction() as db:
             project = require_project(db, selector)
         root = Path(project["root"])
+        limits = project["settings"].get("memory", {})
         with source_lock(root):
-            sources, skipped, baseline, requirements, entries = catalog(root)
+            sources, skipped, baseline, requirements, entries = catalog(root, limits)
         project_id = project["id"]
         with self.store.transaction(write=not dry_run) as db:
             project = require_project(db, project_id)
-            if project["root"] != str(root):
-                raise Conflict("The project root changed during synchronization.")
+            if project["root"] != str(root) or project["settings"].get("memory", {}) != limits:
+                raise Conflict("The project root or memory limits changed during synchronization.")
             ledgers = {row["id"]: record_view(row) for row in db.execute(
                 "SELECT * FROM records WHERE project_id=? AND kind='sync_entry'", (project_id,)
             )}
@@ -449,7 +471,7 @@ class MemorySync:
             report = {"dry_run": dry_run, "project_id": project_id, "fingerprint": signature,
                       "files": len(sources), "counts": dict(counts), "skipped": skipped,
                       "conflicts": conflicts, "missing_sources": sorted({record["source"] for record in missing}),
-                      "changed_sources": sorted({item.source.split("#", 1)[0] for item, _, action, _, _, _ in planned
+                      "changed_sources": sorted({item.filename for item, _, action, _, _, _ in planned
                                                  if action in {"create", "update", "adopt"}}),
                       "source_claims_are_verified": False, "applied": False}
             if dry_run:
@@ -485,7 +507,7 @@ class MemorySync:
                 target = put_record(db, project_id, item.kind, item.title, item.body, record_id=item.id,
                                     metadata=item.data | {"origin": "project_memory", "observed_only": True},
                                     source=item.source, audit=False)
-            file = sources[item.source.split("#", 1)[0]]
+            file = sources[item.filename]
             provenance = {"kind": item.kind, "target_id": target["id"], "target_sha256": record_digest(target),
                           "item_sha256": item.signature, "source_sha256": file.digest, "owned": owned,
                           "missing": False, "origin": "project_memory"}

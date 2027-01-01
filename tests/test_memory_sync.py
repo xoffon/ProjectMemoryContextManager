@@ -3,7 +3,7 @@ import json
 from concurrent.futures import ThreadPoolExecutor
 from unittest.mock import patch
 
-from pmcm.errors import Conflict, IntegrityError
+from pmcm.errors import Conflict, IntegrityError, LimitExceeded, PMCMError
 from pmcm.memory_sync import MemorySync, observations
 from pmcm.projects import Projects
 from pmcm.records import Records
@@ -121,6 +121,22 @@ class SyncTest(StoreFixture):
         self.assertIn(".project-memory/sessions/saved.json", updated["missing_sources"])
         self.assertEqual(len(self.records.list("Source project", "source_session")), 2)
         self.assertEqual(len(self.current("source_session")), 1)
+
+    def test_project_limits_and_source_names_with_hash_characters(self):
+        (self.memory / "note#example.md").write_text("# Reference\n\nA project note.")
+        self.sync.configure("Source project", max_files=1)
+        with self.assertRaises(LimitExceeded):
+            self.sync.run("Source project")
+        other = self.root / "second"
+        other.mkdir()
+        self.assertNotIn("memory", Projects(self.store).add("Second", other)["settings"])
+        self.sync.configure("Source project", max_files=1200)
+        self.assertTrue(self.sync.run("Source project", dry_run=False)["applied"])
+        self.assertTrue(self.records.search("Source project", "reference"))
+        self.matrix.write_text(json.dumps({"source_sha256": hashlib.sha256(self.baseline.read_bytes()).hexdigest(),
+            "requirements": [{"requirement_id": "REQ-001", "status": ["malformed"]}]}))
+        with self.assertRaisesRegex(PMCMError, "Source status"):
+            self.sync.run("Source project")
 
     def test_completes_concurrent_sync_and_rejects_invalid_fingerprint(self):
         with ThreadPoolExecutor(max_workers=2) as worker:
