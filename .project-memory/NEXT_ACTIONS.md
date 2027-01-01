@@ -1,3 +1,3 @@
 # Next Actions
 
-P21-04. Add OpenCode telemetry and continuation to the existing Project Control Center and verify a real browser.
+P21-05. Verify the installed runtime across restart, provider failure, model switch and compaction. Measure a matched local Qwen4 workload.

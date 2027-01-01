@@ -8,6 +8,7 @@ let token = "";
 let view = "portfolio";
 let registry = [];
 let rendering = 0;
+let openCodeRefresh;
 
 function el(type, text, css) {
   const node = document.createElement(type);
@@ -417,6 +418,57 @@ const views = {
     return result;
   },
 
+  async opencode(base) {
+    const data = await request(base + "/integrations/opencode");
+    const result = section("OpenCode");
+    const current = data.latest;
+    const capacity = data.context?.capacity;
+    const number = value => value == null ? "Unavailable" : new Intl.NumberFormat().format(value);
+    result.append(tiles({"Connection": status(data.connection), "Observed input": number(data.usage.input),
+      "Observed output": number(data.usage.output), "Measured savings": number(data.measured_savings)}));
+    result.append(properties({
+      Project: projectPicker.selectedOptions[0]?.text,
+      "Adapter version": data.client,
+      "Last bridge contact": formatDate(data.last_seen),
+      "Most recent session": current?.id,
+      "Session activity": status(current?.activity),
+      "Reported model": current?.model,
+      "Eligible task": data.task?.title,
+      "Last accepted task": data.verified_task?.title,
+      "Latest checkpoint": data.checkpoint,
+      "Token source": data.usage_source === "provider_reported" ? "Provider-reported generation steps" : "Unavailable",
+    }));
+    result.append(el("h3", "Context"));
+    if (capacity?.window) {
+      const meter = el("meter");
+      meter.max = capacity.window;
+      meter.value = Math.min(capacity.window, capacity.existing + (data.context.estimated_tokens || 0));
+      meter.setAttribute("aria-label", "Estimated OpenCode context usage");
+      result.append(meter, properties({
+        "Context window": number(capacity.window), "Output reserve": number(capacity.reserved_output),
+        "Request context estimate": number(capacity.existing), "Inserted context estimate": number(data.context.estimated_tokens),
+        "Capacity source": status(capacity.capacity_source), "Estimate method": "UTF-8 bytes",
+        "Observed": formatDate(data.context.observed_at),
+      }));
+    } else result.append(paragraph("No context sample recorded."));
+    result.append(el("h3", "Recovery and next actions"));
+    const actions = el("ul");
+    for (const action of data.next_actions) actions.append(el("li", action));
+    if (data.blocked.length) actions.append(el("li", "Review blocked tasks: " + data.blocked.join(", ")));
+    if (current?.activity === "unconfirmed") actions.append(el("li", "Confirm the previously running OpenCode session before resuming."));
+    if (!actions.children.length) actions.append(el("li", "No recovery action recorded."));
+    result.append(actions, el("h3", "Recent development events"), listTable(data.events, [
+      ["Observed", item => formatDate(item.observed_at)], ["Event", item => item.type],
+      ["Session", item => item.session], ["Detail", item => item.file || item.model
+        || (item.exit_code == null ? null : "Exit " + item.exit_code)],
+    ], "No OpenCode events recorded."));
+    result.append(el("h3", "Session history"), listTable(data.sessions, [
+      ["Session", item => item.id], ["Activity", item => status(item.activity)],
+      ["Reported model", item => item.model], ["Last observed", item => formatDate(item.last_seen)],
+    ], "No OpenCode sessions recorded."));
+    return result;
+  },
+
   async requirements(base) {
     const data = await request(base + "/requirements/coverage");
     const result = section("Requirements coverage");
@@ -700,6 +752,7 @@ function sourceHistory(result, title, entries) {
 }
 
 async function show() {
+  clearTimeout(openCodeRefresh);
   const at = ++rendering;
   notice();
   for (const nav of document.querySelectorAll("[data-view]")) {
@@ -716,7 +769,14 @@ async function show() {
   panel.replaceChildren(paragraph("Loading project data…"));
   try {
     const result = await views[view]("/projects/" + encodeURIComponent(id));
-    if (at === rendering) panel.replaceChildren(result);
+    if (at === rendering) {
+      panel.replaceChildren(result);
+      if (view === "opencode") {
+        openCodeRefresh = setTimeout(() => {
+          if (view === "opencode" && !byId("workspace").hidden) show();
+        }, 15000);
+      }
+    }
   } catch (error) {
     if (at === rendering) {
       const result = section("Unable to load");
@@ -745,6 +805,7 @@ login.addEventListener("submit", async event => {
 });
 
 byId("disconnect").addEventListener("click", () => {
+  clearTimeout(openCodeRefresh);
   ++rendering;
   token = "";
   registry = [];

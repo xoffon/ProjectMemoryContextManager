@@ -31,3 +31,5 @@ Architecture and 200 requirement acceptance criteria recorded. P1-01 is eligible
 - P21-02. Verified isolated bridge activation, revoked and cross-root access, deduplication, redaction, bounded context and automatic checkpoint.
 
 - P21-03. Installed OpenCode V2 dispatches bounded nonpersistent continuation context, deduplicates the same turn, executes scoped tools, records test exit and provider counters and keeps working after bridge disable.
+
+- P21-04. Real WebKit rendered OpenCode project, session, model, provider counters and context estimates while correctly showing unavailable measured savings.

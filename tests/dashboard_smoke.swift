@@ -71,6 +71,12 @@ final class DashboardSmoke: NSObject, WKNavigationDelegate {
                     await wait(() => panel.querySelector("tbody button"));
                     panel.querySelector("tbody button").click();
                     await wait(() => panel.querySelector(".details")?.textContent.includes("uniqueneedle"));
+                    document.querySelector('[data-view="opencode"]').click();
+                    await wait(() => panelHas("Provider-reported generation steps") && panelHas("fixture/tiny")
+                      && panelHas("ses_browser") && panelHas("350") && panelHas("Measured savings"));
+                    if (!panelHas("Unavailable") || !panel.querySelector("meter")) {
+                      throw new Error("OpenCode panel did not distinguish unknown savings from observed counts.");
+                    }
                     document.querySelector('[data-view="context"]').click();
                     await wait(() => panel.querySelector("meter"));
                     for (const [route, label] of [
@@ -98,7 +104,7 @@ final class DashboardSmoke: NSObject, WKNavigationDelegate {
                     await wait(() => panelHas("Memory synchronized"));
                     document.querySelector('[data-view="overview"]').click();
                     await wait(() => panelHas("Imported in WebKit"));
-                    return "WebKit verified authentication, project switching, empty state, record search, context, requirements, tasks, sessions, recovery, verification, resource settings, project registration, safe Markdown and memory preview/apply.";
+                    return "WebKit verified authentication, project switching, empty state, record search, context, requirements, tasks, sessions, recovery, verification, resource settings, project registration, safe Markdown, OpenCode telemetry and memory preview/apply.";
                     """,
                     arguments: ["token": ProcessInfo.processInfo.environment["PMCM_API_TOKEN"] ?? "",
                                 "registeredRoot": CommandLine.arguments[2]],

@@ -11,6 +11,10 @@ import time
 from urllib.error import URLError
 from urllib.request import urlopen
 
+from pmcm.opencode import CLIENT_VERSION, OpenCode
+from pmcm.projects import Projects
+from pmcm.store import Store
+
 
 def main():
     project = Path(__file__).resolve().parents[1]
@@ -49,6 +53,18 @@ def main():
         with socket.socket() as sock:
             sock.bind(("127.0.0.1", 0))
             port = sock.getsockname()[1]
+        database = Store(root / "state.sqlite3")
+        bridge = OpenCode(database)
+        bridge.enable("one", f"http://127.0.0.1:{port}")
+        pid = Projects(database).get("one")["id"]
+        secret = (root / "opencode-credentials" / (pid + ".token")).read_text().strip()
+        bridge.ingest(pid, str(root / "one"), CLIENT_VERSION, secret, [
+            {"id": "browser-connected", "type": "connected"},
+            {"id": "browser-running", "type": "session.execution.started", "session": "ses_browser", "model": "fixture/tiny"},
+            {"id": "browser-context", "type":"context.delivered", "session":"ses_browser", "estimated_tokens":50,
+             "capacity":{"window":8192,"existing":100,"reserved_output":1000,"capacity_source":"opencode_model"}},
+            {"id": "browser-usage", "type":"usage", "session":"ses_browser", "tokens":{"input":350,"output":20}},
+        ])
         environment = os.environ | {"PMCM_API_TOKEN": secrets.token_urlsafe(32)}
         process = subprocess.Popen(cli + ["dashboard", "--port", str(port)], env=environment, cwd=project)
         url = f"http://127.0.0.1:{port}/"

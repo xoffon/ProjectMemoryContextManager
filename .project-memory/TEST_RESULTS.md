@@ -74,3 +74,5 @@ Resolved test-harness failures. P1-02 duplicated inherited fixtures on its first
 - P21-02. P21-02-bridge passed. Evidence .project-memory/test-evidence/20270101T104831189611Z-951e9873/RESULT.json.
 
 - P21-03. P21-03-live-plugin passed. Evidence .project-memory/test-evidence/20270101T115256761661Z-a9f6143e/RESULT.json.
+
+- P21-04. P21-04-opencode-browser passed. Evidence .project-memory/test-evidence/20270101T115454922379Z-339c4920/RESULT.json.
