@@ -224,8 +224,12 @@ class Backup:
                 metadata = header["project"]
                 if metadata["status"] not in {"active", "archived"} or not isinstance(metadata["settings"], dict):
                     raise IntegrityError("Invalid project properties in memory package.")
+                settings = metadata["settings"].copy()
+                if "opencode" in settings:
+                    settings["opencode"] = {key: value for key, value in settings["opencode"].items()
+                                            if key != "token_digest"} | {"enabled": False}
                 with self.store.transaction(write=True) as db:
-                    project = add_project(db, name, root, metadata["description"], settings=metadata["settings"],
+                    project = add_project(db, name, root, metadata["description"], settings=settings,
                                           audit=False)
                     db.execute("UPDATE projects SET status = ?, created_at = ?, updated_at = ? WHERE id = ?",
                                (metadata["status"], text(metadata["created_at"], "Creation date", 64),

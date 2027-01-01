@@ -22,6 +22,8 @@ from .control import Control
 from .git import inspect_git
 from .errors import PMCMError
 from .memory_sync import MemorySync
+from .opencode import OpenCode
+from .opencode_api import PREFIX as OPENCODE_PREFIX, create_router as opencode_router
 from .projects import Projects
 from .records import Records
 from .recovery import Recovery
@@ -84,7 +86,7 @@ class LocalBoundary:
             self.audit_denial("origin_or_host")
             await error(403, "local_only", "Use the local PMCM address.")(scope, receive, private_send)
             return
-        if scope["path"].startswith("/api/"):
+        if scope["path"].startswith("/api/") and not scope["path"].startswith(OPENCODE_PREFIX):
             credential = headers.get("authorization", "").encode("latin-1")
             if not hmac.compare_digest(credential, self.credential):
                 self.audit_denial("authentication")
@@ -364,5 +366,10 @@ def create_app(store, token):
     def resource_configure(project: str, data: ResourcesInput):
         return resources.configure(project, **data.model_dump())
 
+    @api.get(base + "/integrations/opencode")
+    def opencode_status(project: str):
+        return OpenCode(store).status(project)
+
     app.include_router(api)
+    app.include_router(opencode_router(store))
     return app

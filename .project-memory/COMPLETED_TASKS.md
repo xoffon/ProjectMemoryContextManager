@@ -13,3 +13,4 @@
 - P11-04 Project Control Center
 - P11-05 Independent re-audit and 0.1.1 release
 - P21-01 Verify OpenCode contract and architecture
+- P21-02 Implement isolated OpenCode bridge and persistent read models

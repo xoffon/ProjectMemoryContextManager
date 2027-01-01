@@ -17,6 +17,7 @@ from .context import Context
 from .errors import PMCMError
 from .git import inspect_git
 from .memory_sync import MemorySync
+from .opencode import OpenCode
 from .projects import Projects
 from .records import Records, markdown
 from .recovery import Recovery
@@ -39,10 +40,12 @@ handoff_app = typer.Typer()
 archive_app = typer.Typer()
 git_app = typer.Typer()
 resource_app = typer.Typer()
+opencode_app = typer.Typer()
 for name, group in (
     ("project", project_app), ("requirements", req_app), ("task", task_app),
     ("context", context_app), ("memory", memory_app), ("session", session_app),
     ("handoff", handoff_app), ("archive", archive_app), ("git", git_app), ("resources", resource_app),
+    ("opencode", opencode_app),
 ):
     app.add_typer(group, name=name, no_args_is_help=True)
 
@@ -361,6 +364,26 @@ def resource_configure(ctx: typer.Context, project: Selection, disk_free_min: in
                        database_max: int = 0, rss_max: int = 0):
     output(Resources(store(ctx)).configure(project, disk_free_min=disk_free_min,
                                            database_max=database_max, rss_max=rss_max))
+
+
+@opencode_app.command("enable")
+def opencode_enable(ctx: typer.Context, project: Selection, endpoint: str, archive_text: bool = False,
+                    context_bytes: int = 4096, checkpoint_seconds: int = 30):
+    """Install and enable the bundled project-local OpenCode plugin."""
+    output(OpenCode(store(ctx)).enable(project, endpoint, archive=archive_text,
+                                      context_bytes=context_bytes, checkpoint_seconds=checkpoint_seconds))
+
+
+@opencode_app.command("disable")
+def opencode_disable(ctx: typer.Context, project: Selection):
+    """Revoke this project's OpenCode bridge access."""
+    output(OpenCode(store(ctx)).disable(project))
+
+
+@opencode_app.command("status")
+def opencode_status(ctx: typer.Context, project: Selection):
+    """Show OpenCode observations and continuation status."""
+    output(OpenCode(store(ctx)).status(project))
 
 
 @app.command()

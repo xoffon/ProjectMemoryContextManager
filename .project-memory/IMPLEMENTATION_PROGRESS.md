@@ -27,3 +27,5 @@ Architecture and 200 requirement acceptance criteria recorded. P1-01 is eligible
 - P11-05. PMCM 0.1.1 release and independent audit passed.
 
 - P21-01. Verified installed OpenCode V2.5.1 plugin and REST contracts, exact loopback model inventory and bounded scoped bridge architecture.
+
+- P21-02. Verified isolated bridge activation, revoked and cross-root access, deduplication, redaction, bounded context and automatic checkpoint.

@@ -1,53 +1,61 @@
 {
   "schema_version": 1,
-  "operation_id": "OP-6c3af97e1c37",
-  "task_id": "P21-01",
+  "operation_id": "OP-01061aa94f50",
+  "task_id": "P21-02",
   "status": "COMPLETED",
-  "started_at": "2027-01-01T10:40:53.251678+00:00",
-  "intended_action": "Verify OpenCode contract and architecture",
+  "started_at": "2027-01-01T10:43:45.630889+00:00",
+  "intended_action": "Implement isolated OpenCode bridge and persistent read models",
   "requirement_ids": [
-    "OC-001",
-    "OC-002"
+    "OC-003",
+    "OC-004",
+    "OC-005",
+    "OC-006",
+    "OC-007",
+    "OC-008"
   ],
   "lease": {
     "owner": "phase21-codex",
-    "heartbeat_at": "2027-01-01T10:40:53.251909+00:00",
-    "expires_at": "2027-01-01T10:55:53.251909+00:00"
+    "heartbeat_at": "2027-01-01T10:43:45.631139+00:00",
+    "expires_at": "2027-01-01T10:58:45.631139+00:00"
   },
   "expected_modified_files": [
-    "docs/opencode-discovery.md"
+    "pmcm/opencode.py",
+    "pmcm/opencode_api.py",
+    "pmcm/api.py",
+    "pmcm/cli.py",
+    "tests/test_opencode.py"
   ],
   "verification_commands": [
-    "P21-01 installed CLI, scoped plugin and API contract"
+    "P21-02-bridge"
   ],
-  "recovery_instructions": "Capture installed plugin hooks and session schemas, then record the exact bridge and context strategy.",
-  "completed_at": "2027-01-01T10:43:38.834080+00:00",
+  "recovery_instructions": "Implement the isolated bridge with scoped activation, context selection, event ingestion and recovery read models.",
+  "completed_at": "2027-01-01T10:48:39.969408+00:00",
   "actual_modified_files": [
     ".project-memory/ACTIVE_OPERATION.json",
-    ".project-memory/CURRENT_STATE.md",
     ".project-memory/DEVELOPMENT_EVENTS.jsonl",
-    ".project-memory/DEVELOPMENT_POLICY.json",
     ".project-memory/NEXT_ACTIONS.md",
     ".project-memory/PENDING_TASKS.md",
-    ".project-memory/PHASE_2_1_REQUIREMENTS.json",
     ".project-memory/RECOVERY_STATE.json",
     ".project-memory/SESSION_HANDOFF.md",
     ".project-memory/TASK_QUEUE.json",
-    "AGENTS.md",
-    "docs/opencode-discovery.md",
-    "scripts/dev_state.py",
-    "scripts/recover.py",
-    "scripts/verify_integrity.py"
+    "pmcm/api.py",
+    "pmcm/backup.py",
+    "pmcm/cli.py",
+    "pmcm/opencode.py",
+    "pmcm/opencode_api.py",
+    "pmcm/opencode_plugin/index.js",
+    "pyproject.toml",
+    "tests/test_opencode.py"
   ],
   "outcome": "VERIFIED",
   "verification_evidence": [
     {
-      "label": "P21-01-contract",
-      "run_id": "20270101T104240443283Z-a717d761",
-      "result": ".project-memory/test-evidence/20270101T104240443283Z-a717d761/RESULT.json"
+      "label": "P21-02-bridge",
+      "run_id": "20270101T104831189611Z-951e9873",
+      "result": ".project-memory/test-evidence/20270101T104831189611Z-951e9873/RESULT.json"
     }
   ],
   "remaining_work": [
-    "P21-02. Build the bundled per-project bridge, scoped credentials, persistent events and deterministic context."
+    "P21-03. Load the bundled V2 plugin in the installed OpenCode, wire its hooks and confirm context reaches the model request."
   ]
 }

@@ -1,3 +1,3 @@
 # Next Actions
 
-P21-02. Build the bundled per-project bridge, scoped credentials, persistent events and deterministic context.
+P21-03. Load the bundled V2 plugin in the installed OpenCode, wire its hooks and confirm context reaches the model request.

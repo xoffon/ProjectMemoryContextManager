@@ -44,8 +44,14 @@
         "Enable and disable a bundled local plugin without overwriting existing files or global configuration. An exact registered root and enabled project are required."
       ],
       "task_id": "P21-02",
-      "status": "PENDING",
-      "verification_evidence": []
+      "status": "VERIFIED",
+      "verification_evidence": [
+        {
+          "label": "P21-02-bridge",
+          "run_id": "20270101T104831189611Z-951e9873",
+          "result": ".project-memory/test-evidence/20270101T104831189611Z-951e9873/RESULT.json"
+        }
+      ]
     },
     {
       "id": "OC-004",
@@ -54,8 +60,14 @@
         "Loopback service rejects wrong project tokens, roots, unsupported clients and invalid payloads. Plugin credentials have no admin privileges."
       ],
       "task_id": "P21-02",
-      "status": "PENDING",
-      "verification_evidence": []
+      "status": "VERIFIED",
+      "verification_evidence": [
+        {
+          "label": "P21-02-bridge",
+          "run_id": "20270101T104831189611Z-951e9873",
+          "result": ".project-memory/test-evidence/20270101T104831189611Z-951e9873/RESULT.json"
+        }
+      ]
     },
     {
       "id": "OC-005",
@@ -64,8 +76,14 @@
         "Record scoped session IDs and durable observation history. Handle repeats and concurrent ingestion without duplicates."
       ],
       "task_id": "P21-02",
-      "status": "PENDING",
-      "verification_evidence": []
+      "status": "VERIFIED",
+      "verification_evidence": [
+        {
+          "label": "P21-02-bridge",
+          "run_id": "20270101T104831189611Z-951e9873",
+          "result": ".project-memory/test-evidence/20270101T104831189611Z-951e9873/RESULT.json"
+        }
+      ]
     },
     {
       "id": "OC-006",
@@ -74,8 +92,14 @@
         "Reject arbitrary data shapes and omit raw tools/credentials. Keep optional redacted conversation text searchable and source referenced."
       ],
       "task_id": "P21-02",
-      "status": "PENDING",
-      "verification_evidence": []
+      "status": "VERIFIED",
+      "verification_evidence": [
+        {
+          "label": "P21-02-bridge",
+          "run_id": "20270101T104831189611Z-951e9873",
+          "result": ".project-memory/test-evidence/20270101T104831189611Z-951e9873/RESULT.json"
+        }
+      ]
     },
     {
       "id": "OC-007",
@@ -84,8 +108,14 @@
         "Select mandatory requirements, task, current verification state and related records deterministically. Report any mandatory over-budget condition."
       ],
       "task_id": "P21-02",
-      "status": "PENDING",
-      "verification_evidence": []
+      "status": "VERIFIED",
+      "verification_evidence": [
+        {
+          "label": "P21-02-bridge",
+          "run_id": "20270101T104831189611Z-951e9873",
+          "result": ".project-memory/test-evidence/20270101T104831189611Z-951e9873/RESULT.json"
+        }
+      ]
     },
     {
       "id": "OC-008",
@@ -94,8 +124,14 @@
         "Provide last scoped checkpoint, pending work, observation freshness, current model and exact versus unknown usage to CLI/API."
       ],
       "task_id": "P21-02",
-      "status": "PENDING",
-      "verification_evidence": []
+      "status": "VERIFIED",
+      "verification_evidence": [
+        {
+          "label": "P21-02-bridge",
+          "run_id": "20270101T104831189611Z-951e9873",
+          "result": ".project-memory/test-evidence/20270101T104831189611Z-951e9873/RESULT.json"
+        }
+      ]
     },
     {
       "id": "OC-009",

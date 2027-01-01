@@ -6,11 +6,11 @@
   "product_version": "0.1.1",
   "development_status": "PHASE_2_1_IN_PROGRESS",
   "current_objective": "Ship the opt-in OpenCode integration as PMCM 0.2.0",
-  "current_task_id": "P21-02",
+  "current_task_id": "P21-03",
   "current_task_status": "READY",
-  "current_step": "P21-02. Build the bundled per-project bridge, scoped credentials, persistent events and deterministic context.",
+  "current_step": "P21-03. Load the bundled V2 plugin in the installed OpenCode, wire its hooks and confirm context reaches the model request.",
   "last_verified_checkpoint": null,
-  "last_verified_git_commit": "94cd47f64f64b68ca75561396c07f023cbc9c42f",
+  "last_verified_git_commit": "c693a13463fb065858cc6f8d5931d9c024fd5d3e",
   "current_git_branch": "main",
   "completed_tasks": [
     "P1-01",
@@ -25,10 +25,10 @@
     "P11-03",
     "P11-04",
     "P11-05",
-    "P21-01"
+    "P21-01",
+    "P21-02"
   ],
   "pending_tasks": [
-    "P21-02",
     "P21-03",
     "P21-04",
     "P21-05",
@@ -36,12 +36,13 @@
   ],
   "blocked_tasks": [],
   "relevant_requirement_ids": [
-    "OC-003",
-    "OC-004",
-    "OC-005",
-    "OC-006",
-    "OC-007",
-    "OC-008"
+    "OC-009",
+    "OC-010",
+    "OC-011",
+    "OC-012",
+    "OC-013",
+    "OC-014",
+    "OC-015"
   ],
   "modified_files": [
     "docs/phase-1-1-audit.md",
@@ -52,9 +53,9 @@
     "result": ".project-memory/test-evidence/20261231T214355725875Z-8e270f16/RESULT.json"
   },
   "last_successful_test": {
-    "label": "P21-01-contract",
-    "run_id": "20270101T104240443283Z-a717d761",
-    "result": ".project-memory/test-evidence/20270101T104240443283Z-a717d761/RESULT.json"
+    "label": "P21-02-bridge",
+    "run_id": "20270101T104831189611Z-951e9873",
+    "result": ".project-memory/test-evidence/20270101T104831189611Z-951e9873/RESULT.json"
   },
   "failed_tests": [],
   "unresolved_errors": [],
@@ -64,9 +65,9 @@
     "Context counts are UTF-8 byte estimates by default."
   ],
   "next_actions": [
-    "P21-02. Build the bundled per-project bridge, scoped credentials, persistent events and deterministic context."
+    "P21-03. Load the bundled V2 plugin in the installed OpenCode, wire its hooks and confirm context reaches the model request."
   ],
-  "last_updated_at": "2027-01-01T10:43:38.834080+00:00",
+  "last_updated_at": "2027-01-01T10:48:39.969408+00:00",
   "development_stage": "2.1",
   "independent_audit": "docs/phase-1-1-audit.md"
 }
