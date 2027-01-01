@@ -1,5 +1,7 @@
 # Project Memory & Context Manager
 
+PMCM is designed for developers running LLMs locally on machines with limited RAM, GPU memory or compute. It helps them work on long-running projects when the model's usable context is smaller than the project's accumulated chat history and documents.
+
 PMCM keeps a project's working memory in a local SQLite database. It records what the project must deliver, why decisions were made, which tasks are ready, what has been verified and where to resume after an interruption. PMCM 0.2.0 provides a CLI, a local web dashboard and an optional OpenCode integration. The core workflow runs without a model, agent or cloud account.
 
 ## Why use PMCM?
@@ -14,6 +16,14 @@ PMCM gives the project a durable place to answer four questions:
 - **What should the next session read?** Recover the last checkpoint and assemble a bounded set of requirements, decisions and other relevant records for the next task.
 
 For example, suppose a project must preserve every row when exporting CSV. Record that as a requirement, create an export task with a row-count acceptance criterion, and record the decision to stream large exports. After implementation, run the row-count check and accept the task with its evidence. A later session can recover the acceptance result, the streaming decision and the next eligible task from the same project record.
+
+### Working within a local model's context budget
+
+A local model needs room for the current request, the project details that matter and the response it will generate. Replaying long transcripts can crowd out the requirement, decision or verification result that the current task depends on.
+
+PMCM keeps project memory in SQLite across sessions. When you pick up a task, it uses the available input budget to prioritize mandatory project information and retrieve relevant supporting records. For the CSV export example, a continuation can carry the row-count requirement, the decision to stream rows and the last verification result. The next session can start from that smaller context packet and the saved checkpoint.
+
+With OpenCode, select your local model and PMCM can use its reported context capacity when available. The bridge reserves room for output and reports when mandatory project context exceeds the insertion budget. The dashboard labels the inserted context estimate and shows provider-reported token usage when the provider supplies it. See the [local Qwen4 benchmark](docs/opencode-benchmark.md) for one measured continuation workload.
 
 ## How it works
 
