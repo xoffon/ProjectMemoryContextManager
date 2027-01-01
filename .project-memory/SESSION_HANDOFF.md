@@ -1,3 +1,5 @@
 # Session Handoff
 
-On “Devam et”, run the AGENTS.md bootstrap. Phase 1.1 is complete. See docs/phase-1-1-audit.md for the 200 dispositions, docs/upgrade-0.1.1.md for use and dist/pmcm-0.1.1-py3-none-any.whl for installation.
+Run the AGENTS.md bootstrap on “Devam et”. Inspect the operation journal and recover task state.
+
+P21-02. Build the bundled per-project bridge, scoped credentials, persistent events and deterministic context.

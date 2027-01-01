@@ -127,7 +127,7 @@ def requirements_integrity(matrix):
         "actual_sha256": actual
     }
 
-def find_ready_tasks(queue):
+def find_ready_tasks(queue, phase=1, stage=None):
     tasks = queue.get("tasks", [])
 
     if not isinstance(tasks, list):
@@ -151,7 +151,7 @@ def find_ready_tasks(queue):
         if task.get("status") not in READY_STATUSES:
             continue
 
-        if task.get("phase", 1) != 1:
+        if task.get("phase", 1) != phase or (phase == 2 and task.get("stage") != stage):
             continue
 
         dependencies = task.get("dependencies", [])
@@ -204,6 +204,10 @@ def _generate_report():
         "REQUIREMENTS_MATRIX.json", checkpoint, checkpoint_only=interrupted_batch
     )
 
+    policy, policy_source = load_state("DEVELOPMENT_POLICY.json", checkpoint, checkpoint_only=interrupted_batch)
+    scope = (policy.get("authorized_phase"), policy.get("phase_2_authorized"),
+             policy.get("authorized_stage"), policy.get("authorized_integration"))
+    phase, stage = (2, "2.1") if scope == (2, True, "2.1", "opencode") else (1, None)
     warnings = []
 
     if checkpoint:
@@ -242,7 +246,7 @@ def _generate_report():
             + integrity["status"]
         )
 
-    if recovery.get("authorized_phase") != 1:
+    if recovery.get("authorized_phase") != phase or policy_source == "UNAVAILABLE":
         warnings.append(
             "Authorized phase requires inspection."
         )
@@ -252,15 +256,16 @@ def _generate_report():
             "Repository differs from latest checkpoint."
         )
 
-    ready_tasks = [] if interrupted_batch else find_ready_tasks(queue)
+    ready_tasks = [] if interrupted_batch else find_ready_tasks(queue, phase, stage)
 
     return {
         "schema_version": 1,
         "generated_at": utc_now(),
         "project_root": str(ROOT),
         "mode": "READ_ONLY_RECOVERY_ANALYSIS",
-        "authorized_phase": 1,
-        "phase_2_authorized": False,
+        "authorized_phase": phase,
+        "authorized_stage": stage,
+        "phase_2_authorized": phase == 2,
         "latest_checkpoint": {
             "checkpoint_id": checkpoint["checkpoint_id"],
             "created_at": checkpoint["created_at"],

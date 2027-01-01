@@ -1,3 +1,3 @@
 # Next Actions
 
-Phase 1.1 complete. On “Devam et”, run the AGENTS.md bootstrap and consult docs/phase-1-1-audit.md.
+P21-02. Build the bundled per-project bridge, scoped credentials, persistent events and deterministic context.

@@ -121,13 +121,29 @@ def _verify():
     )
 
     expected_policy = {
-        "authorized_phase": 1,
-        "phase_2_authorized": False,
         "allow_existing_file_deletion": False,
         "allow_automatic_push": False,
         "allow_git_history_rewrite": False,
         "allow_unrelated_project_modification": False,
     }
+
+    scope = (policy.get("authorized_phase"), policy.get("phase_2_authorized"),
+             policy.get("authorized_stage"), policy.get("authorized_integration"))
+    if scope not in ((1, False, None, None), (2, True, "2.1", "opencode")):
+        errors.append("Invalid development authorization scope.")
+    if scope[0] == 2:
+        try:
+            scoped = MEM / "PHASE_2_1_REQUIREMENTS.json"
+            if scoped.is_symlink():
+                raise ValueError("Symbolic link")
+            registry = json.loads(scoped.read_text(encoding="utf-8"))
+            if registry["stage"] != "2.1" or registry["phase"] != 2 or registry["project_id"] != project_id:
+                raise ValueError("Stage or identity mismatch")
+            ids = [row["id"] for row in registry["requirements"]]
+            if not ids or len(ids) != len(set(ids)) or any(not name.startswith("OC-") for name in ids):
+                raise ValueError("Invalid or duplicate OpenCode requirement IDs")
+        except (OSError, ValueError, KeyError, TypeError):
+            errors.append("Missing or invalid Phase 2.1 requirements registry.")
 
     for key, expected in expected_policy.items():
         if policy.get(key) != expected:

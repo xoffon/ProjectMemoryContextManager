@@ -1,0 +1,241 @@
+{
+  "schema_version": 1,
+  "project_id": "25c84b7a-7040-4326-9a1e-47f47a2ee32b",
+  "phase": 2,
+  "stage": "2.1",
+  "phase_1_source_sha256": "0c8a1997ade5f261e6fec6fd933a838770d773756e7889e3277a7f201002c440",
+  "requirements": [
+    {
+      "id": "OC-001",
+      "title": "Discover supported OpenCode and local server contract",
+      "acceptance_criteria": [
+        "Record installed version, probe plugin lifecycle, root, event and session/message APIs, and verify the model inventory using the configured loopback endpoint."
+      ],
+      "task_id": "P21-01",
+      "status": "VERIFIED",
+      "verification_evidence": [
+        {
+          "label": "P21-01-contract",
+          "run_id": "20270101T104240443283Z-a717d761",
+          "result": ".project-memory/test-evidence/20270101T104240443283Z-a717d761/RESULT.json"
+        }
+      ]
+    },
+    {
+      "id": "OC-002",
+      "title": "Limit authorization to OpenCode 2.1",
+      "acceptance_criteria": [
+        "Phase 1 baseline and acceptance remain intact and the journal resumes the eligible 2.1 task only."
+      ],
+      "task_id": "P21-01",
+      "status": "VERIFIED",
+      "verification_evidence": [
+        {
+          "label": "P21-01-contract",
+          "run_id": "20270101T104240443283Z-a717d761",
+          "result": ".project-memory/test-evidence/20270101T104240443283Z-a717d761/RESULT.json"
+        }
+      ]
+    },
+    {
+      "id": "OC-003",
+      "title": "Project-specific opt-in and installation",
+      "acceptance_criteria": [
+        "Enable and disable a bundled local plugin without overwriting existing files or global configuration. An exact registered root and enabled project are required."
+      ],
+      "task_id": "P21-02",
+      "status": "PENDING",
+      "verification_evidence": []
+    },
+    {
+      "id": "OC-004",
+      "title": "Project-scoped authenticated bridge",
+      "acceptance_criteria": [
+        "Loopback service rejects wrong project tokens, roots, unsupported clients and invalid payloads. Plugin credentials have no admin privileges."
+      ],
+      "task_id": "P21-02",
+      "status": "PENDING",
+      "verification_evidence": []
+    },
+    {
+      "id": "OC-005",
+      "title": "Persist OpenCode sessions and actual lifecycle events",
+      "acceptance_criteria": [
+        "Record scoped session IDs and durable observation history. Handle repeats and concurrent ingestion without duplicates."
+      ],
+      "task_id": "P21-02",
+      "status": "PENDING",
+      "verification_evidence": []
+    },
+    {
+      "id": "OC-006",
+      "title": "Preserve observations and known secrets",
+      "acceptance_criteria": [
+        "Reject arbitrary data shapes and omit raw tools/credentials. Keep optional redacted conversation text searchable and source referenced."
+      ],
+      "task_id": "P21-02",
+      "status": "PENDING",
+      "verification_evidence": []
+    },
+    {
+      "id": "OC-007",
+      "title": "Prioritize task and project context",
+      "acceptance_criteria": [
+        "Select mandatory requirements, task, current verification state and related records deterministically. Report any mandatory over-budget condition."
+      ],
+      "task_id": "P21-02",
+      "status": "PENDING",
+      "verification_evidence": []
+    },
+    {
+      "id": "OC-008",
+      "title": "Continuity and progress read models",
+      "acceptance_criteria": [
+        "Provide last scoped checkpoint, pending work, observation freshness, current model and exact versus unknown usage to CLI/API."
+      ],
+      "task_id": "P21-02",
+      "status": "PENDING",
+      "verification_evidence": []
+    },
+    {
+      "id": "OC-009",
+      "title": "Use the installed OpenCode hooks",
+      "acceptance_criteria": [
+        "Load a local dependency-free versioned plugin, resolve the exact registered root and subscribe to scoped events and request hooks."
+      ],
+      "task_id": "P21-03",
+      "status": "PENDING",
+      "verification_evidence": []
+    },
+    {
+      "id": "OC-010",
+      "title": "Safe context injection and deduplication",
+      "acceptance_criteria": [
+        "Inject bounded inert data from PMCM on the supported hook. Respect native compaction and avoid duplicates within an unchanged turn."
+      ],
+      "task_id": "P21-03",
+      "status": "PENDING",
+      "verification_evidence": []
+    },
+    {
+      "id": "OC-011",
+      "title": "Dynamic per-model headroom",
+      "acceptance_criteria": [
+        "Read the selected model capacity when exposed, observe local estimates separately and respect the configured cap and output reserve."
+      ],
+      "task_id": "P21-03",
+      "status": "PENDING",
+      "verification_evidence": []
+    },
+    {
+      "id": "OC-012",
+      "title": "Session resume and manual recovery fallback",
+      "acceptance_criteria": [
+        "Show an unfinished task and prior verification on Devam et or Continue. Verify stable session IDs on restart and document explicit fallback."
+      ],
+      "task_id": "P21-03",
+      "status": "PENDING",
+      "verification_evidence": []
+    },
+    {
+      "id": "OC-013",
+      "title": "Checkpoints and development observations",
+      "acceptance_criteria": [
+        "Capture Git and file state automatically at eligible session events. Record actual test exit status only when exposed by the source."
+      ],
+      "task_id": "P21-03",
+      "status": "PENDING",
+      "verification_evidence": []
+    },
+    {
+      "id": "OC-014",
+      "title": "Useful local custom tools",
+      "acceptance_criteria": [
+        "Verify scoped retrieval and explicit curated note capture using OpenCode tool registration."
+      ],
+      "task_id": "P21-03",
+      "status": "PENDING",
+      "verification_evidence": []
+    },
+    {
+      "id": "OC-015",
+      "title": "Fail-open isolated plugin",
+      "acceptance_criteria": [
+        "Refuse wrong location and invalid credentials, bound requests, keep normal OpenCode working on bridge failure and avoid unrelated process changes."
+      ],
+      "task_id": "P21-03",
+      "status": "PENDING",
+      "verification_evidence": []
+    },
+    {
+      "id": "OC-016",
+      "title": "OpenCode Control Center",
+      "acceptance_criteria": [
+        "Display connection, model/task/session, recent events, checkpoint, context and token provenance, history and recovery with real data."
+      ],
+      "task_id": "P21-04",
+      "status": "PENDING",
+      "verification_evidence": []
+    },
+    {
+      "id": "OC-017",
+      "title": "Local provider compatibility",
+      "acceptance_criteria": [
+        "Run an authorized matched scenario on the reachable configured model. Report model availability and compatibility per model with evidence."
+      ],
+      "task_id": "P21-05",
+      "status": "PENDING",
+      "verification_evidence": []
+    },
+    {
+      "id": "OC-018",
+      "title": "Interruption, capacity and restart",
+      "acceptance_criteria": [
+        "Exercise server restart, failure, new or changed sessions, model switches and native compaction. State what a process restart establishes for reboot recovery."
+      ],
+      "task_id": "P21-05",
+      "status": "PENDING",
+      "verification_evidence": []
+    },
+    {
+      "id": "OC-019",
+      "title": "Measured comparison",
+      "acceptance_criteria": [
+        "Compare same workload with enabled/disabled integration and equal model settings. Distinguish measured input/output, growth, repeats, duration and resources from missing data."
+      ],
+      "task_id": "P21-05",
+      "status": "PENDING",
+      "verification_evidence": []
+    },
+    {
+      "id": "OC-020",
+      "title": "Prevent regressions",
+      "acceptance_criteria": [
+        "Install and exercise standalone and OpenCode flows, isolation and browser views using synthetic roots."
+      ],
+      "task_id": "P21-05",
+      "status": "PENDING",
+      "verification_evidence": []
+    },
+    {
+      "id": "OC-021",
+      "title": "Ship 0.2.0 wheel and reference setup",
+      "acceptance_criteria": [
+        "Provide offline installation, project-local activation/deactivation and a generic future project onboarding example."
+      ],
+      "task_id": "P21-06",
+      "status": "PENDING",
+      "verification_evidence": []
+    },
+    {
+      "id": "OC-022",
+      "title": "Deliver compatibility report and handoff",
+      "acceptance_criteria": [
+        "Persist evidence, compatibility matrix and benchmark, local commits and recovery handoff. Leave PersonalLink and other integrations out of scope."
+      ],
+      "task_id": "P21-06",
+      "status": "PENDING",
+      "verification_evidence": []
+    }
+  ]
+}

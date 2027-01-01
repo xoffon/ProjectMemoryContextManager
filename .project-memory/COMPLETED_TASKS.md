@@ -12,3 +12,4 @@
 - P11-03 State, recovery and reliability hardening
 - P11-04 Project Control Center
 - P11-05 Independent re-audit and 0.1.1 release
+- P21-01 Verify OpenCode contract and architecture

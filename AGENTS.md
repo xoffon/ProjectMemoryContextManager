@@ -3,9 +3,9 @@
 ## Authority and Scope
 
 - Project: Project Memory & Context Manager (PMCM).
-- Authorized scope: Phase 1 only.
+- Authorized scope: Phase 1 maintenance and the explicitly approved Phase 2.1 OpenCode integration.
 - Phase 2 requires explicit user authorization.
-- MASTER_REQUIREMENTS.md defines product requirements.
+- MASTER_REQUIREMENTS.md is the original Phase 1 baseline. PHASE_2_1_REQUIREMENTS.json tracks the separately authorized OpenCode requirements.
 - DEVELOPMENT_POLICY.json defines operational restrictions.
 - Do not silently weaken, omit, or reinterpret requirements.
 - Development infrastructure is separate from product functionality.
@@ -114,7 +114,7 @@ Recommended statuses:
 A task is VERIFIED only when its acceptance
 criteria are supported by actual evidence.
 
-Continue autonomously through eligible Phase 1 tasks.
+Continue autonomously through eligible tasks in the active, authorized stage.
 
 Do not stop after each milestone to request routine
 approval. Ask the user only when a decision requires

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "authorized_phase": 1,
-  "phase_2_authorized": false,
+  "authorized_phase": 2,
+  "phase_2_authorized": true,
   "allow_existing_file_deletion": false,
   "allow_unrelated_project_modification": false,
   "allow_automatic_push": false,
@@ -13,5 +13,7 @@
   "checkpoint_only_on_change": true,
   "preserve_checkpoint_history": true,
   "require_test_evidence": true,
-  "require_operation_journal": true
+  "require_operation_journal": true,
+  "authorized_stage": "2.1",
+  "authorized_integration": "opencode"
 }

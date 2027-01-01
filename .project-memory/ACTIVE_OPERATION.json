@@ -1,132 +1,53 @@
 {
   "schema_version": 1,
-  "operation_id": "OP-eacba98fd3bb",
-  "task_id": "P11-05",
+  "operation_id": "OP-6c3af97e1c37",
+  "task_id": "P21-01",
   "status": "COMPLETED",
-  "started_at": "2026-12-31T21:38:03.250155+00:00",
-  "intended_action": "Independent re-audit and 0.1.1 release",
+  "started_at": "2027-01-01T10:40:53.251678+00:00",
+  "intended_action": "Verify OpenCode contract and architecture",
   "requirement_ids": [
-    "REQ-175",
-    "REQ-176",
-    "REQ-177",
-    "REQ-178",
-    "REQ-179",
-    "REQ-180",
-    "REQ-181",
-    "REQ-182",
-    "REQ-183",
-    "REQ-184",
-    "REQ-185",
-    "REQ-186",
-    "REQ-187",
-    "REQ-188",
-    "REQ-189",
-    "REQ-190",
-    "REQ-191",
-    "REQ-192",
-    "REQ-193",
-    "REQ-194",
-    "REQ-195",
-    "REQ-196",
-    "REQ-197",
-    "REQ-198",
-    "REQ-199",
-    "REQ-200"
+    "OC-001",
+    "OC-002"
   ],
   "lease": {
-    "owner": "phase11-codex",
-    "heartbeat_at": "2027-01-01T09:56:12.472137+00:00",
-    "expires_at": "2027-01-01T10:11:12.472137+00:00"
+    "owner": "phase21-codex",
+    "heartbeat_at": "2027-01-01T10:40:53.251909+00:00",
+    "expires_at": "2027-01-01T10:55:53.251909+00:00"
   },
   "expected_modified_files": [
-    "README.md",
-    "docs",
-    "pyproject.toml",
-    "pmcm/__init__.py",
-    ".project-memory/PHASE_1_1_AUDIT.json"
+    "docs/opencode-discovery.md"
   ],
   "verification_commands": [
-    "P11-05-offline install, regression, installed browser, source preservation and audit consistency"
+    "P21-01 installed CLI, scoped plugin and API contract"
   ],
-  "recovery_instructions": "Finish targeted audit closures, then build 0.1.1 and verify on both clean offline macOS runtimes. Publish audit and handoff.",
-  "completed_at": "2027-01-01T09:56:12.563101+00:00",
+  "recovery_instructions": "Capture installed plugin hooks and session schemas, then record the exact bridge and context strategy.",
+  "completed_at": "2027-01-01T10:43:38.834080+00:00",
   "actual_modified_files": [
     ".project-memory/ACTIVE_OPERATION.json",
+    ".project-memory/CURRENT_STATE.md",
     ".project-memory/DEVELOPMENT_EVENTS.jsonl",
+    ".project-memory/DEVELOPMENT_POLICY.json",
     ".project-memory/NEXT_ACTIONS.md",
     ".project-memory/PENDING_TASKS.md",
-    ".project-memory/PHASE_1_1_AUDIT.json",
+    ".project-memory/PHASE_2_1_REQUIREMENTS.json",
     ".project-memory/RECOVERY_STATE.json",
     ".project-memory/SESSION_HANDOFF.md",
     ".project-memory/TASK_QUEUE.json",
-    "README.md",
-    "docs/architecture.md",
-    "docs/phase-1-1-audit.md",
-    "docs/recovery.md",
-    "docs/security.md",
-    "docs/upgrade-0.1.1.md",
-    "docs/usage.md",
-    "pmcm/__init__.py",
-    "pmcm/api.py",
-    "pmcm/archives.py",
-    "pmcm/cli.py",
-    "pmcm/memory_sync.py",
-    "pmcm/requirements.py",
-    "pmcm/tasks.py",
-    "pmcm/web/app.js",
-    "pyproject.toml",
-    "tests/check_live_upgrade.py",
-    "tests/dashboard_smoke.swift",
-    "tests/test_interfaces.py",
-    "tests/test_memory_sync.py",
-    "tests/test_records.py",
-    "tests/test_recovery.py",
-    "tests/test_workflow.py"
+    "AGENTS.md",
+    "docs/opencode-discovery.md",
+    "scripts/dev_state.py",
+    "scripts/recover.py",
+    "scripts/verify_integrity.py"
   ],
   "outcome": "VERIFIED",
   "verification_evidence": [
     {
-      "label": "P11-05-wheel",
-      "run_id": "20261231T214355725875Z-8e270f16",
-      "result": ".project-memory/test-evidence/20261231T214355725875Z-8e270f16/RESULT.json"
-    },
-    {
-      "label": "P11-05-install-py312",
-      "run_id": "20261231T214356724061Z-7aaec04f",
-      "result": ".project-memory/test-evidence/20261231T214356724061Z-7aaec04f/RESULT.json"
-    },
-    {
-      "label": "P11-05-install-py314",
-      "run_id": "20261231T214408415138Z-1050a3d9",
-      "result": ".project-memory/test-evidence/20261231T214408415138Z-1050a3d9/RESULT.json"
-    },
-    {
-      "label": "P11-05-regression-py312",
-      "run_id": "20261231T214359715693Z-5fe155c4",
-      "result": ".project-memory/test-evidence/20261231T214359715693Z-5fe155c4/RESULT.json"
-    },
-    {
-      "label": "P11-05-regression-py314",
-      "run_id": "20261231T214411229408Z-ccba9d49",
-      "result": ".project-memory/test-evidence/20261231T214411229408Z-ccba9d49/RESULT.json"
-    },
-    {
-      "label": "P11-05-browser",
-      "run_id": "20261231T214420639435Z-0f90dc83",
-      "result": ".project-memory/test-evidence/20261231T214420639435Z-0f90dc83/RESULT.json"
-    },
-    {
-      "label": "P11-05-preservation",
-      "run_id": "20261231T214434291990Z-7e4142da",
-      "result": ".project-memory/test-evidence/20261231T214434291990Z-7e4142da/RESULT.json"
-    },
-    {
-      "label": "P11-05-audit",
-      "run_id": "20261231T214556838922Z-6a9f4381",
-      "result": ".project-memory/test-evidence/20261231T214556838922Z-6a9f4381/RESULT.json"
+      "label": "P21-01-contract",
+      "run_id": "20270101T104240443283Z-a717d761",
+      "result": ".project-memory/test-evidence/20270101T104240443283Z-a717d761/RESULT.json"
     }
   ],
   "remaining_work": [
-    "Phase 1.1 complete. On “Devam et”, run the AGENTS.md bootstrap and consult docs/phase-1-1-audit.md."
+    "P21-02. Build the bundled per-project bridge, scoped credentials, persistent events and deterministic context."
   ]
 }

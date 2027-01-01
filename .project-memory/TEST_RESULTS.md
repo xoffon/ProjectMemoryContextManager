@@ -68,3 +68,5 @@ Resolved test-harness failures. P1-02 duplicated inherited fixtures on its first
 - P11-05. P11-05-browser passed. Evidence .project-memory/test-evidence/20261231T214420639435Z-0f90dc83/RESULT.json.
 - P11-05. P11-05-preservation passed. Evidence .project-memory/test-evidence/20261231T214434291990Z-7e4142da/RESULT.json.
 - P11-05. P11-05-audit passed. Evidence .project-memory/test-evidence/20261231T214556838922Z-6a9f4381/RESULT.json.
+
+- P21-01. P21-01-contract passed. Evidence .project-memory/test-evidence/20270101T104240443283Z-a717d761/RESULT.json.

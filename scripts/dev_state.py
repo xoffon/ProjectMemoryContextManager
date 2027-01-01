@@ -18,7 +18,7 @@ WRITABLE = frozenset({
     "ACTIVE_OPERATION.json", "RECOVERY_STATE.json", "TASK_QUEUE.json", "REQUIREMENTS_MATRIX.json",
     "CURRENT_STATE.md", "PROJECT_OVERVIEW.md", "ARCHITECTURE_DECISIONS.md", "SESSION_HANDOFF.md",
     "NEXT_ACTIONS.md", "IMPLEMENTATION_PROGRESS.md", "KNOWN_ISSUES.md", "TEST_RESULTS.md",
-    "COMPLETED_TASKS.md", "PENDING_TASKS.md", "FILE_MANIFEST.json",
+    "COMPLETED_TASKS.md", "PENDING_TASKS.md", "FILE_MANIFEST.json", "PHASE_2_1_REQUIREMENTS.json",
 })
 LEASE_SECONDS = 900
 
@@ -206,6 +206,13 @@ def perform(args):
                     event | {"event_type": "OPERATION_HEARTBEAT", "operation_id": operation["operation_id"]})
             return
         if args.action == "begin":
+            policy = load(MEM / "DEVELOPMENT_POLICY.json")
+            if task["phase"] != policy["authorized_phase"] or (
+                task["phase"] == 2 and
+                (not policy.get("phase_2_authorized") or task.get("stage") != "2.1"
+                 or policy.get("authorized_stage") != "2.1" or policy.get("authorized_integration") != "opencode")
+            ):
+                raise RuntimeError("Task is outside the authorized stage.")
             if operation_health(operation) != "CLOSED":
                 raise RuntimeError("Close or reconcile the previous operation first.")
             verified = {item["task_id"] for item in queue["tasks"] if item["status"] == "VERIFIED"}
@@ -255,6 +262,12 @@ def perform(args):
                    "SESSION_HANDOFF.md": "# Session Handoff\n\nRun the AGENTS.md bootstrap on “Devam et”. "
                                         f"Inspect the operation journal and recover task state.\n\n{next_action}\n"}
         if args.action == "finish":
+            if task.get("stage") == "2.1":
+                requirements = load(MEM / "PHASE_2_1_REQUIREMENTS.json")
+                for item in requirements["requirements"]:
+                    if item["task_id"] == args.task:
+                        item.update(status="VERIFIED", verification_evidence=evidence)
+                changes["PHASE_2_1_REQUIREMENTS.json"] = requirements
             changes["IMPLEMENTATION_PROGRESS.md"] = (MEM / "IMPLEMENTATION_PROGRESS.md").read_text() + f"\n- {args.task}. {args.summary}\n"
             changes["TEST_RESULTS.md"] = (MEM / "TEST_RESULTS.md").read_text() + "\n" + "".join(
                 f"- {args.task}. {item['label']} passed. Evidence {item['result']}.\n" for item in evidence)
