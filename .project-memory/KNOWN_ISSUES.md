@@ -1,3 +1,3 @@
 # Known Issues and Limits
 
-Tested platform is macOS arm64 with Python 3.12.12 and 3.14.11. Context defaults to a UTF-8 byte estimate. Source sync imports evidence metadata and leaves raw logs in their source directories.
+Compatibility covers OpenCode 2.5.1 on macOS arm64. Qwen3 was absent from the available configured endpoint. The recovery run exercised a restarted OpenCode process using existing local data. Observations can be missed while the event stream is disconnected.

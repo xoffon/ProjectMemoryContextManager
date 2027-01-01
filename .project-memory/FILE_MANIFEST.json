@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2027-01-01T09:56:12.748709+00:00",
+  "generated_at": "2027-01-01T12:49:27.275456+00:00",
   "files": {
     ".gitignore": {
       "status": "OK",
@@ -9,18 +9,38 @@
     },
     "AGENTS.md": {
       "status": "OK",
-      "size": 6152,
-      "sha256": "312b65acc8182c8075f18032a1df3edf8e8de7be68db7e184585a9ea09e4fb4e"
+      "size": 6330,
+      "sha256": "6bdfc7b84897699b57a0fff155546c307a7d5c399c056308331e4bbd9700411d"
     },
     "README.md": {
       "status": "OK",
-      "size": 1801,
-      "sha256": "59be238c8eed2763fc1a23d559c52a97fd03fc54681c68ffc0d45412c04ae046"
+      "size": 1979,
+      "sha256": "4460a74994fedd812c32d0a2512280bb3755994d9b66ae4b1bfedaf1d6650bc0"
     },
     "docs/architecture.md": {
       "status": "OK",
       "size": 4682,
       "sha256": "3630f2bc2988f97880e5136a5a9418401ff7ccd115c642d6e6f71529810a6c9c"
+    },
+    "docs/opencode-benchmark.md": {
+      "status": "OK",
+      "size": 2169,
+      "sha256": "149897ba05b8155c91f5a347c38a80adce7c1867c8ab9550412f128fa6756ddc"
+    },
+    "docs/opencode-compatibility.md": {
+      "status": "OK",
+      "size": 3738,
+      "sha256": "9cb8ac0217b6de3255af61d0bbf87b6c3b90c1359ad67e9780f0766669a4f304"
+    },
+    "docs/opencode-discovery.md": {
+      "status": "OK",
+      "size": 2922,
+      "sha256": "bcd1e4ba609e1dc0723fb1726ee27b825e67e9f8e6c1a7495f4470a5dccabf5d"
+    },
+    "docs/opencode-setup.md": {
+      "status": "OK",
+      "size": 3884,
+      "sha256": "dc7d310c9c76295466fbe642eb65d330c0757c53c7b97d0826aafd5c1e3ba1a6"
     },
     "docs/phase-1-1-audit.md": {
       "status": "OK",
@@ -57,6 +77,16 @@
       "size": 5137,
       "sha256": "d9ac65d271c1b65352cc0c6349f48d91df3b215d7bf2c17d57865f595ef130de"
     },
+    "examples/opencode/README.md": {
+      "status": "OK",
+      "size": 940,
+      "sha256": "b117f10393f285be59bc2982d21de15bf0ed9e7bc0d2f88be7c21295a1bd0e0a"
+    },
+    "examples/opencode/requirements.md": {
+      "status": "OK",
+      "size": 121,
+      "sha256": "b63551f3e4f7077431b2ecee18d19d16aafc188c2c4073e9001ece57c0b76ac7"
+    },
     "examples/synthetic/conversation.jsonl": {
       "status": "OK",
       "size": 265,
@@ -75,7 +105,7 @@
     "pmcm/__init__.py": {
       "status": "OK",
       "size": 79,
-      "sha256": "1526862fb1f6adcef1f2ba7ae51e5460d4a11564182d58d8fc98b59aed3a6a53"
+      "sha256": "19e66491864fa5f9f23895061e158f5db0b41015896f439524df42320a9f5814"
     },
     "pmcm/adapters.py": {
       "status": "OK",
@@ -84,8 +114,8 @@
     },
     "pmcm/api.py": {
       "status": "OK",
-      "size": 13201,
-      "sha256": "71ee55b6f80b77f3416b1d1e127afef4df59f99fb5d7a7fdd4e9abcfb03f1bdb"
+      "size": 13548,
+      "sha256": "f813fa57df62387a2ee2ee5629301aa2174295b329d99bf67602d5ddd281ad5e"
     },
     "pmcm/archives.py": {
       "status": "OK",
@@ -94,13 +124,13 @@
     },
     "pmcm/backup.py": {
       "status": "OK",
-      "size": 11721,
-      "sha256": "8aac3c36b70ba03d8e5881bf0028bf2440936ac48069250cc27ed38e527ac6a1"
+      "size": 12000,
+      "sha256": "e3dc794151ccbfceefe45031fc573191c49f46f2f865f16e483c81aca6ebf61a"
     },
     "pmcm/cli.py": {
       "status": "OK",
-      "size": 15269,
-      "sha256": "850d8976c57213fe4ed3ca03d35b1a9a2d6392cc15a40c201b8a711f432fcaae"
+      "size": 16244,
+      "sha256": "bbcc2a0775bf8bb7428769ae6928031636c1a2136d9d7facad306cf3e39e3d3d"
     },
     "pmcm/context.py": {
       "status": "OK",
@@ -136,6 +166,21 @@
       "status": "OK",
       "size": 26895,
       "sha256": "4329e57354ff9f678dd1493887ccdb581d58bb295e3490394f65378f0ccd0e82"
+    },
+    "pmcm/opencode.py": {
+      "status": "OK",
+      "size": 24418,
+      "sha256": "fe9abcdfaa6f01899f733ffd3cecdd727c10941f85595e8a3018006b3416ed82"
+    },
+    "pmcm/opencode_api.py": {
+      "status": "OK",
+      "size": 2783,
+      "sha256": "18bca0c05411985a87e5e96422bcfe013fe275902252da2a1766441d249d9447"
+    },
+    "pmcm/opencode_plugin/index.js": {
+      "status": "OK",
+      "size": 16305,
+      "sha256": "b10b57d416183362973ec26227a5492d8eb2c2ccc0a4a65220e5e5f5a3ff7e24"
     },
     "pmcm/processes.py": {
       "status": "OK",
@@ -199,13 +244,13 @@
     },
     "pmcm/web/app.js": {
       "status": "OK",
-      "size": 31911,
-      "sha256": "7d5c99f40b04684f4e6123dc110f93fe59da3bca13d805b8cd81f2ac975d51df"
+      "size": 35565,
+      "sha256": "5030cd45f1ed7e5e74d6fd96d800550f76b94942da38cd557530953423d3771d"
     },
     "pmcm/web/index.html": {
       "status": "OK",
-      "size": 2053,
-      "sha256": "b91292c744074b4c51d721d0229c9e8402a6e7f05c75190d299251805a50195e"
+      "size": 2124,
+      "sha256": "c9cb6b50bf72324e5b3d10f030c4c26822c956901c89d29dbfd309160fc4e79a"
     },
     "pmcm/web/style.css": {
       "status": "OK",
@@ -214,8 +259,8 @@
     },
     "pyproject.toml": {
       "status": "OK",
-      "size": 508,
-      "sha256": "e6c817bc03a6df4665f6d9fb8a44e5cf9ee60d0f804ef695c833f0c448bf2027"
+      "size": 529,
+      "sha256": "c2a3cf7e244dd0f35538b51dc25d52eb46b75972b49c646503bf9efe5cfd8e2d"
     },
     "requirements.lock": {
       "status": "OK",
@@ -229,13 +274,13 @@
     },
     "scripts/dev_state.py": {
       "status": "OK",
-      "size": 13860,
-      "sha256": "ff53c6eebb8c837eaac811f3da8939f95b8a4f282e2d16c20a1dbd24c219c747"
+      "size": 14727,
+      "sha256": "b5f002e9129663afdb9c9eff888ed0560558dc8c102505290c23f94da62cbcf0"
     },
     "scripts/recover.py": {
       "status": "OK",
-      "size": 10534,
-      "sha256": "697bf116de33dcef9e6154bed483dce59bddf6c3560bd02046715e3135a07507"
+      "size": 11063,
+      "sha256": "81834dc7d3e73d788a2fcc07bf7ce225f0ec2ec1ac71be012220c62c51f1d519"
     },
     "scripts/status.py": {
       "status": "OK",
@@ -254,8 +299,8 @@
     },
     "scripts/verify_integrity.py": {
       "status": "OK",
-      "size": 6727,
-      "sha256": "ca81803cd89e1e20facbb1fef2524707072cc8114612b8fe97e6dfda575b8fb8"
+      "size": 7776,
+      "sha256": "eea0e01c29ffcfada9df9d70598ee3f179d1b3547fffc02cbbc538fce9518c0a"
     },
     "tests/check_live_upgrade.py": {
       "status": "OK",
@@ -264,13 +309,28 @@
     },
     "tests/dashboard_browser.py": {
       "status": "OK",
-      "size": 3537,
-      "sha256": "87eccafeced13fec77093e465474d4d1aba692b7af5beb04547b6ccd68eb5651"
+      "size": 4548,
+      "sha256": "44961aa9835da0b5f89d8a87953c100b9a9eb04680fb257fb82143805e71f732"
     },
     "tests/dashboard_smoke.swift": {
       "status": "OK",
-      "size": 6841,
-      "sha256": "95dde714801c43a5e33ca920a1814378497c30aba8ffdd38cf0b95dd7bace864"
+      "size": 7375,
+      "sha256": "50c5e8841e3f1290fbaf2674e3425b8f53a54efc4339e868eaf7f095db7de6be"
+    },
+    "tests/opencode_acceptance.py": {
+      "status": "OK",
+      "size": 7512,
+      "sha256": "e9fef9ea87c4340ff3530c8b28103e1dcae6ee7ae442415987c5395cb6b4327f"
+    },
+    "tests/opencode_benchmark.py": {
+      "status": "OK",
+      "size": 7875,
+      "sha256": "99f9d52c2d6cb5c44ce6dab27c918d44ef663a2c3a142e775acc09923a88a56f"
+    },
+    "tests/opencode_runtime.py": {
+      "status": "OK",
+      "size": 14590,
+      "sha256": "4d6ebf5dd42de001aa4963b104ba7478dd69d77c39aa1d7f8136b1ed52e758a6"
     },
     "tests/test_foundation.py": {
       "status": "OK",
@@ -291,6 +351,11 @@
       "status": "OK",
       "size": 9550,
       "sha256": "3404abbc108bf5adc20e974ff845fd4411b3c2d8b87ae9cf69d9e627db5de26e"
+    },
+    "tests/test_opencode.py": {
+      "status": "OK",
+      "size": 8365,
+      "sha256": "c7ce735f5268380d412b1cc258b157a6fb19a6f167bc6885ebbe949e81585501"
     },
     "tests/test_phase11_reliability.py": {
       "status": "OK",

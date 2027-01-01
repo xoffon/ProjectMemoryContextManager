@@ -428,7 +428,7 @@ const views = {
       "Observed output": number(data.usage.output), "Measured savings": number(data.measured_savings)}));
     result.append(properties({
       Project: projectPicker.selectedOptions[0]?.text,
-      "Adapter version": data.client,
+      "OpenCode version": data.client,
       "Last bridge contact": formatDate(data.last_seen),
       "Most recent session": current?.id,
       "Session activity": status(current?.activity),

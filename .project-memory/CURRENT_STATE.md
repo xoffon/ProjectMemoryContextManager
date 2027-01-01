@@ -1,3 +1,3 @@
 # Current State
 
-PMCM 0.1.1 is the verified standalone baseline. Phase 2.1 adds the opt-in OpenCode integration.
+PMCM 0.2.0 and the OpenCode Phase 2.1 opt-in integration are verified in the documented scope. Read docs/opencode-compatibility.md for the runtime, model evidence and limitations.

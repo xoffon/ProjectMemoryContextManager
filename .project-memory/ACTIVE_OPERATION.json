@@ -1,31 +1,30 @@
 {
   "schema_version": 1,
-  "operation_id": "OP-28c89cb6db97",
-  "task_id": "P21-05",
+  "operation_id": "OP-fe385bf63f03",
+  "task_id": "P21-06",
   "status": "COMPLETED",
-  "started_at": "2027-01-01T11:55:42.258594+00:00",
-  "intended_action": "Verify restart, local model compatibility and benchmark",
+  "started_at": "2027-01-01T12:13:20.267661+00:00",
+  "intended_action": "Package 0.2.0 and publish the Phase 2.1 handoff",
   "requirement_ids": [
-    "OC-017",
-    "OC-018",
-    "OC-019",
-    "OC-020"
+    "OC-021",
+    "OC-022"
   ],
   "lease": {
     "owner": "phase21-codex",
-    "heartbeat_at": "2027-01-01T11:55:42.258824+00:00",
-    "expires_at": "2027-01-01T12:10:42.258824+00:00"
+    "heartbeat_at": "2027-01-01T12:49:26.903766+00:00",
+    "expires_at": "2027-01-01T13:04:26.903766+00:00"
   },
   "expected_modified_files": [
-    "tests/opencode_acceptance.py",
-    "tests/opencode_benchmark.py",
-    "docs/opencode-compatibility.md"
+    "pyproject.toml",
+    "pmcm/__init__.py",
+    "docs/opencode-setup.md",
+    ".project-memory/SESSION_HANDOFF.md"
   ],
   "verification_commands": [
-    "Restart, model change, compaction, provider failure and matched local Qwen4 benchmark"
+    "Clean offline wheel, installed standalone, installed OpenCode plugin and browser"
   ],
-  "recovery_instructions": "Exercise isolated OpenCode failure and restart scenarios. Use the configured local Qwen4 endpoint for a bounded paired benchmark and report compatibility honestly.",
-  "completed_at": "2027-01-01T12:13:12.421231+00:00",
+  "recovery_instructions": "Build and verify PMCM 0.2.0, publish the project-local setup and evidence, then close the OpenCode 2.1 stage.",
+  "completed_at": "2027-01-01T12:49:27.086774+00:00",
   "actual_modified_files": [
     ".project-memory/ACTIVE_OPERATION.json",
     ".project-memory/DEVELOPMENT_EVENTS.jsonl",
@@ -34,34 +33,56 @@
     ".project-memory/RECOVERY_STATE.json",
     ".project-memory/SESSION_HANDOFF.md",
     ".project-memory/TASK_QUEUE.json",
-    "docs/opencode-benchmark.md",
+    "README.md",
     "docs/opencode-compatibility.md",
+    "docs/opencode-setup.md",
+    "examples/opencode/README.md",
+    "examples/opencode/requirements.md",
+    "pmcm/__init__.py",
     "pmcm/opencode.py",
-    "pmcm/opencode_plugin/index.js",
     "pmcm/web/app.js",
-    "tests/opencode_acceptance.py",
-    "tests/opencode_benchmark.py",
-    "tests/opencode_runtime.py"
+    "pyproject.toml",
+    "tests/test_opencode.py"
   ],
   "outcome": "VERIFIED",
   "verification_evidence": [
     {
-      "label": "P21-05-continuity",
-      "run_id": "20270101T121235237643Z-6774f41d",
-      "result": ".project-memory/test-evidence/20270101T121235237643Z-6774f41d/RESULT.json"
+      "label": "P21-06-wheel",
+      "run_id": "20270101T121446393579Z-a5f4706f",
+      "result": ".project-memory/test-evidence/20270101T121446393579Z-a5f4706f/RESULT.json"
     },
     {
-      "label": "P21-05-regression",
-      "run_id": "20270101T121240493940Z-549db620",
-      "result": ".project-memory/test-evidence/20270101T121240493940Z-549db620/RESULT.json"
+      "label": "P21-06-offline-py312",
+      "run_id": "20270101T121447406758Z-aafe216d",
+      "result": ".project-memory/test-evidence/20270101T121447406758Z-aafe216d/RESULT.json"
     },
     {
-      "label": "P21-05-benchmark-evidence",
-      "run_id": "20270101T121040027616Z-185a7a90",
-      "result": ".project-memory/test-evidence/20270101T121040027616Z-185a7a90/RESULT.json"
+      "label": "P21-06-offline-py314",
+      "run_id": "20270101T121459032021Z-88680a32",
+      "result": ".project-memory/test-evidence/20270101T121459032021Z-88680a32/RESULT.json"
+    },
+    {
+      "label": "P21-06-regression-py312",
+      "run_id": "20270101T121450378095Z-2fed42fb",
+      "result": ".project-memory/test-evidence/20270101T121450378095Z-2fed42fb/RESULT.json"
+    },
+    {
+      "label": "P21-06-regression-py314",
+      "run_id": "20270101T121501615583Z-7b5d364c",
+      "result": ".project-memory/test-evidence/20270101T121501615583Z-7b5d364c/RESULT.json"
+    },
+    {
+      "label": "P21-06-installed-opencode",
+      "run_id": "20270101T121510422940Z-90369f25",
+      "result": ".project-memory/test-evidence/20270101T121510422940Z-90369f25/RESULT.json"
+    },
+    {
+      "label": "P21-06-installed-browser",
+      "run_id": "20270101T121514018948Z-0e1ab891",
+      "result": ".project-memory/test-evidence/20270101T121514018948Z-0e1ab891/RESULT.json"
     }
   ],
   "remaining_work": [
-    "P21-06. Document opt-in setup, build the 0.2.0 wheel, test a clean offline installation and publish the recovery handoff."
+    "OpenCode Phase 2.1 is complete in the tested scope. On Devam et, run the AGENTS.md bootstrap and read docs/opencode-setup.md and docs/opencode-compatibility.md."
   ]
 }

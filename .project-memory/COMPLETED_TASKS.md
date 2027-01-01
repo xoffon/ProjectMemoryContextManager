@@ -17,3 +17,4 @@
 - P21-03 Implement and test the versioned OpenCode plugin
 - P21-04 Expose OpenCode in the Project Control Center
 - P21-05 Verify restart, local model compatibility and benchmark
+- P21-06 Package 0.2.0 and publish the Phase 2.1 handoff

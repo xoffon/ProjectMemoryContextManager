@@ -11,6 +11,7 @@ from pmcm.projects import Projects
 from pmcm.records import Records
 from pmcm.requirements import Requirements
 from pmcm.tasks import Tasks
+from pmcm.store import Store
 from test_foundation import StoreFixture
 
 TOKEN = "synthetic_local_admin_token_its_own_scope"
@@ -59,6 +60,13 @@ class OpenCodeBridgeTest(StoreFixture):
         self.bridge.disable(self.pid)
         with self.assertRaises(BridgeDenied):
             self.bridge.ingest(*self.call, [{"id": "after-disable", "type": "connected"}])
+
+    def test_credential_files_remain_outside_registered_source(self):
+        local = Store(self.source / "pmcm.sqlite3")
+        Projects(local).add("In-source store", self.source)
+        with self.assertRaisesRegex(Conflict, "outside"):
+            OpenCode(local).enable("In-source store", "http://127.0.0.1:8765")
+        self.assertFalse((self.source / "opencode-credentials").exists())
 
     def test_persisted_events_are_deduplicated_and_credential_is_redacted(self):
         self.bridge.ingest(*self.call, [{"id": "connected", "type": "connected"}])

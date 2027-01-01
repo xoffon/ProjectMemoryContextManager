@@ -1,3 +1,3 @@
 # Next Actions
 
-P21-06. Document opt-in setup, build the 0.2.0 wheel, test a clean offline installation and publish the recovery handoff.
+OpenCode Phase 2.1 is complete in the tested scope. On Devam et, run the AGENTS.md bootstrap and read docs/opencode-setup.md and docs/opencode-compatibility.md.

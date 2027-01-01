@@ -144,6 +144,8 @@ class OpenCode:
         with self.store.transaction() as db:
             project = require_project(db, selector)
         project_id = project["id"]
+        if self.store.path.parent.is_relative_to(Path(project["root"])):
+            raise Conflict("Choose a PMCM database directory outside the registered source root before enabling OpenCode.")
         plugin_folder = secure_parent(project["root"], ".opencode/plugins/pmcm")
         plugin_path = scoped_path(project["root"], ".opencode/plugins/pmcm/index.js", allow_missing=True)
         profile_path = scoped_path(project["root"], ".opencode/plugins/pmcm/bridge.json", allow_missing=True)

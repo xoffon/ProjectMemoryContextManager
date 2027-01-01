@@ -80,3 +80,11 @@ Resolved test-harness failures. P1-02 duplicated inherited fixtures on its first
 - P21-05. P21-05-continuity passed. Evidence .project-memory/test-evidence/20270101T121235237643Z-6774f41d/RESULT.json.
 - P21-05. P21-05-regression passed. Evidence .project-memory/test-evidence/20270101T121240493940Z-549db620/RESULT.json.
 - P21-05. P21-05-benchmark-evidence passed. Evidence .project-memory/test-evidence/20270101T121040027616Z-185a7a90/RESULT.json.
+
+- P21-06. P21-06-wheel passed. Evidence .project-memory/test-evidence/20270101T121446393579Z-a5f4706f/RESULT.json.
+- P21-06. P21-06-offline-py312 passed. Evidence .project-memory/test-evidence/20270101T121447406758Z-aafe216d/RESULT.json.
+- P21-06. P21-06-offline-py314 passed. Evidence .project-memory/test-evidence/20270101T121459032021Z-88680a32/RESULT.json.
+- P21-06. P21-06-regression-py312 passed. Evidence .project-memory/test-evidence/20270101T121450378095Z-2fed42fb/RESULT.json.
+- P21-06. P21-06-regression-py314 passed. Evidence .project-memory/test-evidence/20270101T121501615583Z-7b5d364c/RESULT.json.
+- P21-06. P21-06-installed-opencode passed. Evidence .project-memory/test-evidence/20270101T121510422940Z-90369f25/RESULT.json.
+- P21-06. P21-06-installed-browser passed. Evidence .project-memory/test-evidence/20270101T121514018948Z-0e1ab891/RESULT.json.
