@@ -23,4 +23,4 @@ CPU and RSS refer to the isolated OpenCode process. Runtime files and PMCM SQLit
 
 The first benchmark harness treated a baseline task failure as a run failure. It preserved the full measured comparison. Evidence reconciliation checked the saved counters without repeating the local inference.
 
-[Raw paired-run evidence](../.project-memory/test-evidence/20270101T120739900907Z-70e81577/stdout.log).
+[Paired-run measurements](evidence/opencode-benchmark.json).

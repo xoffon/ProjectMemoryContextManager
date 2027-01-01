@@ -1,0 +1,86 @@
+{
+  "model": "Qwen4-35B-A3B",
+  "inventory": [
+    "Qwen4-35B-A3B"
+  ],
+  "configured_context": 65536,
+  "output_limit": 256,
+  "workload": "two matched continuation questions in one session per mode",
+  "runs": {
+    "disabled": {
+      "turns": [
+        {
+          "passed": true,
+          "usage": {
+            "input": 2549,
+            "output": 727,
+            "reasoning": 0
+          }
+        },
+        {
+          "passed": false,
+          "usage": {
+            "input": 648,
+            "output": 246,
+            "reasoning": 0
+          }
+        }
+      ],
+      "duration_seconds": 86.369,
+      "provider_usage": {
+        "input": 3197,
+        "output": 973,
+        "reasoning": 0
+      },
+      "opencode_process": {
+        "rss_bytes": 268042240,
+        "cpu_seconds": 7.02
+      },
+      "opencode_runtime_bytes": 18331497,
+      "pmcm_database_bytes": 77824,
+      "source_dossier_repetitions_sent": 80,
+      "latest_pmcm_input_estimate": null,
+      "latest_pmcm_insert_estimate": null,
+      "durable_messages": 10,
+      "same_session_both_turns": true
+    },
+    "enabled": {
+      "turns": [
+        {
+          "passed": true,
+          "usage": {
+            "input": 2372,
+            "output": 101,
+            "reasoning": 0
+          }
+        },
+        {
+          "passed": true,
+          "usage": {
+            "input": 347,
+            "output": 46,
+            "reasoning": 0
+          }
+        }
+      ],
+      "duration_seconds": 29.069,
+      "provider_usage": {
+        "input": 2719,
+        "output": 147,
+        "reasoning": 0
+      },
+      "opencode_process": {
+        "rss_bytes": 211845120,
+        "cpu_seconds": 3.42
+      },
+      "opencode_runtime_bytes": 18053189,
+      "pmcm_database_bytes": 110592,
+      "source_dossier_repetitions_sent": 0,
+      "latest_pmcm_input_estimate": 17643,
+      "latest_pmcm_insert_estimate": 672,
+      "durable_messages": 6,
+      "same_session_both_turns": true
+    }
+  },
+  "input_token_delta": 478
+}
