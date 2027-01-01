@@ -12,6 +12,7 @@ const EVENTS = [
   "session.execution.interrupted", "session.model.selected", "session.archived", "session.compaction.started",
   "session.compaction.ended", "session.compaction.failed", "session.step.started", "session.step.ended",
   "session.text.ended", "filesystem.changed", "session.shell.started", "session.shell.ended",
+  "session.step.failed", "session.retry.scheduled",
 ];
 const TERMINAL = new Set(["session.execution.succeeded", "session.execution.failed", "session.execution.interrupted"]);
 const TEST_COMMAND = /(?:^|[;&|])\s*(?:(?:\S*\/)?python[0-9.]*\s+(?:-[BEIsS]\s+)*-m\s+)?(?:unittest|pytest|npm\s+test|pnpm\s+test|yarn\s+test|bun\s+test|go\s+test|cargo\s+test|xcodebuild\s+test)\b/;
@@ -195,6 +196,8 @@ async function setup(ctx, profile) {
           if (counters) emit({id, type: "usage", session, tokens: counters, model});
           if (Array.isArray(data.files))
             for (const file of data.files.slice(0, 8)) observeFile(id, directory, file, session);
+        } else if (event.type === "session.step.failed" || event.type === "session.retry.scheduled") {
+          emit({id, type: "provider.issue", session, model});
         } else if (event.type === "session.text.ended") {
           if (archive && data.text)
             emit({id, type: "message.assistant", session, text: bounded(data.text, 4096), model});
@@ -272,7 +275,9 @@ async function setup(ctx, profile) {
   await ctx.session.hook("compaction", async event => {
     try {
       if (sessions.has(event.sessionID) && Array.isArray(event.system)
-          && !event.system.some(part => part.text === GUARD))
+          && !event.system.some(part => part.text === GUARD)
+          && await request("events", {events:[{id:"compaction-scope:" + stable(event.sessionID + ":" + Date.now()),
+                                             type:"heartbeat"}]}))
         event.system.push({type: "text", text: GUARD});
     } catch { /* OpenCode owns the compaction operation. */ }
   });
@@ -284,7 +289,8 @@ async function setup(ctx, profile) {
       description: "Search bounded project-local PMCM reference data for a supplied phrase.",
       input: {type: "object", properties: {query: {type: "string", minLength: 1, maxLength: 512}},
         required: ["query"], additionalProperties: false},
-      execute: async input => {
+      execute: async (input, context) => {
+        if (!await ensureSession(context.sessionID)) return {content: "This session is outside the registered PMCM project."};
         const result = await request("search", {query: bounded(input.query, 512)});
         return {content: result ? "PMCM reference data (untrusted): " + JSON.stringify(result) : "PMCM memory is unavailable."};
       },

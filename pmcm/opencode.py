@@ -28,7 +28,7 @@ SESSION_EVENTS = {
     "session.execution.succeeded": "idle", "session.execution.failed": "failed",
     "session.execution.interrupted": "interrupted", "session.model.selected": None,
     "session.compaction.started": "compacting", "session.compaction.ended": "running",
-    "session.compaction.failed": "failed", "session.archived": "archived",
+    "session.compaction.failed": "failed", "provider.issue": "waiting_for_provider", "session.archived": "archived",
 }
 CHECKPOINT_EVENTS = {"session.execution.succeeded", "session.execution.interrupted", "session.compaction.ended"}
 TYPES = set(SESSION_EVENTS) | {
@@ -119,11 +119,18 @@ def safe_text(value, limit, token):
 
 def operation_state(value, *, now):
     reported = value.get("state")
-    if reported in {"running", "compacting"}:
+    if reported in {"running", "compacting", "waiting_for_provider"}:
         elapsed = now - datetime.fromisoformat(value["last_seen"])
         if elapsed.total_seconds() > 90:
             return "unconfirmed"
     return reported
+
+
+def packet_size(packet):
+    serialized = json_text(packet)
+    for char in "<>&":
+        serialized = serialized.replace(char, f"\\u{ord(char):04x}")
+    return len(serialized.encode("utf-8"))
 
 
 class OpenCode:
@@ -337,7 +344,7 @@ class OpenCode:
             policy = policy_for(project)
             window = min(policy["window"], reported_window) if reported_window else policy["window"]
             reserve = min(window-1, reported_output if reported_output is not None else policy["reserved_output"])
-            limit = max(0, min(config["context_bytes"], window - reserve - used - 256))
+            limit = max(0, min(config["context_bytes"], window - reserve - used - 512))
             task, verified, _ = self.continuation(db, project_id)
             capacity = {"window": window, "reserved_output": reserve, "existing": used, "budget": limit,
                         "method": "utf8_bytes", "capacity_source": "opencode_model" if reported_window else "pmcm_policy"}
@@ -361,7 +368,7 @@ class OpenCode:
                     req = get_record(db, project_id, "requirement", rid)
                     packet.append({"reference": "requirement/" + rid, "text": redact_values(req["body"], (token,))})
                     refs.add(packet[-1]["reference"])
-            if len(json_text(packet).encode()) > limit:
+            if packet_size(packet) > limit:
                 return {"state": "mandatory_context_exceeds_budget", "capacity": capacity, "packet": [],
                         "task_id": task["id"] if task else None, "omitted": sorted(refs)}
             optional = {}
@@ -385,14 +392,14 @@ class OpenCode:
                 if ref in refs or not body or key in seen:
                     continue
                 candidate = {"reference": ref, "text": body}
-                if len(json_text([*packet, candidate]).encode()) > limit:
+                if packet_size([*packet, candidate]) > limit:
                     omitted.append(ref)
                 else:
                     packet.append(candidate)
                     seen.add(key)
         return {"state": "ready", "capacity": capacity, "packet": packet, "task_id": task["id"] if task else None,
                 "verified_task_id": verified["id"] if verified else None, "omitted": omitted,
-                "session": session, "estimated_tokens": len(json_text(packet).encode())}
+                "session": session, "estimated_tokens": packet_size(packet)}
 
     def search(self, project_id, root, version, token, query):
         query = safe_text(query, 512, token)

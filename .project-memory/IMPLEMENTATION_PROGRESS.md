@@ -33,3 +33,5 @@ Architecture and 200 requirement acceptance criteria recorded. P1-01 is eligible
 - P21-03. Installed OpenCode V2 dispatches bounded nonpersistent continuation context, deduplicates the same turn, executes scoped tools, records test exit and provider counters and keeps working after bridge disable.
 
 - P21-04. Real WebKit rendered OpenCode project, session, model, provider counters and context estimates while correctly showing unavailable measured savings.
+
+- P21-05. Verified isolated process restart, provider retry and interruption, native compaction, selected model changes and standalone regression. Recorded the actual Qwen4 comparison with 1/2 baseline and 2/2 enabled task outcomes.

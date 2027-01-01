@@ -100,6 +100,7 @@ class ModelFixture(ThreadingHTTPServer):
     def __init__(self):
         super().__init__(("127.0.0.1", 0), ModelHandler)
         self.requests = []
+        self.estimate_usage = False
 
     @property
     def endpoint(self):
@@ -120,6 +121,8 @@ class ModelHandler(BaseHTTPRequestHandler):
         called = any(item.get("role") == "tool" for item in messages[latest+1:])
         input_text = json.dumps(messages)
         current = json.dumps(messages[latest]) if messages else ""
+        if "Hold for interruption" in current:
+            time.sleep(1.5)
         tool = None
         if "Call PMCM recall" in current and "pmcm_recall" in tool_names and not called:
             tool = "pmcm_recall", {"query": "ORCHID"}
@@ -132,10 +135,17 @@ class ModelHandler(BaseHTTPRequestHandler):
                                     "finish_reason": None}]},
                       {"choices": [{"index": 0, "delta": {}, "finish_reason": "tool_calls"}]}]
         else:
-            answer = "ORCHID" if "ORCHID" in input_text else "fixture answer"
+            if "## Objective" in current and "## Next Move" in current:
+                answer = ("## Objective\n- Verify the synthetic release.\n## Requirements\n- Preserve ORCHID.\n"
+                          "## Decisions\n- Use the local fixture.\n## Work State\n- Review pending.\n"
+                          "## Next Move\n- Continue the scoped task.\n## Relevant Files\n- Requirements.\n"
+                          "## Important Context\n- ORCHID.")
+            else:
+                answer = "ORCHID" if "ORCHID" in input_text else "fixture answer"
             chunks = [{"choices": [{"index": 0, "delta": {"role": "assistant", "content": answer}, "finish_reason": None}]},
                       {"choices": [{"index": 0, "delta": {}, "finish_reason": "stop"}]}]
-        chunks.append({"choices": [], "usage": {"prompt_tokens": 31, "completion_tokens": 5, "total_tokens": 36}})
+        tokens = max(31, len(input_text.encode()) // 4) if self.server.estimate_usage else 31
+        chunks.append({"choices": [], "usage": {"prompt_tokens": tokens, "completion_tokens": 5, "total_tokens": tokens + 5}})
         payload = "".join("data: " + json.dumps({"object": "chat.completion.chunk", "id": "local-fixture",
                           "created": 1, "model": body.get("model", "tiny"), **chunk}) + "\n\n" for chunk in chunks)
         payload = (payload + "data: [DONE]\n\n").encode()
@@ -143,7 +153,10 @@ class ModelHandler(BaseHTTPRequestHandler):
         self.send_header("Content-Type", "text/event-stream")
         self.send_header("Content-Length", str(len(payload)))
         self.end_headers()
-        self.wfile.write(payload)
+        try:
+            self.wfile.write(payload)
+        except (BrokenPipeError, ConnectionResetError):
+            pass
 
 
 @contextmanager

@@ -268,8 +268,24 @@
         "Run an authorized matched scenario on the reachable configured model. Report model availability and compatibility per model with evidence."
       ],
       "task_id": "P21-05",
-      "status": "PENDING",
-      "verification_evidence": []
+      "status": "VERIFIED",
+      "verification_evidence": [
+        {
+          "label": "P21-05-continuity",
+          "run_id": "20270101T121235237643Z-6774f41d",
+          "result": ".project-memory/test-evidence/20270101T121235237643Z-6774f41d/RESULT.json"
+        },
+        {
+          "label": "P21-05-regression",
+          "run_id": "20270101T121240493940Z-549db620",
+          "result": ".project-memory/test-evidence/20270101T121240493940Z-549db620/RESULT.json"
+        },
+        {
+          "label": "P21-05-benchmark-evidence",
+          "run_id": "20270101T121040027616Z-185a7a90",
+          "result": ".project-memory/test-evidence/20270101T121040027616Z-185a7a90/RESULT.json"
+        }
+      ]
     },
     {
       "id": "OC-018",
@@ -278,8 +294,24 @@
         "Exercise server restart, failure, new or changed sessions, model switches and native compaction. State what a process restart establishes for reboot recovery."
       ],
       "task_id": "P21-05",
-      "status": "PENDING",
-      "verification_evidence": []
+      "status": "VERIFIED",
+      "verification_evidence": [
+        {
+          "label": "P21-05-continuity",
+          "run_id": "20270101T121235237643Z-6774f41d",
+          "result": ".project-memory/test-evidence/20270101T121235237643Z-6774f41d/RESULT.json"
+        },
+        {
+          "label": "P21-05-regression",
+          "run_id": "20270101T121240493940Z-549db620",
+          "result": ".project-memory/test-evidence/20270101T121240493940Z-549db620/RESULT.json"
+        },
+        {
+          "label": "P21-05-benchmark-evidence",
+          "run_id": "20270101T121040027616Z-185a7a90",
+          "result": ".project-memory/test-evidence/20270101T121040027616Z-185a7a90/RESULT.json"
+        }
+      ]
     },
     {
       "id": "OC-019",
@@ -288,8 +320,24 @@
         "Compare same workload with enabled/disabled integration and equal model settings. Distinguish measured input/output, growth, repeats, duration and resources from missing data."
       ],
       "task_id": "P21-05",
-      "status": "PENDING",
-      "verification_evidence": []
+      "status": "VERIFIED",
+      "verification_evidence": [
+        {
+          "label": "P21-05-continuity",
+          "run_id": "20270101T121235237643Z-6774f41d",
+          "result": ".project-memory/test-evidence/20270101T121235237643Z-6774f41d/RESULT.json"
+        },
+        {
+          "label": "P21-05-regression",
+          "run_id": "20270101T121240493940Z-549db620",
+          "result": ".project-memory/test-evidence/20270101T121240493940Z-549db620/RESULT.json"
+        },
+        {
+          "label": "P21-05-benchmark-evidence",
+          "run_id": "20270101T121040027616Z-185a7a90",
+          "result": ".project-memory/test-evidence/20270101T121040027616Z-185a7a90/RESULT.json"
+        }
+      ]
     },
     {
       "id": "OC-020",
@@ -298,8 +346,24 @@
         "Install and exercise standalone and OpenCode flows, isolation and browser views using synthetic roots."
       ],
       "task_id": "P21-05",
-      "status": "PENDING",
-      "verification_evidence": []
+      "status": "VERIFIED",
+      "verification_evidence": [
+        {
+          "label": "P21-05-continuity",
+          "run_id": "20270101T121235237643Z-6774f41d",
+          "result": ".project-memory/test-evidence/20270101T121235237643Z-6774f41d/RESULT.json"
+        },
+        {
+          "label": "P21-05-regression",
+          "run_id": "20270101T121240493940Z-549db620",
+          "result": ".project-memory/test-evidence/20270101T121240493940Z-549db620/RESULT.json"
+        },
+        {
+          "label": "P21-05-benchmark-evidence",
+          "run_id": "20270101T121040027616Z-185a7a90",
+          "result": ".project-memory/test-evidence/20270101T121040027616Z-185a7a90/RESULT.json"
+        }
+      ]
     },
     {
       "id": "OC-021",

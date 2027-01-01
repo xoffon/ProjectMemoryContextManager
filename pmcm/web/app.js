@@ -436,6 +436,8 @@ const views = {
       "Eligible task": data.task?.title,
       "Last accepted task": data.verified_task?.title,
       "Latest checkpoint": data.checkpoint,
+      "Cache reads": number(data.usage.cache_read),
+      "Cache writes": number(data.usage.cache_write),
       "Token source": data.usage_source === "provider_reported" ? "Provider-reported generation steps" : "Unavailable",
     }));
     result.append(el("h3", "Context"));
@@ -455,6 +457,7 @@ const views = {
     const actions = el("ul");
     for (const action of data.next_actions) actions.append(el("li", action));
     if (data.blocked.length) actions.append(el("li", "Review blocked tasks: " + data.blocked.join(", ")));
+    if (current?.activity === "waiting_for_provider") actions.append(el("li", "Check the configured model endpoint before resuming."));
     if (current?.activity === "unconfirmed") actions.append(el("li", "Confirm the previously running OpenCode session before resuming."));
     if (!actions.children.length) actions.append(el("li", "No recovery action recorded."));
     result.append(actions, el("h3", "Recent development events"), listTable(data.events, [
